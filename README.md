@@ -2,16 +2,24 @@
 
 中文初中数学选择题基准的采集、处理与评测程序。当前题库包含1500道原题与300道助手生成的变式，保留来源及生成/复核记录。
 
-## 当前状态
+## 下载课程提交版
 
-- 原题：363道历史沿用题、1137道网页采集题；。
-- 开发集：150道原题，每年级50道，无变式；测试集：1350道原题和300道变式。
-- 六家各完成150题开发实验，共900份答题记录；本轮记账922/1000次，正式测试集未运行。
-- 提示词`emb-choice-v1`，输出上限8192；保留各厂商思考/温度差异，结果仅为开发集表现。
+**[直接下载题库（ZIP，约 2.7 MB）](https://github.com/liy222/EduMathBench/archive/refs/tags/dataset-v0.4-collection.zip)** · [发布页](https://github.com/liy222/EduMathBench/releases/tag/dataset-v0.4-collection) · [仓库内文件](data/collection_submission/)
+
+提交版采用课程《数据集收集模板》的 10 字段格式，包含 1,500 道原题和 300 道变式，七、八、九年级各 600 道。原题中有 363 道沿用的历史题和 1,137 道网页采集题。
+
+解压后，`questions.jsonl` 使用 UTF-8，每行一道题。`images/` 中有 365 张配图。将两者放在同一层即可按相对路径读取图片。
+
+## 仓库内的评测资料
+
+- 现有评测程序及离线浏览页对应 `data/benchmark_web_v0.3/`。课程提交版位于 `data/collection_submission/`。
+- 评测划分包括 150 道原题作为开发集，以及 1,350 道原题和 300 道变式作为测试集。
+- `runs/campaign_1000/` 保存此前的六模型开发集实验，共 900 份答卷，记账 922 次。该批实验使用提示词 `emb-choice-v1`，输出上限 8,192 token。
 
 ## 文件
 
 - `scripts/`、`tests/`：爬虫、清洗、结构/数学辅助检查、评测、限次续跑及协议审计程序。
+- `data/collection_submission/`：按课程模板导出的 JSONL 和配图。
 - `data/benchmark_web_v0.3/`：1800题JSONL/CSV、无答案输入、独立答案表、必要原图、分集和离线浏览页。
 - `runs/campaign_1000/完成说明.txt`：开发集结果；`reports/frozen_protocol.json`保存原本地实验协议。
 - `runs/campaign_1000/development/*/predictions.jsonl`：逐题最终选项及状态，未发布含账户信息的原始HTTP日志。
