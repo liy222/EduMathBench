@@ -1,0 +1,10 @@
+﻿mode,model,descriptive_only,structural_pairs,paired_attempts,parent_correct,both_correct,parent_only_correct,variant_only_correct,joint_accuracy,variant_accuracy_given_correct_parent
+baseline,kimi-k3,True,300,104,104,104,0,0,1.0,1.0
+baseline,deepseek-flash,False,300,300,287,283,4,12,0.9433333333333334,0.9860627177700348
+baseline,qwen3.8-flash,False,300,300,294,285,9,5,0.95,0.9693877551020408
+baseline,glm-5.3-flash,False,300,300,290,283,7,8,0.9433333333333334,0.9758620689655172
+baseline,minimax-m3.1-flash,False,300,300,288,270,18,10,0.9,0.9375
+baseline,doubao-seed-2.1-lite,False,300,300,294,293,1,6,0.9766666666666667,0.9965986394557823
+on,deepseek-flash,False,90,90,90,90,0,0,1.0,1.0
+on,qwen3.8-flash,False,90,90,89,86,3,1,0.9555555555555556,0.9662921348314607
+on,doubao-seed-2.1-lite,False,90,90,89,89,0,1,0.9888888888888889,1.0

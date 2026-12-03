@@ -1,0 +1,78 @@
+[
+  {
+    "question_type": "single_choice",
+    "question": "若 2x + 1 = 5，则 x =（ ）。",
+    "img_url": null,
+    "choices": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "4"
+    },
+    "answers": [
+      "B"
+    ],
+    "grade": 10,
+    "subject": "数学",
+    "source": "人工构造示例，非真实试题",
+    "source_url": null,
+    "meta_data": {
+      "group_name": "示例小组"
+    }
+  },
+  {
+    "question_type": "multiple_choice",
+    "question": "下列各数中，大于 2 的有（ ）。",
+    "img_url": null,
+    "choices": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "4"
+    },
+    "answers": [
+      "C",
+      "D"
+    ],
+    "grade": 10,
+    "subject": "数学",
+    "source": "人工构造示例，非真实试题",
+    "source_url": null,
+    "meta_data": {
+      "group_name": "示例小组"
+    }
+  },
+  {
+    "question_type": "fill_blank",
+    "question": "方程 x² - 1 = 0 的全部实数解为____。",
+    "img_url": null,
+    "choices": {},
+    "answers": [
+      "x = ±1",
+      "x = 1 或 x = -1"
+    ],
+    "grade": 10,
+    "subject": "数学",
+    "source": "人工构造示例，非真实试题",
+    "source_url": null,
+    "meta_data": {
+      "group_name": "示例小组"
+    }
+  },
+  {
+    "question_type": "short_answer",
+    "question": "求函数 f(x) = x² 的最小值，并说明理由。",
+    "img_url": null,
+    "choices": {},
+    "answers": [
+      "最小值为 0，因为 x² ≥ 0，且 x = 0 时取等号。"
+    ],
+    "grade": 10,
+    "subject": "数学",
+    "source": "人工构造示例，非真实试题",
+    "source_url": null,
+    "meta_data": {
+      "group_name": "示例小组"
+    }
+  }
+]

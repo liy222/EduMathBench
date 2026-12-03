@@ -1,0 +1,4242 @@
+{
+  "source_questions_sha256": "a38dabdd83ec3bde17eb26b92d1c5a1a4a81b52cf71cdb4b54df66c1b0eedfe4",
+  "scope": "基于本地原图逐个识读并建立映射，程序按图片 SHA-256 应用，不使用来源答案推断转写，也不调用外部模型接口。",
+  "assets": {
+    "f3416b8d5b0e53f5be3e4530b757bcb4c803716f1b7dbfbf7f924061b3b0491f": {
+      "action": "formula",
+      "text": "x"
+    },
+    "64f5bedc0dda4d5fa63d965415683d12fe0dea8821815e2b55c40da40975a116": {
+      "action": "formula",
+      "text": "-"
+    },
+    "a64894ea1db97d63282c01c7fc4e80ba5e1bebfd918426594cec25325e88dd10": {
+      "action": "formula",
+      "text": "-8"
+    },
+    "c1d5e731966eed0792d73f39d4d26d839498e4291a636223ec9eb251555c96f9": {
+      "action": "formula",
+      "text": "y"
+    },
+    "2fdc60ae3823d2f009c5fc2403f81e4714ae5297ffb0beca4fcc9de96f4223b5": {
+      "action": "formula",
+      "text": "x"
+    },
+    "ff09167b727940a6551cffa6c30be8d5750d335e76ec3a5592d83c5a59da7750": {
+      "action": "formula",
+      "text": "2.10\\times10^{4}"
+    },
+    "92695f47516a165b8bf585c30f4874ca0ab92eb303ad4146a380f204a7f395a9": {
+      "action": "formula",
+      "text": "c"
+    },
+    "208ce11307dd0012c8c2e7a112bc3d6bf9e3af4bec3975dfff188222f766b92d": {
+      "action": "formula",
+      "text": "x"
+    },
+    "a328311bbddbd81f2f02d98597ff10a5e46ab4029a49efcd3e0411023ff2a74e": {
+      "action": "formula",
+      "text": "n"
+    },
+    "a3d942b01aad2dcb84081a7eb826bbcc7af31ed6f41fd6811a10dfbdf7ee7e5f": {
+      "action": "formula",
+      "text": "x"
+    },
+    "f54d1385032700264ed7b8476eca8312c4f196615ffe94eabc5869c78f213ade": {
+      "action": "formula",
+      "text": "a"
+    },
+    "dc190714e540a5458003060324c9b0e2256d871524557076d6e05339c1c9fa8d": {
+      "action": "formula",
+      "text": "a"
+    },
+    "1030f371f6e98811028bbdc8daf54db2cfe2c3041c1fe1a1716dcf530d0e9572": {
+      "action": "formula",
+      "text": "a>c"
+    },
+    "a26e7a84352ab25d31d8665e3f87ba8c0199c02d952319b1e8dfd6f32e519ce3": {
+      "action": "formula",
+      "text": "\\beta"
+    },
+    "c59da203194cf14a57b0e382a302dcc0c4f876bf4ec05c50cb7320fcff8f792e": {
+      "action": "formula",
+      "text": "\\alpha"
+    },
+    "3e59f7370f0d3ed227d6667a49efd68713b309ca52f4bc03ed19321169e383ac": {
+      "action": "formula",
+      "text": "A"
+    },
+    "6e3d016e681fadb5f3e4e101418cda7c0c12c79cfed11d27414a3814f7b29950": {
+      "action": "formula",
+      "text": "B"
+    },
+    "67564013addc91927003d80a952cca86c36e3266bac48ecde7f863955c2145f3": {
+      "action": "formula",
+      "text": "k"
+    },
+    "49e84d8975b7207a9e9e84c173f4eafc5a0d01871e1771dc4119016573ad5292": {
+      "action": "formula",
+      "text": "-1"
+    },
+    "438f6738db23bd3b1a0e7ef34a49e6f3fa168cc7326895f6b04efe52f5f0b1ed": {
+      "action": "formula",
+      "text": "45^\\circ"
+    },
+    "b4aba3492f48d29f00df321571367681fb8423503bc105a18ca7747662e1be40": {
+      "action": "formula",
+      "text": "-5"
+    },
+    "676e09f9547b992e0237756b74c18ea3b4c7ed3b70a9e412a9a70920a29635b7": {
+      "action": "formula",
+      "text": "0.01"
+    },
+    "08bcc7244b22750e68d56d1acdc281d4f577e2fda61ae8d9b5fa1eafb36d3465": {
+      "action": "formula",
+      "text": "10\\,\\mathrm{cm}"
+    },
+    "d47e8f8eb3fc6f6ba3f68a7c8d8831638834f19b9007625142d91306d9f50267": {
+      "action": "formula",
+      "text": "\\approx1.732"
+    },
+    "f2fb7e1efe29224a617a99be259098420d5c6e24cc3e8ff409499d6ccb6155ea": {
+      "action": "formula",
+      "text": "\\approx1.414"
+    },
+    "7767ac9d885d6df09b86696c74386b9c96b3221c85d4c9c88a9777cef85128ca": {
+      "action": "formula",
+      "text": "2"
+    },
+    "d8c0c8063aaf11cb25a2034e7d4867102e2f29d4b9052c3051bba881205826f6": {
+      "action": "formula",
+      "text": "q"
+    },
+    "e559b7e6100cf8f3ec2c713bed178170e5ab102f09da147d3ea065421081dad3": {
+      "action": "formula",
+      "text": "4"
+    },
+    "723942658f3d0569569b06a40526a7c0c82054af2b563e816108868f807a4475": {
+      "action": "formula",
+      "text": "y"
+    },
+    "bbe0fa0512d5ed168100181ebea4881f1619fc446c5050501ce57a5d9a0dee36": {
+      "action": "formula",
+      "text": "y"
+    },
+    "cabe3547089595b63fb56fdc707ffaa45acca5e16c954d259ced69d1be43f2f6": {
+      "action": "formula",
+      "text": "\\triangle"
+    },
+    "0e77a72d57559929c28588313c6a8b26f923b919ba02093d661fb42b5fee3645": {
+      "action": "formula",
+      "text": "E"
+    },
+    "15e997b5d8edd9b509550016978bd00d99b0596898fb2c77f5e26c2cab42371d": {
+      "action": "formula",
+      "text": "R"
+    },
+    "31c49fe621b22cb9869a2f6ecdb8309e36113cfe7878fbbeff3c75d75e053bd0": {
+      "action": "formula",
+      "text": "P"
+    },
+    "4f9bcc366ba494e6c3a708922ca8afaa15db9b86f90d682b1e64d2e8e90e6cee": {
+      "action": "formula",
+      "text": "p"
+    },
+    "55ab941851a5c200d3a9c6c9ae92a66a76252a1906177abcce7a9feadecd7ba5": {
+      "action": "formula",
+      "text": "A"
+    },
+    "943ca3344bbd7f417abc3f2390ca2e4e1770ae2f1c2e9a8c2d04994ae0a82576": {
+      "action": "formula",
+      "text": "B"
+    },
+    "a018903576230f6a2dd78be7c0a5bc2dbd09573de2ca699dece93f225a65dac3": {
+      "action": "formula",
+      "text": "A"
+    },
+    "c2de06c4c1461d410d5a750059a2933dad3b05394e257a9d2c1a693af1e578c6": {
+      "action": "formula",
+      "text": "P"
+    },
+    "db1de5b1e0d733d46f79dde2ef83e18b31e002b308415ff639649985babded97": {
+      "action": "formula",
+      "text": "B"
+    },
+    "3de77575aafda34524dd6d5c6699c4fc242df7c129bf97fcf38c91b039ae6884": {
+      "action": "formula",
+      "text": "F"
+    },
+    "459286593a6377816a1f9ceee807dacf7e10914c87c4a1cd73ca1dac5e181416": {
+      "action": "formula",
+      "text": "D"
+    },
+    "330754b82065050012bbb67ce3a889ae258a19bdcdfd7abd34024d7623fa67c6": {
+      "action": "formula",
+      "text": "\\sqrt{2}"
+    },
+    "3631bbc9adfeb66d9eaf9a77ddb704c9ba541ce0b4d8debf32cc779bee877665": {
+      "action": "formula",
+      "text": "\\sqrt{3}"
+    },
+    "5b5aef479430249af339afab737172917ba20f87b7da2607702894cbda62d5d6": {
+      "action": "formula",
+      "text": "\\sqrt{4}"
+    },
+    "ab3ff676b3c42e2c0ed89d939b49597275be0502ca7759204242f9137bebd891": {
+      "action": "formula",
+      "text": "\\sqrt{6}"
+    },
+    "b155eeef8e8b290db286883d7764c68c51607273b798e73f049eed4ff409801f": {
+      "action": "formula",
+      "text": "\\sqrt{3}"
+    },
+    "7a5d71ccbbed9c0d8cbde09aedf5fbde82a1af380a34146e765a4e3a33e481e1": {
+      "action": "formula",
+      "text": "i="
+    },
+    "b074a05ed9677788514480ad79918b716f773093e2ee768922207ac43f3228db": {
+      "action": "formula",
+      "text": "-1"
+    },
+    "557327686c7f7e1bd07774634c5d3c21344661e35b8c00d33151ab7635648e7a": {
+      "action": "formula",
+      "text": "-2"
+    },
+    "64537dd9b9b1940c43c43a19ccc57ac6ed7f8f8ea7bda7fca18d85c3a1e4116b": {
+      "action": "formula",
+      "text": "-4"
+    },
+    "4d291043ab5ea36cf18a7b4fb901541b8522d99670ab3d8b01e7f0e524d06133": {
+      "action": "formula",
+      "text": "\\sqrt{2x}"
+    },
+    "4febcaf988550d9b7bbb667bdf1c09ad87d08107dff992d9ebd1c8b68b7fd8f5": {
+      "action": "formula",
+      "text": "\\angle A"
+    },
+    "52875868003da269ac6e9c5dc0629f4e6138244f0c1437e4c6a8d86bb1643a63": {
+      "action": "formula",
+      "text": "EF"
+    },
+    "583e3bfef5afaef56930d371b82e1baa6950db8dd6dc1e78bc3b6b49e233048c": {
+      "action": "formula",
+      "text": "\\sqrt{12}"
+    },
+    "66f206ecb1aa4bbfcb44b586f1aed87037bd9219866297a651626cb75de5249d": {
+      "action": "formula",
+      "text": "AB"
+    },
+    "5f8d527f8310d2745f1eec22c1222b689702f9faab241c33d4d5b2a86963f62c": {
+      "action": "formula",
+      "text": "DE"
+    },
+    "a4d72da11735ac18ad91474be65dbc360af7742a737e8a4e6e758f54c5519c9b": {
+      "action": "formula",
+      "text": "DE"
+    },
+    "f5cbe61246e9f7c60e735bf7aba8ea8f9a9907114479a5bdea28e45f84113021": {
+      "action": "formula",
+      "text": "2\\,\\mathrm{m}"
+    },
+    "ab40a0b719bad4e08cce0fbc292cfded525e134171c57fb940113f6bde1f92bc": {
+      "action": "formula",
+      "text": "4\\sqrt{2}"
+    },
+    "bb86ce3f73253547ea284e7ae5ebdffca854d239f2a041e075924e72b15f36a1": {
+      "action": "formula",
+      "text": "3\\sqrt{2}"
+    },
+    "ff367afa73d30beb64d646cba16f8c73a7adc91d9fb47eaf30736ad46c0fce97": {
+      "action": "formula",
+      "text": "2\\sqrt{2}"
+    },
+    "84117a94b45a687ad3f59014b1bc9e1aa4bbf664e84cad41f89418fbb8dc1f6f": {
+      "action": "formula",
+      "text": "x\\ne2"
+    },
+    "8ae90916433f99743752c97be1511b83f2b42ca76d2b706b83eb688df0086814": {
+      "action": "formula",
+      "text": "r=1"
+    },
+    "2e1fa47eaa3c5671ef2f95f43a7d92529ca926584a1ae1710cddd165e8e7d91c": {
+      "action": "formula",
+      "text": "x\\ge2"
+    },
+    "5aab7bd8bf384daa6005a72ac4313aefff4785a3698c4ac9a1d7e87d1229c74e": {
+      "action": "formula",
+      "text": "x-y"
+    },
+    "e1cbbc9baf6e2b2cecde57ce95c8f0e1a257e56af7abd1674ec89d68635ca5f5": {
+      "action": "formula",
+      "text": "\\triangle ABC"
+    },
+    "71137021279faed4fd4faea5fe0e9bb89c5c87acfc1d1ad8cc57123d17f092d3": {
+      "action": "formula",
+      "text": "\\sqrt{0.2x}"
+    },
+    "d6daef69ddeb240ad6fd9fc418285e3227c17b8f0f88943a7c7ff36f3a64f450": {
+      "action": "formula",
+      "text": "\\sqrt{2a+2}"
+    },
+    "454799214d29963c3876e2d84508ef8f89af92caa2a7dad2963a6e10373830b2": {
+      "action": "formula",
+      "text": "x\\ge-2"
+    },
+    "0f1d187f0c05a5ddc6a039612d6101d5a8370855a3494b8d34a68f6d342123d7": {
+      "action": "formula",
+      "text": "a-b>0"
+    },
+    "45f0deb0b468eb69fe03bc0ef313fe47a1c296e9805aa2eac6ede3369c2f0677": {
+      "action": "formula",
+      "text": "a+b>0"
+    },
+    "8d9ec083199e5605703bf191eeda621e8680adb017013dcd5c09403d2a82e84c": {
+      "action": "formula",
+      "text": "a-b=0"
+    },
+    "ffcf613b430163807044c9bfb2627ba0b7704cce776b646ee92fc1c898efd7ef": {
+      "action": "formula",
+      "text": "a+b<0"
+    },
+    "48b421013fd655447e3fd3f8b384c85aded06d6d04118a7763623a085e63d0d1": {
+      "action": "formula",
+      "text": "\\sqrt{3}"
+    },
+    "e53ce62bf1de28d63825f11c9871629c3f2a0fe24195e41a1a42a92cc276c108": {
+      "action": "formula",
+      "text": "\\sqrt{2}"
+    },
+    "e966925646e8f15986d184ae30efcde83a1cb0bcc773469ccf3aa09a97f37acf": {
+      "action": "formula",
+      "text": "\\sqrt{3}"
+    },
+    "3a38a84df7b334534634d4a9d0560fa7cf11e4b483106a1a5d2d1e74f36b5d8e": {
+      "action": "formula",
+      "text": "x_1"
+    },
+    "4f60d78e320a7cfaef0f0db6e6e98b669a9d09bacdd3b2f3a3dfbc9f96166f5d": {
+      "action": "formula",
+      "text": "N"
+    },
+    "30feebeba4a18ce1e9187436d7813cbfd79518a1206f72e5735c06f6a04d2299": {
+      "action": "formula",
+      "text": "y_1"
+    },
+    "85a6e932ce304147a15e649991f18ebf65132a2492ef5acb59ece82d933a0e7f": {
+      "action": "formula",
+      "text": "x_2"
+    },
+    "353615c1ba268c0d3f85f0cea1e3378bf369fe468aeb1435db1f7897ecdf4970": {
+      "action": "formula",
+      "text": "3\\sqrt{3}"
+    },
+    "557937f5b7bf66bca3d21ce326b03bbcb2045c9e47925adad63be0b27be27e55": {
+      "action": "formula",
+      "text": "5\\sqrt{5}"
+    },
+    "76cee397f6b339d3ec65237c1a00cff39d78003d4c97caca894eabf26e5f6ceb": {
+      "action": "formula",
+      "text": "6\\pi"
+    },
+    "b2f42043627202e41fd1179255bd8520dac8f806bd191a9d063ac20c78576e67": {
+      "action": "formula",
+      "text": "5\\sqrt{3}"
+    },
+    "ca5701fa533fb8c189920e6c2e472108296f643a8c025fd6c82c49a3242ffba7": {
+      "action": "formula",
+      "text": "8\\pi"
+    },
+    "9dd5d708c1bbb17d72291a337b0471d3f2fc29852f4d9e8c2376a28549096677": {
+      "action": "formula",
+      "text": "2\\pi"
+    },
+    "ef6a4a41d649acac2b0b26e0b591e3a4d975a748836ed3d74b209910b0ce5270": {
+      "action": "formula",
+      "text": "7\\pi"
+    },
+    "5aedf94d30b80f7aeb872f41d12a9d3f5b4606682d7ce293930ed31846e8e2b1": {
+      "action": "formula",
+      "text": "50\\sqrt{2}"
+    },
+    "ef7c278ffcf8473df118c4255a315e6a273dc9fd57beb8d38904772fdadea518": {
+      "action": "formula",
+      "text": "\\sqrt{3+1}"
+    },
+    "11bd8412a1242dde5c95e27f69e36db1a673f90d2e4b794f0af8ed77a65955d5": {
+      "action": "formula",
+      "text": "x\\ge9"
+    },
+    "3ba338fa96cb19b5843a0a08da7f9e72f99ae08d46b0aa867c7822f84c1f8ae6": {
+      "action": "formula",
+      "text": "x\\le-1"
+    },
+    "0b422d02ac576c658036b80af202063f09a72c60a1f9032a60888342762f4c91": {
+      "action": "formula",
+      "text": "-1<x\\le9"
+    },
+    "17c27120927d4239445aa3bde32de97a908b5d005052a07e0395dfd96b0d2dc7": {
+      "action": "formula",
+      "text": "-1\\le x<9"
+    },
+    "ba1d14d7c547cd3763c67318e09a3a7972043e2667d5f31048ef897acae8c447": {
+      "action": "formula",
+      "text": "-1\\le x\\le9"
+    },
+    "77e54b9c26d2c7c936d9954838e5205fe81ce1b04c9cf3fdae74dcce481cdbdb": {
+      "action": "formula",
+      "text": "l"
+    },
+    "4e3bda8da22a427f7fd92001b6596ce7e99eea879d41f464a468300236e2de9c": {
+      "action": "formula",
+      "text": "b"
+    },
+    "5d7e28296c3213a64c663d16759b091027214ec9376c316ce857fc0431641be0": {
+      "action": "formula",
+      "text": "O"
+    },
+    "9165e507a5c730dffe91e5869dfe3c77c41a37bcc11a78c524fd76ba154c7592": {
+      "action": "formula",
+      "text": "-6"
+    },
+    "672669557a4f56379926e4dfd2ad4a4fe068887f105321c02b3b6d35656aac76": {
+      "action": "formula",
+      "text": "a,b"
+    },
+    "1447dd10562967b9d5a639f2de578de3ec76e4a897f530057f08e526849e5a65": {
+      "action": "formula",
+      "text": "60^\\circ"
+    },
+    "266efc8bfb50d35d9b77735390934f472d14cd1aedb54d1c4d00c8259dc4f24d": {
+      "action": "formula",
+      "text": "OE"
+    },
+    "43d125ef503b7584071890d10997f1b71d46af48ec0e26439bf9aa59d9c8afbb": {
+      "action": "formula",
+      "text": "CD"
+    },
+    "678ffbb333e8dc170f385c0e0af3788f3f29f0acf629a1e16340fba8873b3029": {
+      "action": "formula",
+      "text": "BC"
+    },
+    "6bb2b0148c27bde75f922a5e6130b2ad4ef51825c7feda5cec67f1ea63121ae9": {
+      "action": "formula",
+      "text": "45^\\circ"
+    },
+    "7dfe89cea0f19f3f3cc966eea2a31aa577fefef678598ae93a2f09b867536d82": {
+      "action": "formula",
+      "text": "28^\\circ"
+    },
+    "8b2be20b1d2513c320401ddd2b30c6605f9b23cf937bd5b7b11b167bb5ca9048": {
+      "action": "formula",
+      "text": "CD"
+    },
+    "930aac3ce602404237ccb740d09601a033a9f0111889fcfc38ed80aceb7fca63": {
+      "action": "formula",
+      "text": "30^\\circ"
+    },
+    "dde66a1a45066798593256c7d6fa79b94cd4d2c713481249764af6159f1da89d": {
+      "action": "formula",
+      "text": "OP"
+    },
+    "e3971cb755a87e7521051c5d59e9c79c6e1c8a86bbd973b4c7267c6844700cd0": {
+      "action": "formula",
+      "text": "75^\\circ"
+    },
+    "eacaae52f7261b844da9ac55d66797b1887cf27726850a7d03b2e101c7d15be4": {
+      "action": "formula",
+      "text": "32^\\circ"
+    },
+    "fa138a8c132fe5830a2f306c65d54ec529ba286a34db2abcb3f5b705e6cd32cb": {
+      "action": "formula",
+      "text": "50^\\circ"
+    },
+    "03e3e6371e984db1f7d4049e54421e899dad34a40259ba7b8e23eae919705ab6": {
+      "action": "formula",
+      "text": "45^\\circ"
+    },
+    "2cf76ee4a64e30c6c0f2cb9ac6771ace43e981cffdc4319f9ae51da86cda7088": {
+      "action": "formula",
+      "text": "AC"
+    },
+    "bed4a5a430bccf1234cb50cd75222ae9e0e289e6339350ee910f2fbfdf8bfaeb": {
+      "action": "formula",
+      "text": "6\\,\\mathrm{mm}"
+    },
+    "056efd566c034d582d34890918df5c5fa56b1c82bb7e2710ab82a41bf947ed24": {
+      "action": "formula",
+      "text": "x>1"
+    },
+    "adbb79b7a9ad4e205cf62c452db9cceb199cb3906d39498faafd251e9595fada": {
+      "action": "formula",
+      "text": "x=1"
+    },
+    "b712612db853bc46a2571359fd01cd24f3e084fd0d0219996bc8f7ef82e6ff84": {
+      "action": "formula",
+      "text": "x>1"
+    },
+    "72a039500a4ece0a2b3e074a2cf2ba920ff5bb4249a831b500d65ba4a9a55f27": {
+      "action": "formula",
+      "text": "a、b"
+    },
+    "c791e4935433213595cf7be2abe3e7dc4b261c5f2e65d9abb9a6d4bf08e448e4": {
+      "action": "formula",
+      "text": "b>c"
+    },
+    "48af4c1548af93e4b64b2de77d1265ca98475ebc7c134c85ce50b5742a4f58de": {
+      "action": "formula",
+      "text": "a>b"
+    },
+    "ad20cc98172936923b71eea5b7746c4dab6afa71cfbab8ffa2f4bf8047d5e595": {
+      "action": "formula",
+      "text": "x<0"
+    },
+    "b9eae4b4f98183acb525bbeaa2e12af7a075a9ca9933c4e26742609cd4513dc2": {
+      "action": "formula",
+      "text": "x<2"
+    },
+    "bca12607d45879e0c1d51be31e701cffc70e0d22d047e816c3b864c6dcf19d55": {
+      "action": "formula",
+      "text": "x>4"
+    },
+    "e5c65407924c156d2a537a2170768cbd1e15abe86e8a0dcd3e7bee2c3e7fc975": {
+      "action": "formula",
+      "text": "x>2"
+    },
+    "eb7d4390337dfd1de90cbfa44901cd531b0c5120f4d41b779a2a729ef51fb423": {
+      "action": "formula",
+      "text": "ABC"
+    },
+    "f6cfc1ca008ae175f8f2d5dca8877a75982bda196239f68282f0824b04e23352": {
+      "action": "formula",
+      "text": "x=3"
+    },
+    "d00ff6455c6a60eb2ff39556a354027bc9dedde76dd24b02ad0dc11cc7fe62a2": {
+      "action": "formula",
+      "text": "a>b"
+    },
+    "fce04b7af318038e5344c26784b8f6939827db59feb511262a290bb5532334ba": {
+      "action": "formula",
+      "text": "a<b"
+    },
+    "e82b02cfb84351d112ca15ae98115fd1b3ebca4cc18964fbcbd05c8822c2946a": {
+      "action": "formula",
+      "text": "x=4"
+    },
+    "19b4a2dcc67a88872e316086fb7c2a3cfd2999695e04e51d933366d0e04b23dc": {
+      "action": "formula",
+      "text": "A、B"
+    },
+    "04d62f555988a0c8b25f999d1a02a67be3a90bcc6204297286204801acc049c0": {
+      "action": "formula",
+      "text": "m>0"
+    },
+    "6dd1cbfce3f19b2b114e444fde4b773953fc69dabd4d1aad2d5e3d5994d01c83": {
+      "action": "formula",
+      "text": "m>2"
+    },
+    "854c2981c775db27b3c108b0bc07c9e1d4bb1d4fe2a27ff996558d11d168e6c7": {
+      "action": "formula",
+      "text": "m<0"
+    },
+    "9a2affd01eec0c8e69fd78e71bbb3d9fa8f38c559bfe255174bbfe5742ed6b24": {
+      "action": "formula",
+      "text": "m<2"
+    },
+    "fe58d4d453aa314d00029f8bdf993e8da2b0a790fdbbaa341c96ed2b30bf3b9b": {
+      "action": "formula",
+      "text": "x\\ne-2"
+    },
+    "70327da9604da7d9655845b726a85403fd4f95808836524e5be699f77b742b03": {
+      "action": "formula",
+      "text": "x\\ge-1"
+    },
+    "2649c730f4f541ce11d3df0d18e21fc2f4759b9802248b85d18067084dc6d7ee": {
+      "action": "formula",
+      "text": "ab>0"
+    },
+    "7c7e4c7eeb3641d6fb0674af1630e5b22c5ae45f62971792c4491aebb16f5f8a": {
+      "action": "formula",
+      "text": "x\\ne-1"
+    },
+    "af695208fe96e569fb5101991fc6f93431dd794d2ccbd1dbf2fa400b77399ad1": {
+      "action": "formula",
+      "text": "ab<0"
+    },
+    "bd92e475d183a65afb7339c82f9f65564fd3921a31723b4ceb980c35073aac85": {
+      "action": "formula",
+      "text": "x<-2"
+    },
+    "c31daaadcdd037a887854313a9be532e1e5304864b4a8136ad8049327b29fd2e": {
+      "action": "formula",
+      "text": "x>-1"
+    },
+    "10e4c706bf3f1f99ba8c9af78dc6c833d84de5cd748ae6f243718be5f97bc504": {
+      "action": "formula",
+      "text": "x=-3"
+    },
+    "8291d6058bbc8750776fa417712325c10d5d8113d753fb517dd95409ff85aeb5": {
+      "action": "formula",
+      "text": "x=-4"
+    },
+    "f784acd5588b3b5e69b2fb94044d151b18bec9525a7ef41c60a25c970f52d175": {
+      "action": "formula",
+      "text": "x=-2"
+    },
+    "2216ea1082622f7f370c3ece3d7108290990c36241cc1c1deb80057e85736139": {
+      "action": "formula",
+      "text": "\\angle AFC"
+    },
+    "ec90a4c025c0df0c44295981d6bf9df57cdfd445d11b69d6066226b16ba19eaf": {
+      "action": "formula",
+      "text": "a>-b"
+    },
+    "581ccb59caf02dd8140418a3b62c67ac5fc15f2e673ded4ea08872af6f36972b": {
+      "action": "formula",
+      "text": "-a<-b"
+    },
+    "cba0872f6fab242ee159474a54edbcbe7f8e4279a17d9152433330acbcb9c165": {
+      "action": "formula",
+      "text": "2\\mathrm{m}+3\\mathrm{n}"
+    },
+    "2a33431ad513a99d273ace818e443f1a58b5ea0c6a5cc24919c9f0a3146fb6fd": {
+      "action": "formula",
+      "text": "a+b>0"
+    },
+    "693e1e0fddaa6edfcb49541e798b1ad427a547c0791efc6fc246883bfdd0a8a4": {
+      "action": "formula",
+      "text": "b-a>0"
+    },
+    "909e88089259581a0e76e0616ba2f6831aac2c2b5ec42ed3585b5adba333df7e": {
+      "action": "formula",
+      "text": "a-b=6"
+    },
+    "bef52a509717cdf3df41bbdddb5f7a924514e6a7f2a2c949275a27a01a90b025": {
+      "action": "formula",
+      "text": "a-b>0"
+    },
+    "c423f4e687a409bb5ef5e64ff9a89db06f7a772415821f53bf3918470d6b11a6": {
+      "action": "formula",
+      "text": "a+b>0"
+    },
+    "1f502f812fbba6a2bb10de1fd0e285087344dc575a6bea425bf387555820467f": {
+      "action": "formula",
+      "text": "0<x<2"
+    },
+    "7ed304c65ab023150bb14ce40fa3c2a66de7ee9f4b78f5e42d7d430089dfa1e1": {
+      "action": "formula",
+      "text": "5000000"
+    },
+    "5fd8781e45fa7740835f8228c4835cc4cfb5b489a380604b41a1b384c2af41e9": {
+      "action": "formula",
+      "text": "\\sqrt{2}=a，\\sqrt{3}=b"
+    },
+    "cee23d1d298056cc9053e38675fceaef8cd294cd054c2d4c476d189d0a53440a": {
+      "action": "formula",
+      "text": "2-x>-1"
+    },
+    "f4b3aa4d5d2e936c84716af711b6f44b0edc6fe68cf57f23b9e3193d5db1228a": {
+      "action": "formula",
+      "text": "CD\\perp AB"
+    },
+    "824f33a6fdf39ad071ef95dc25898a894f61eb7888cfe3db5312711f52ec7dc9": {
+      "action": "formula",
+      "text": "-2<x<0"
+    },
+    "d46456f5fe5d839e3f020d710a43d023f53ca9fa17d4cd6255f71533395f1879": {
+      "action": "formula",
+      "text": "BC\\parallel DE，"
+    },
+    "64c7b17cf249a2cf901e21b0e593f8969c7e9ad3a2b2e4b0414b3855e2293b7a": {
+      "action": "formula",
+      "text": "2x+a-4=0"
+    },
+    "40633ba3881b41366f3348abcc3c1966e59d5ca74a9eda3a992a859936dc796b": {
+      "action": "formula",
+      "text": "x"
+    },
+    "995ce2920a7222ca0ecbd6ad8b8b0ef1cb49e4e7ebd192ef78ac98d3e96f5cf5": {
+      "action": "formula",
+      "text": "\\sqrt{2}"
+    },
+    "28d18fb0c1dbcd1a0c50866553062d923f17bc87deedf5af4ccdefb61d6cebe8": {
+      "action": "formula",
+      "text": "A、B"
+    },
+    "8ce564f548d0b3b25256613ab1053f5451adf6809332de286be59bf09691c6c3": {
+      "action": "formula",
+      "text": "10^{2x+3y}"
+    },
+    "b6cb09aecb52ba2ce87207f63cc2f867845aa34c101d40eb15d7fda91788d3a0": {
+      "action": "formula",
+      "text": "3000(\\sqrt{3}+1)\\,\\mathrm{m}"
+    },
+    "53a7d7f6acef3932f518dae9f4b8572421ec688f04b2903a79fdce3d79147da4": {
+      "action": "formula",
+      "text": "x^2-7x+12=0"
+    },
+    "1f15bb9bd59951f5af6aa7c426fce06f75587c100c6f4520220f18311ab6bb2c": {
+      "action": "figure"
+    },
+    "8f3610123e902dbc840773c62f11c254ee221294ca72d51fa9d903b747f2d424": {
+      "action": "formula",
+      "text": "m"
+    },
+    "1b945ebedcc6d32afa0b9897855721078b40da0b982073f06c68ff65b884b22b": {
+      "action": "formula",
+      "text": "\\sqrt{4}"
+    },
+    "3b0ac355593d485c123d626e88d3b6ff7ba0f2829f1533ede023519d2212d5c9": {
+      "action": "formula",
+      "text": "\\sqrt{54}"
+    },
+    "6a7361dc3c3202c4233b1d33a3991eaeec6a4405728a1c2782912129a19cf50c": {
+      "action": "formula",
+      "text": "30^\\circ"
+    },
+    "b43b5a7eeb3c2b6fdd0ab06219afd9db37f607e9c625f0b35d356a045b788b39": {
+      "action": "formula",
+      "text": "\\sqrt{2}"
+    },
+    "e50d2a4603c39412ac5e2a77d50f7f748c4f82f3669016f8d5bde73a22518817": {
+      "action": "formula",
+      "text": "\\sqrt{2}"
+    },
+    "e3e077e14869bac07f3f071abce0ac644d24277a6bc2e45040921b5d0fd4e3b8": {
+      "action": "formula",
+      "text": "60^\\circ"
+    },
+    "4de1b3519a8b1272df783c5f1f3c6c0a0ba88e60f9b8f191ad6c8ca6bc2569da": {
+      "action": "formula",
+      "text": "m>"
+    },
+    "8724efe7e2e325dc9b9f3c280576688f727f44e6ea2db7f52de1e1e56d0bcd3e": {
+      "action": "formula",
+      "text": "m<"
+    },
+    "85635643dd802850d9e0b34d7cad295b55732812892a396f4139bd00b9d8b076": {
+      "action": "formula",
+      "text": "a,b"
+    },
+    "3210cec1248fa715b86f0dee6f3f1c21dab1dc1d750c8453fa551db50c2eb7c0": {
+      "action": "formula",
+      "text": "6\\text{米}"
+    },
+    "0ca063e578f9113eefbaa1d00680ee02cf38f3e1247d09bb48cbf1458e9cbf7d": {
+      "action": "formula",
+      "text": "1\\,\\mathrm{cm}"
+    },
+    "c2b29e7d9cf4e6f7c2a9d7203124968905fda1fc760d65de72c256153469dc87": {
+      "action": "formula",
+      "text": "4\\,\\mathrm{cm}"
+    },
+    "f6b5a6ca48f313e0d6191bb735cdc484f3f9db2ec6a352439651fe1d5b0d32b9": {
+      "action": "formula",
+      "text": "\\sqrt{25}"
+    },
+    "70f090871bf6bf4ee04792082693c2be130cc1958173bb77b73f8281bcf1553c": {
+      "action": "formula",
+      "text": "ab>0"
+    },
+    "a4db180baf47cf2e81268360c7f54d7a9fe49fb0c119d12c7adb6fcce45c1b62": {
+      "action": "formula",
+      "text": "g(x)"
+    },
+    "5b49e6166e9c002f4c3c898bb065d24547b4cec24a5f65cfaa5559b978fcd5b7": {
+      "action": "formula",
+      "text": "f(x)"
+    },
+    "574d8078407a39d843ab72d23f0aa763cd5e70546a16ad10e1fd3d83df4770b5": {
+      "action": "formula",
+      "text": "m>0"
+    },
+    "ad99911589f91d2fbee061bed6415a0324e6020dd99bee1b1ba51d9d0dcd3f4d": {
+      "action": "formula",
+      "text": "m<2"
+    },
+    "0019346ec78dc5fba859ae4cbd1cda79aa30a77452eea672bbebcaf2c88598da": {
+      "action": "formula",
+      "text": "y=kx"
+    },
+    "6da5ec2745b7fc16e9470037d1edc9ee5cda55a6db373f83a6066a99411d4045": {
+      "action": "formula",
+      "text": "x_1<x_2"
+    },
+    "bab1e68ecbf188474f5e7edc23f17022d974d71af0ecd54f18566dc2cef9c993": {
+      "action": "formula",
+      "text": "2p-n"
+    },
+    "df97b23d7d2515cee270e7467a7c14d1cb33ceffe72b1338c4fd532f2488d815": {
+      "action": "formula",
+      "text": "y_1>y_2"
+    },
+    "f941f1a5ead8c77647ac9aae75cb4f92acc3f832e97ee06caf79060af76aeafa": {
+      "action": "formula",
+      "text": "5\\times10^6"
+    },
+    "a4cdeb2466e8dc1c46a5997d48aeea93ee628832cf9bb9dde4b880a212f860dc": {
+      "action": "formula",
+      "text": "y=2x"
+    },
+    "dd7ce1b395ccb27f4b1935c8ecf3e440be2d93d43d67b94867652b5bd0d7988e": {
+      "action": "formula",
+      "text": "a+b>0"
+    },
+    "f50fcc32a1b692bfbe63dff1caac5d1a372bea0f30ba5f458be05ef979be434a": {
+      "action": "formula",
+      "text": "a-b>0"
+    },
+    "b748ca0f972c9b45b9d132936cdf96136795a66a38bc055c3f5ad69e070c160a": {
+      "action": "formula",
+      "text": "7b^{3-n}a^4"
+    },
+    "cb0a4110544555afc1c929a424063a09b91ba53e73e2b9c5be2e7411760a30c7": {
+      "action": "formula",
+      "text": "x^2-2x"
+    },
+    "49c985862e720e03a4787aadefead075ebfe56ddc6150a8288049090c69f0b32": {
+      "action": "formula",
+      "text": "p-n+2"
+    },
+    "062f804de63e41c8b759a3aeb5621659c418da6137c2449e3be27ac5c12a38b0": {
+      "action": "formula",
+      "text": "0.5\\times10^7"
+    },
+    "4e74ece2546180a61a7d4af40d0142ab980236b49d8ad60895c21834bb6f30de": {
+      "action": "formula",
+      "text": "-25a^{2m}b"
+    },
+    "5b11071b32264dd3b98935d4097d3c2f211e4b70a002f6fac0af6e6f67b55e60": {
+      "action": "formula",
+      "text": "500\\times10^4"
+    },
+    "edcf8fd4b22deda9c7beb469f3bb597c0189779da27502088f59b8427bb5da6e": {
+      "action": "formula",
+      "text": "xy=2.75"
+    },
+    "6b49454df55ecbcf2d9b21a7ca4375203731761998e7afee96ebdfc779b73f85": {
+      "action": "formula",
+      "text": "2p-n+2"
+    },
+    "cde0d65086441cccf100d87c25fee8ac491ceeb1bcfcc28384f93b281e61453f": {
+      "action": "formula",
+      "text": "p-2n+2"
+    },
+    "38817205f289157498b677841ba5834a9108c5fde5cdc39e0a61b811a355e8a4": {
+      "action": "formula",
+      "text": "y=-x+b"
+    },
+    "9838cfe44899257bca06044e1e0f2b384b85f9d96f132ba3e046d0ca34c284b4": {
+      "action": "formula",
+      "text": "x^2+3x-5"
+    },
+    "2cbe6a1b78b69dd14b018b392612fd167ee05b18f2c57d033999f20693bd33a4": {
+      "action": "formula",
+      "text": "90.7\\times10^{-6}"
+    },
+    "779246b17f8109ae02307426767f263b0de6e948d1f6b16296cef7ae84b4ec9a": {
+      "action": "formula",
+      "text": "9.07\\times10^{-4}"
+    },
+    "d038adc161081706cd5b7315dc6fc1d3eee73e72d7e16a54ecdf1e589e954648": {
+      "action": "formula",
+      "text": "90.7\\times10^{-7}"
+    },
+    "fd0fd7578be26566a91df8bd80df76e3d9e37ed967222f372f49c879731357b1": {
+      "action": "formula",
+      "text": "9.07\\times10^{-5}"
+    },
+    "29e7eab5ab460b187429dbf46baa5813fc7d1cc03a10cc02e7d4eeb3e693896a": {
+      "action": "formula",
+      "text": "a<0,b<0"
+    },
+    "3ba2bf71510dd9938acdec0d3de3bb8c6220da023b4ae97cca6cfc534105fbee": {
+      "action": "formula",
+      "text": "y=-5x-1"
+    },
+    "d4b0f277f21bc7a5ed54528bd611265ba7d95a0481108b2de043518bebd9bf12": {
+      "action": "formula",
+      "text": "x^2+x+1="
+    },
+    "bf134edffb4a11d96a6e38048840596699910696798932483c64f29ffd180e68": {
+      "action": "formula",
+      "text": "a^3\\cdot a^4=a^{12}"
+    },
+    "489a0b885a245a6cc71e8f13aed9b56a129358e642e66def5b577800aef00dbb": {
+      "action": "formula",
+      "text": "\\angle POF=x^\\circ"
+    },
+    "745782a71b332f7815dee9e32ac1ce7bac8a4e082f8507d3c7678d479582f57d": {
+      "action": "formula",
+      "text": "a^2+b^2=c^2"
+    },
+    "ae803dabfad974d0f2183b2002923a454fb5a059446708539cb4cc60ce449cfa": {
+      "action": "formula",
+      "text": "\\lvert a\\rvert-\\lvert b\\rvert>0"
+    },
+    "0ea1d2a2ce74b8cf1ad7e0fd45ae086222eb719d9b92798734de287d3509306b": {
+      "action": "formula",
+      "text": "f(x)>g(x)"
+    },
+    "1b4589fbcb2ecee1d80e33d08519dc9cd7a8e31f5e19f01d472e2a64e8673729": {
+      "action": "formula",
+      "text": "f(x)=g(x)"
+    },
+    "61d3944d7428ef01a2872c205b691c1b9918fdbc07aee149033290c075799551": {
+      "action": "formula",
+      "text": "f(x)<g(x)"
+    },
+    "90cd2778c9f3ec46b7de425f2fdeee9e813e1113a42280c28e3365c2e661e1c0": {
+      "action": "formula",
+      "text": "2^{x+y}=a+b"
+    },
+    "592ee185d9db1d31605d6702f786c78a72b9a65e26cb4dce5baffe945ab9575f": {
+      "action": "formula",
+      "text": "3x^2+9x-2"
+    },
+    "3eea971ef3db04f52f8de4a2c6e5602d138e4e42896656b69802d8adaa4d85dc": {
+      "action": "formula",
+      "text": "2x^2-4x+6"
+    },
+    "b8093c98c76e1b2de5d8deee6c79d6bbbf536e55b4130c593d2dc50422b6426b": {
+      "action": "formula",
+      "text": "2a^2-4b+2"
+    },
+    "eff7b215ae70ead67ef77ad7f2b48fe97495f90ebb85bac82d2dfa905fc3f8c8": {
+      "action": "formula",
+      "text": "4a^2+b^2=c^2"
+    },
+    "2b72e267f5668466e1fddf9f7ed94f579d75953c21903f4c93c6f6380dbb8d62": {
+      "action": "formula",
+      "text": "y=(2m-1)x"
+    },
+    "fb12b8a2e2f32b9d689af2c45ba7e6f1202454a52177854d57ddbeb5de76da46": {
+      "action": "formula",
+      "text": "x^2-x-2=0"
+    },
+    "bf265c1501ce9abd5123231d5b508230eef05235169fd14cbdc821babba1ddd9": {
+      "action": "formula",
+      "text": "\\angle EO'P'=45^\\circ"
+    },
+    "d142109cc69a8d5f984614d248216cb25d8bd33625fd7ab41e3e700dee8a335a": {
+      "action": "formula",
+      "text": "a^2-2b-1=0"
+    },
+    "81017aa974cf2dc816b30945d96f5ca9425565fb9ee0ecd17026c7e261fe05fd": {
+      "action": "formula",
+      "text": "AB=20,CD=16"
+    },
+    "52e6bf09dc312459002416485ca81598f6dee3346b676ed852a515b76c1de63a": {
+      "action": "formula",
+      "text": "x+y=6,x-y=5"
+    },
+    "5d7b56fa4e3ad0c0e6c6edb38243dc1538f46e122e7d869039b72dd2b37d16f6": {
+      "action": "formula",
+      "text": "kx+n\\ge ax^2+bx+c"
+    },
+    "6161fb448c6b8079b64d14529b5c0eb12a0eb80cc1c2f6e2465294ea6e04d445": {
+      "action": "formula",
+      "text": "A(x_1,y_1)，B(x_2,y_2)"
+    },
+    "c778eee3346532142cee222f183be8426fb4d535bf093a2e5b0a48053fb487ed": {
+      "action": "formula",
+      "text": "P_1"
+    },
+    "fb34767b88633b9c58e5ff674228fd69a4f092e573048e2ef2c2048f3a2133c6": {
+      "action": "formula",
+      "text": "n^\\circ"
+    },
+    "022b17e33644a3f2eda0bca603af6007ec1f7893af68a9f1aed6201ef0fa9e04": {
+      "action": "formula",
+      "text": "P_2"
+    },
+    "6cac8394781703bfeab121892bacb9ee91f7a4cd7181e232f8727f64d92fe5df": {
+      "action": "formula",
+      "text": "a^5"
+    },
+    "8acbdc11553e15388fe202fc53e252a345f4a507acbc44c27f2c1638a96e9c02": {
+      "action": "formula",
+      "text": "a^6"
+    },
+    "4f7d787994885dfdd9855c0c62ce3f8ffd76c1f987afe0eec9b47e1838028c67": {
+      "action": "formula",
+      "text": "90^\\circ"
+    },
+    "61a4d9b42bc335270f2ad2de5515eaedaba63ef7a3993724ed2c1f6ad7eec32a": {
+      "action": "formula",
+      "text": "\\sqrt{2}"
+    },
+    "08b82b146878b6782afb2ce68cca219759246d892a941d308fc435a9faebba3e": {
+      "action": "formula",
+      "text": "\\sqrt{2}"
+    },
+    "5417356ef4ab5d5b9ba13540ebb2845e40476790362d8e2f94ee314bb98a78ee": {
+      "action": "formula",
+      "text": "2a^5"
+    },
+    "b72454f0c4e98332883b1528069197a1728872f2374da990149580e9133be7f5": {
+      "action": "formula",
+      "text": "2a^6"
+    },
+    "fcd58be0e014a6fbc5fd18e718c26091f717947f5fdd04c488dbc089d34e59bd": {
+      "action": "formula",
+      "text": "\\sqrt{21}"
+    },
+    "016e28ace59be2be877147ea89770725d4f01a9fa0c33edefac028770b992028": {
+      "action": "formula",
+      "text": "\\sqrt{12}"
+    },
+    "e3da3442460c6316d9dfe2faf60123e29842549c0282b4ebea7152e8117d925b": {
+      "action": "formula",
+      "text": "y=4"
+    },
+    "71a768f8d47c41e40ed633a32e945c9790fb42510506d61a359e63858d43903d": {
+      "action": "formula",
+      "text": "a^2\\cdot a^3"
+    },
+    "0165de01831c1798e3ee0afba4b5a01eb81a66acf2079f694b53c29424f56ca8": {
+      "action": "formula",
+      "text": "-x^{3m}y^2"
+    },
+    "0ed685f649e6ccbe20aad71bef823f4a75c59f3ff586417484cfdc609326c1a7": {
+      "action": "formula",
+      "text": "y=2x"
+    },
+    "fd6c39620770d37ee1d07c02e6fe2134a85942d8c4cb60ad273b8d879aae75ad": {
+      "action": "formula",
+      "text": "\\sqrt{4}=\\pm2"
+    },
+    "4c53c25144c3b03b59fb2cd582794db0613e99c33a322c74acbbc8a31a8af431": {
+      "action": "formula",
+      "text": "y=x-1"
+    },
+    "61320420b7b2faf10eed79aadbc8471d4848cfb7edfecc6239362526a924b7c2": {
+      "action": "formula",
+      "text": "B，F，D"
+    },
+    "1f543e21a02777ec2f59e2ccf47d98670f71f0697b9f72e2284593748b02471d": {
+      "action": "formula",
+      "text": "y=x^2-2x+3"
+    },
+    "f90b48f22c9e82ddc9eb31d5f0fcf8dba69de3a1e6b287c859b38e71c2e2ade8": {
+      "action": "formula",
+      "text": "\\frac{3}{5}"
+    },
+    "75b023941de696ccc3909e62cc3524c5852943ca0d9cd63b6a81fed71d01befd": {
+      "action": "formula",
+      "text": "\\sqrt{3}"
+    },
+    "15c61ce5c66cf996a8485c3145fa9be063965ec847c5022b330bc631aaefc2bb": {
+      "action": "formula",
+      "text": "\\sqrt{2}"
+    },
+    "bd1a767cfd4a6ab67bdf80360f57e88a29371edd5f97ffed9526106fd3708b97": {
+      "action": "formula",
+      "text": "\\sqrt{2}"
+    },
+    "bfacf7dbeb110230d85e6921b05d9e0bd4b5952a71d65fd5868cbad9bd066a37": {
+      "action": "formula",
+      "text": "\\sqrt{2}"
+    },
+    "4b92603f13af107977df581a5d7f61eb6c50004846a2c100b3d62924624d1aa7": {
+      "action": "formula",
+      "text": "\\sqrt{a^2}"
+    },
+    "153ebabf750e18beb9464cc8f8f5072881677ed6f79c43ce1a237fb5b260aae2": {
+      "action": "formula",
+      "text": "2\\sqrt{3}"
+    },
+    "4b25596987e5eca5e447d0bfeb4ae5c0e4bbdd2c36dfb32e72052aaccf57ffb8": {
+      "action": "formula",
+      "text": "\\sqrt{12}"
+    },
+    "1cf5b618e5c0ff1aec89da0404835b56980a2076f08a1965356faae641400835": {
+      "action": "formula",
+      "text": "6\\sqrt{2}"
+    },
+    "a508c964c30297a6e4eb4a78b93cfc47722f6797d4f69f790c6fa2c9a7b32847": {
+      "action": "formula",
+      "text": "\\sqrt{2}\\pi"
+    },
+    "9921e27553e9ac88606ed4db447c3a31761376d522587ef44500934b2fb3ac24": {
+      "action": "formula",
+      "text": "2\\sqrt{30}"
+    },
+    "41c8fd955e231153165f699bda75586f99c6919366b95e86fb151aec343452b4": {
+      "action": "formula",
+      "text": "\\sqrt{a^2b}"
+    },
+    "6299aaa88ef02fa26b1c388973a0fe1361531fa90e0d0a978e685d1e2779d204": {
+      "action": "formula",
+      "text": "\\sqrt{a^2b}"
+    },
+    "d6cb5483e7a8448dd9a07af82915eb22403adf81f26942b315eee6010eaaff24": {
+      "action": "formula",
+      "text": "\\sqrt{3x^2}"
+    },
+    "9fe876fd058091987196a7df31dc96ce99f78d72ea26d08cda6f0367c7b469c3": {
+      "action": "formula",
+      "text": "\\sqrt{a^2b^2}"
+    },
+    "a4788fc0361d98afc40e759bad8249d88a2d632a175ebb8968afbb9da3721ab7": {
+      "action": "formula",
+      "text": "\\sqrt{1+x^2}"
+    },
+    "efc122dd9aaee95ca8017d113469a24e5cd767f70854ba4e7c9dd177292cf2a2": {
+      "action": "formula",
+      "text": "\\sqrt{x^2+3}"
+    },
+    "9ca56db31d08b2c494da70ef84c1c5d2b703394764c2fdd188e52553c713d38b": {
+      "action": "formula",
+      "text": "y_1>y_2"
+    },
+    "f8d05e62ccc46b2af6a697cddfa3a951b9bcea934c48b76ce300d5745f5c8219": {
+      "action": "formula",
+      "text": "\\sqrt{3-m}"
+    },
+    "5006b11e26b23a3084d618a89a2983a94a72c96884e5db81b748bb4b68aa5c1c": {
+      "action": "formula",
+      "text": "\\sqrt{0.1x^3}"
+    },
+    "9b0c781a73d271839d1e37a93ecee0028f075b52b385ac312b6c93aeb653f79a": {
+      "action": "formula",
+      "text": "y_2=2x"
+    },
+    "fb2d8b95f2278e95377b0bde904fc7f88ec827522767ff437e7c23b92296fc07": {
+      "action": "formula",
+      "text": "\\overset{\\frown}{AB}=\\overset{\\frown}{AC}"
+    },
+    "fcdfbc05506637ee8255273be000d50dec634f659d05adf0f011ca8c6b53949d": {
+      "action": "formula",
+      "text": "y_2=k_2x"
+    },
+    "781547d9cf49d7ce784eddd4e2ba78c7f830bae59c1f7ac843337fae6eca9883": {
+      "action": "formula",
+      "text": "2\\sqrt{2}-\\sqrt{2}=1"
+    },
+    "588260f709218c863d958e634f8436986924f8c305ed8d6ab9b0b8ee023daa75": {
+      "action": "formula",
+      "text": "y_1=kx+n(k\\ne0)"
+    },
+    "50b82cf1267abd1e3d4a84078dcbf7530fc6d00451ee4946c36717532e08a0dc": {
+      "action": "formula",
+      "text": "2x^2-2\\sqrt{2}x+m-1=0"
+    },
+    "fe18f98f43f51697d87e95f8c58395b66b229508a71b93720aa923cf6566dc39": {
+      "action": "figure"
+    },
+    "4c69f974757b4eef02eb3e15ea279b81f601b66387086b6e451b2d43feb4174a": {
+      "action": "formula",
+      "text": "\\sqrt{3}"
+    },
+    "307aaed1257f61c57b4d0b9def2e7f061ed9e3e8dac51567ba6522b5c30018e5": {
+      "action": "formula",
+      "text": "\\sqrt{9}"
+    },
+    "4494cecda36d0087b577e2d4deef50d89f2f41423b301aa867ceecd2c98bd391": {
+      "action": "formula",
+      "text": "\\sqrt{3}"
+    },
+    "48f3cad11120c22e0e90be99cc5bb1effe83d5b57a313298d326c7bf3d9751c2": {
+      "action": "formula",
+      "text": "\\sqrt[3]{8}"
+    },
+    "a35dda27859bb8d9ab7f711b0ef4b46a899bd06841eda0365d2b1a9a5a246952": {
+      "action": "formula",
+      "text": "\\sqrt{3}"
+    },
+    "cdd577384d436686de356505b27554bcfc9c90fafc346894cb03d86bd6dd6ede": {
+      "action": "formula",
+      "text": "\\sqrt{3}"
+    },
+    "e8af0cafd9b862cf8db53c4205013fbbe6bca563d149c81f291291df7df828e2": {
+      "action": "formula",
+      "text": "\\sqrt{5}"
+    },
+    "5fbfb32739dc16226dde680c6f2dc1bd98e1deaf0a79ac1dac9320901c2a6093": {
+      "action": "formula",
+      "text": "\\sqrt{7}"
+    },
+    "a594379a5a19b408a72ad0669d87f53b1937e03170b7f23e2b48f2851de1ed16": {
+      "action": "formula",
+      "text": "\\sqrt{6}"
+    },
+    "263fad3e59d652301a3d7330df0a9c86196aed5b58affcc75bf857515177957d": {
+      "action": "formula",
+      "text": "\\sqrt{10}"
+    },
+    "69e3494241e276b4fceefb8626ae67db2a272c6b415273ed30742869fc592c87": {
+      "action": "formula",
+      "text": "\\sqrt{10}"
+    },
+    "9af745595e777afee5b7eb2f6fa49b2c76dbe9f9e68082a1553283c01fcb4599": {
+      "action": "formula",
+      "text": "\\sqrt{15}"
+    },
+    "5d965dde294d0c38dc3e8e214348be42392150bfd892103f4918844fc874155b": {
+      "action": "formula",
+      "text": "\\sqrt{10}"
+    },
+    "6900939cf8d7e5bec5e281b4318f6809b2c856f6403b4a43e82f8c0bb0597b70": {
+      "action": "formula",
+      "text": "\\sqrt{19}"
+    },
+    "83c9909b3a16bcf5365f089b05ad6fdfa3c6415c797e7c26e8725bbd6ed70dca": {
+      "action": "formula",
+      "text": "4\\sqrt{3}"
+    },
+    "b584be8c5a7c3a304d4af2c3beb9f0177b59f8345c61869e8d00a9af544f0c9d": {
+      "action": "formula",
+      "text": "4\\sqrt{5}"
+    },
+    "d14be68ffb462e18db6b62cb9111230acbc3b4b0ec8ab29d3898ae1b104b62ef": {
+      "action": "formula",
+      "text": "\\sqrt{10}"
+    },
+    "235395048e3d0e7274c9bb96aceaf300208ed3e100998f552520619e8378a563": {
+      "action": "formula",
+      "text": "2\\sqrt{7}"
+    },
+    "a7f58e4c8a1f3c0959318b6fd61bfc7465e507acff7ceb9b7eee82b126d62cca": {
+      "action": "formula",
+      "text": "3\\sqrt{2}"
+    },
+    "acfa3ac7dea1a155cf53a119de015750e5cfcdcc53526d8bae524404ad0fe8cb": {
+      "action": "formula",
+      "text": "\\sqrt{25}"
+    },
+    "45297019680b1df3a462671744ae33d1b636c29188c5602affa26d2beaffc3af": {
+      "action": "formula",
+      "text": "\\sqrt{-a}"
+    },
+    "8514953d0c849b28912eb0c3ee548e64afc4ec80c5d20744b87ce2d9eaaa602b": {
+      "action": "formula",
+      "text": "50\\sqrt{3}"
+    },
+    "19952d0472d3388d008269a6b2ad258928af34d86ef0e1ac2835c6ac32039900": {
+      "action": "formula",
+      "text": "m^2n^3"
+    },
+    "4e25d5b3ff4958d7991877db33e1987c585b96349a970238f38e0286238658b7": {
+      "action": "formula",
+      "text": "\\sqrt{3}-1"
+    },
+    "da9c3f75e61472c747dc16e9373a80ca0b664049c916c077e4adede2e8eb592e": {
+      "action": "formula",
+      "text": "1-\\sqrt{3}"
+    },
+    "0eba85639b6cdc213fd06e5e622f744bda1a0f10005a29b21202176056df0d44": {
+      "action": "formula",
+      "text": "\\sqrt{3}-2"
+    },
+    "24a8ed6564c4270d70ae6bc64db28041623ea605d01128501c6e8917ca4e791e": {
+      "action": "formula",
+      "text": "\\sqrt{x-5}"
+    },
+    "7f9ccab4a57de37d5920846277ae82f8259406e1a399470af4d0958ee87c48dd": {
+      "action": "formula",
+      "text": "100\\sqrt{3}"
+    },
+    "bbe1a161f1bcb798a08230495962b2666bd8a7a4d384fac2180b76f5f15ded17": {
+      "action": "formula",
+      "text": "(x>0)"
+    },
+    "c021a7aa1a0af2aa883ad12a8499ac4a3d4697882a363f822d7346c15a75bcc9": {
+      "action": "formula",
+      "text": "2\\sqrt{5}\\text{米}"
+    },
+    "cf7c17bfb67eca328e66de8ed1aba00bfc9c93187a2ac23ce19913d229daf443": {
+      "action": "formula",
+      "text": "\\sqrt{x-3}"
+    },
+    "ffe1214380ebb0250eaffddb693992a15e89d495d48b4d64f803393d97ab9e9d": {
+      "action": "formula",
+      "text": "4\\sqrt{5}\\text{米}"
+    },
+    "99e03c3502f43f11b0e35e68e65585a651693130f26a5f59888e30d025c3accf": {
+      "action": "formula",
+      "text": "y=2x^2"
+    },
+    "645029add6601b20650b7910d5036076a9875f6014bbf394f711c1ed686649a2": {
+      "action": "formula",
+      "text": "y_1-y_2"
+    },
+    "fd261cc6947ccf5c248b3190b6cf89d5e563cfc35c5d60e4d079e6735eb1afef": {
+      "action": "formula",
+      "text": "x_1<x_2"
+    },
+    "6326f5d797ac1c64a380f07614532d205893b747754c0b3ea07196419302b0ba": {
+      "action": "formula",
+      "text": "x-4y^2"
+    },
+    "f430964117d684a18cfb8c1a45cc65af8fd9051c69b4a83e3a2fa7f2b02fbbeb": {
+      "action": "formula",
+      "text": "y=3x^2"
+    },
+    "3437081f1a3fccdfd0b994955288f17d7565539ac0e0a8e63c711ceb4acfec3f": {
+      "action": "formula",
+      "text": "y=2x^2"
+    },
+    "b658ec794cf4456bf23ffdb90225e55b439e38d3e86ed4d100256f90ba0abac6": {
+      "action": "formula",
+      "text": "(-1)^{2010}"
+    },
+    "cacda7d233e775e3e5ba84b6586294834af68a15b38916891d711518cdf50dfb": {
+      "action": "formula",
+      "text": "\\sqrt{a}\\cdot\\sqrt{b}"
+    },
+    "3a75306458024cdf9f628ecb8f2293b85d81df19bd45ce19ec2dd71881c4e29e": {
+      "action": "formula",
+      "text": "2\\sqrt{10}\\text{米}"
+    },
+    "470ef33917673425f2405a10d0008b6f954b6b181d42f06d2f0d783132e5dd2d": {
+      "action": "formula",
+      "text": "y=-x^2"
+    },
+    "eb7586d97f8286bb97f56398a200e778a969abd092993c7533a3c2a25b8e9e7a": {
+      "action": "formula",
+      "text": "\\sqrt{2x-3}"
+    },
+    "85217e072f6ab11e0593fa447f954fe72e82c2cba99223c2f2c4161c7ad90674": {
+      "action": "formula",
+      "text": "x^2+4y^2"
+    },
+    "7495259921d581e04b52cfdef8fab3a385dbc19e038a2e395db9c962ec731510": {
+      "action": "formula",
+      "text": "i=1:\\sqrt{3}"
+    },
+    "905c320d774b311450e45e9261ae7bf453f7d36c6bc5add0583ec05205ba2e26": {
+      "action": "formula",
+      "text": "\\sqrt{6}-\\sqrt{5}"
+    },
+    "a816253a81bf49aff9abb4538dabbed8cec610095246874b2e749d2d61758f59": {
+      "action": "formula",
+      "text": "\\sqrt{5}-\\sqrt{6}"
+    },
+    "22f3f307972c6471b0e01ad60e020bf3ddbdfc40686e4e0db77ae7141eb76105": {
+      "action": "formula",
+      "text": "y_1+y_2="
+    },
+    "4473c2ab93a7a904efd3543b28f4b0b181e26771bee9f2534e0801806bcd69e9": {
+      "action": "formula",
+      "text": "\\sqrt{5}+\\sqrt{6}"
+    },
+    "a9b2fd0a9266e6d5a20ea444ec7b75f9b37d033020a8770035c5c72c44991f24": {
+      "action": "formula",
+      "text": "(3m+1)^2"
+    },
+    "ef70659745f6e3dfccc61bfccaa57674ace673443374b78f9436a07dd6f67b2a": {
+      "action": "formula",
+      "text": "m^2+n^2"
+    },
+    "2a77eab5570c9f105fefcf11aac50e7bb3bc72426e3255f60ff728abfb9be5f3": {
+      "action": "formula",
+      "text": "\\sqrt{a}+\\sqrt{b}"
+    },
+    "e0cd8a1eabf5345c5f0af821ca79d6840fac9044dc38c5c604800cd0f8c7b25f": {
+      "action": "formula",
+      "text": "1500\\sqrt{3}\\,\\mathrm{m}"
+    },
+    "98584e5db2d3917989a8a8077c01e21dbe023b8aae35cf69770c630d9877a2ac": {
+      "action": "formula",
+      "text": "\\sqrt{18}\\div\\sqrt{2}"
+    },
+    "09d783eeca5ba8a9f22bd5f8000669d28f08e13730224560306357aeae4f9c16": {
+      "action": "formula",
+      "text": "4\\sqrt{3}-\\sqrt{27}"
+    },
+    "11af1f91323e108da3948c90115f03a660777ba1cdc70fde03964e1b62a67daa": {
+      "action": "formula",
+      "text": "\\sqrt{a}+\\sqrt{-b}"
+    },
+    "b7e2f3e0acd4c8c04e04391f8f3f56c96866ec84283f28bf3979bed178123d88": {
+      "action": "formula",
+      "text": "y=2x^2-1"
+    },
+    "cb273a73a6abe5edcbdc6bec52a8ac7b534571616797bc06cfa59a276a681301": {
+      "action": "formula",
+      "text": "-x^2-4y^2"
+    },
+    "d2d0fe76b5be7a5648bee4bee7320fba47eb835e10e566c18698aadd62c4179c": {
+      "action": "formula",
+      "text": "-4y^2+x^2"
+    },
+    "5facbf8f80f1a2738a84e250f474f6f4cb8daff67668de75ed7c6b5ae2c3c987": {
+      "action": "formula",
+      "text": "y=(x-4)^2"
+    },
+    "e2fa90917cf1a5dc53a2f7ab130dbdc9704a17abe0932dde295259d53ba005e1": {
+      "action": "formula",
+      "text": "x^2+xy+y^2"
+    },
+    "f03ef99cb0e2836988cc68b23ebc552ea3d2004a4125ad86a7b7dd4e2a8f09e4": {
+      "action": "formula",
+      "text": "x^2-xy+y^2"
+    },
+    "6290f4a9cf7179ddbcce7956caf12884568b65073aae8722ab79850aaa91f349": {
+      "action": "formula",
+      "text": "x^2-y^2=25"
+    },
+    "791fe3a62f4cd71ef4fe3f0d95edafc2e3380a3a9b780289cd0bfa48ecf97f98": {
+      "action": "formula",
+      "text": "y=-x^2+3x"
+    },
+    "923d318321ca0faaad155c65ac7d8261edd3da5d433baec82f6b3c0fb7ee758e": {
+      "action": "formula",
+      "text": "y=-2x^2+1"
+    },
+    "0b48ea6574aeb9239b9f960a686ca4668e6bda2fc43d2e8b6b4a7f1020865e04": {
+      "action": "formula",
+      "text": "x^2+2xy-y^2"
+    },
+    "a7e66174eb279002bda6360550a27e8b0b951a031ffac7bbdefe34e58d72ccdf": {
+      "action": "formula",
+      "text": "2^x=a,2^y=b"
+    },
+    "25b1f80117d3f1689e5542bab90bfff5779f36eb780183eccbf57604938c7d4f": {
+      "action": "formula",
+      "text": "y_1=-x^2+4x"
+    },
+    "c380e22d99e2692f66f9ccb6eda4eac36f9c60609d6d86bb0f43f3fe031e562e": {
+      "action": "formula",
+      "text": "(y-x)^2=-10"
+    },
+    "aa072740edc09b5a50e1665b516967738fc2463884753480138715e5fbc586f6": {
+      "action": "formula",
+      "text": "(x+y)^2=-36"
+    },
+    "2966a3faf1f6151bfc42078444625687976a319c946c1a0b9039e049bc3d37c9": {
+      "action": "formula",
+      "text": "-x^2+2xy-y^2"
+    },
+    "55539606b0e46157286ff1874bf9e4429d4704efe08cc35cfd80b23a23fd1a81": {
+      "action": "formula",
+      "text": "y=2(x-1)^2-3"
+    },
+    "0a9df09e98cb42df833494dc9ba7512b2319cee51128264211d0447c3ced7261": {
+      "action": "formula",
+      "text": "y=2(x-1)^2+3"
+    },
+    "37323fca6994b624c799bc83ae9a2ba4a7561bffb1cc872a1c030334227290fa": {
+      "action": "formula",
+      "text": "y=2(x+1)^2+3"
+    },
+    "610205ac5d06189c12d366a67158756179c9f47628127892bc87f2908d3a80b9": {
+      "action": "formula",
+      "text": "y=2(x+1)^2-3"
+    },
+    "56dc215e61759b5b84403fdb0f4a2a0f281d4005fdce60f501a88456ad15647f": {
+      "action": "formula",
+      "text": "y=3(x-4)^2+1"
+    },
+    "5d7f8c8e5f7a32937917b05be69cb6a5e06cfe50d32b9f4f6e88712e3b44e4e4": {
+      "action": "formula",
+      "text": "y=-(x-1)^2-3"
+    },
+    "c4ef8c48867103c5d6f3e74fc89e87a79e4794bba96d22cbac7bf9303f0a92b9": {
+      "action": "formula",
+      "text": "y=-x^2+bx+c"
+    },
+    "8d4bbf78136d8adadf72e8fa60b5dacea3761831c5810d4e43801395d4e521f4": {
+      "action": "formula",
+      "text": "y=2(x+3)^2-5"
+    },
+    "9f47c1621967c2c2caa079c28981fc1a9ef1e0b9af0821b13941fbc63e36732a": {
+      "action": "formula",
+      "text": "y=-(x-1)^2+3"
+    },
+    "d447eb66d7e0651476e7d44a8102fc3ec1bd4c6be4d7ccf8de82efc57ee0683e": {
+      "action": "formula",
+      "text": "y=2(x-3)^2-5"
+    },
+    "e9b16ff5288475bf904d7db943e7add5e92ebc8642eaf3d72659420e00d8298e": {
+      "action": "formula",
+      "text": "y=-(x+1)^2+3"
+    },
+    "edae418166da0142f14479a3c92bf2256a8e48190e56fd2fafbfe352044c2730": {
+      "action": "formula",
+      "text": "y=-(x+1)^2-3"
+    },
+    "fa3598fced2ffb1f53f4944abbbf0e9b23c5accfff139a1dfbcc3c15fe51a12e": {
+      "action": "formula",
+      "text": "y=2(x-3)^2+5"
+    },
+    "40349f8a475f3570af669e64c4c5d6047dc74d5989cb8b4e8ba1ec129ed6e725": {
+      "action": "formula",
+      "text": "y=2(x+3)^2+5"
+    },
+    "9eca6da010d583675f721360f3f6530e60b1020e0222b41d29b9adc6bff6cad9": {
+      "action": "formula",
+      "text": "(a+b)^2=a^2+b^2"
+    },
+    "b478cb0cccd0381850222d253ed4244bf0bbc0aac54f532e9c0a4f1c92821952": {
+      "action": "formula",
+      "text": "f(x)=3x^2-x+1"
+    },
+    "e53f809730b2745d3a1cdfc50645213f2fe36325c59f444a7b8f3f8e7b4922e0": {
+      "action": "formula",
+      "text": "g(x)=x^2+x-1"
+    },
+    "32ff817e2fb64a5dac1b970dc54ad2f1c42add25dfc677536723ece9fd84d0fa": {
+      "action": "formula",
+      "text": "x^2+2(m-3)x+16"
+    },
+    "7bcd778d627a2d738de4f8883b2a35994b46b6a09d7672b2732abf24a6af9c1f": {
+      "action": "formula",
+      "text": "y_2=ax^2+bx+c(a\\ne0)"
+    },
+    "99cea8a37c4a31734912c32553d36d0310b265ffe99d34b877db7bb55ffd15c2": {
+      "action": "formula",
+      "text": "(7x-a)^2=49x^2-bx+9"
+    },
+    "f71ee6ad89563131bc387fe0850096ea91f5fe9782a36048ef08cdc322fbff08": {
+      "action": "formula",
+      "text": "(x-y)^2-2(x-y)+1=0"
+    },
+    "75d116f62745df2435cbd739777257fed02cc4d7d843c4e182f469af2bdab2f3": {
+      "action": "formula",
+      "text": "\\sqrt[3]{1}"
+    },
+    "467677c92787201e5df62df5eabb6c3a8c263a8644037926c42db6bbc8dbee8c": {
+      "action": "formula",
+      "text": "y_2"
+    },
+    "0a1fa511dd904ffcf4e1f5a47cd5d9419f0d30296f6f20f4df98cf08a0c08dc5": {
+      "action": "formula",
+      "text": "\\sqrt{8}"
+    },
+    "d4c1aedfbfc89875f2f57bdc7110f6c447032f2d4326867e2bb4959cf57e2e72": {
+      "action": "formula",
+      "text": "\\sqrt{3}"
+    },
+    "9a2c7a5be0823dd6fb137b7a8910bde12c36b65e3ff9dc88bab89090de5c45bd": {
+      "action": "formula",
+      "text": "\\sqrt{18}"
+    },
+    "f04c76c1d26b18e710bf3eb3ebf23fe4b2dd15bd1b6bf14a9d75bb95ef567ef3": {
+      "action": "formula",
+      "text": "\\sqrt{27}"
+    },
+    "d0f44506266f6780f889a4f311338bb581cc61c53bf127cebceff4db63eea675": {
+      "action": "formula",
+      "text": "2x^3y^2"
+    },
+    "951afca99471624088da53fd37c5b486fc46ea1472cffdce21c0eb2e71a4c927": {
+      "action": "formula",
+      "text": "\\sqrt{2007}"
+    },
+    "5a894c477e17d937f6e2570931d53d43efa2bdd4ab24d0b9931a1f26386fd17a": {
+      "action": "formula",
+      "text": "\\sqrt{x-2}"
+    },
+    "6597823c588a542c518f19fb42fa5a0dad95ecb009e23fcf103bc8750b313cab": {
+      "action": "formula",
+      "text": "10^y=n"
+    },
+    "12f264b90fba80dc6ad65634edaf6fd6ddf160401bc7e6210abb72548524d35e": {
+      "action": "formula",
+      "text": "(4+\\sqrt{5})"
+    },
+    "fbc2625619808d9bdc9d28d8adde8f324548c61d7eb34c4de17cd298700d3c86": {
+      "action": "formula",
+      "text": "10^x=m"
+    },
+    "846f6c9b6bbe9bbb6a1d640bd1c8e0b6ed54364a8ffb83aac471afd62e50a1f6": {
+      "action": "formula",
+      "text": "S_{\\text{甲}}^2=2.0"
+    },
+    "aba6714a9a58a8df0273f8ae9227ff21c9c6291a93f63ab9d82877a52bee0bc4": {
+      "action": "formula",
+      "text": "S_{\\text{乙}}^2=2.7"
+    },
+    "d23fdfe0825a62c5625a3b368fd564d5ace790cda8054a7b84cd709dbe55e9fc": {
+      "action": "formula",
+      "text": "2b\\sqrt{-ab}"
+    },
+    "5b8b47db4d1225a1023a059079f23c30d14c72a770328614cfd3ed12ea02c60a": {
+      "action": "formula",
+      "text": "50(\\sqrt{3}+1)"
+    },
+    "d5e861c6dab0c6d848a9f5dd677385e82b4518d3673713d14abdfa129da606b6": {
+      "action": "formula",
+      "text": "\\angle AOP=60^\\circ"
+    },
+    "c6e5fa58e0c1d8b0943a1b84c4fb5acf73879dea7b16306b53ab0d3267239022": {
+      "action": "formula",
+      "text": "(x^2-9x+20)\\sqrt{3-x}=0"
+    },
+    "8866a8004067749bc5954bf7a257469980a0b051145923a13ed3ba1b3a28639e": {
+      "action": "figure"
+    },
+    "55829781c2084ac9995a41d2349a14229d15d0be83919590f4d5c483f6025c8e": {
+      "action": "figure"
+    },
+    "ab7ef1ebf7de068f0a36208fce95d92f38d1da6fac48070357ddd95c3e4f7a82": {
+      "action": "formula",
+      "text": "(0,\\sqrt{3})"
+    },
+    "0bf6baac28171b7072826d8d38ff30a68eb71fd62ceb6b10f9cbcdde02b8d1f3": {
+      "action": "formula",
+      "text": "(0,-\\sqrt{3})"
+    },
+    "b0e940f8599f463e181df3c772da96a6f78579af190c99e900185fc682ae0691": {
+      "action": "formula",
+      "text": "3000\\sqrt{3}\\,\\mathrm{m}"
+    },
+    "601510160e9f6b5c7a0752d48ec2eec12f847c5b8f4d4e660f0f740a0b065172": {
+      "action": "formula",
+      "text": "x^2+Px+q=0"
+    },
+    "ab890f15d93ace48f2d623afd03b7854685e9c5b5f28dec0b3ecddd033bb26d5": {
+      "action": "formula",
+      "text": "(0,\\sqrt{3})\\text{或}(0,-\\sqrt{3})"
+    },
+    "befbf7d9e8b28070cb7cc619b4efd6d5d259e8734bae0acbe096a10aa10eeb92": {
+      "action": "formula",
+      "text": "3000(\\sqrt{3}-1)\\,\\mathrm{m}"
+    },
+    "67f5670a526bd313b68e4e09d55c1c0d17f3b357d79e5c414b68c08e5685a74c": {
+      "action": "formula",
+      "text": "(\\sqrt{3},0)\\text{或}(-\\sqrt{3},0)"
+    },
+    "8d08bc4d16727000f03fa1f49ea71f1ef3987ed9866d29869396e74c358ccd28": {
+      "action": "figure"
+    },
+    "6da30b05556e83470862f307d798274072286abbe896755af0f9143b78f62b75": {
+      "action": "formula",
+      "text": "\\sqrt{a^3}"
+    },
+    "29439191314e507f5ef5c025f8b442409012c84a0317b9b946b0cf36919fcae4": {
+      "action": "formula",
+      "text": "\\lvert a+b\\rvert"
+    },
+    "c3652eb4eb848bbb78903019d5d08970a14269f94f17d50469b564cbb1e50e4f": {
+      "action": "formula",
+      "text": "\\sqrt{a^2+b^2}"
+    },
+    "610cc808cbf3fa6b7d18098f2c386438c7b531a39c22af96e352ccc9d17d2b15": {
+      "action": "formula",
+      "text": "\\sqrt{3^2}=3"
+    },
+    "067fc5f15b0c93f55f617910026a8c76801b11d7bb3948baadd469c03b7ebb93": {
+      "action": "formula",
+      "text": "(x_1,y_1)"
+    },
+    "75762b9747d540776a1b597530bb263561ab06a16f51c745e2a55e7972a4e0b8": {
+      "action": "formula",
+      "text": "\\sqrt{x-y}"
+    },
+    "5ba320d7734f4085a1fc72dee46f6c8a102d7a0ffce9b736c474c537447c12bb": {
+      "action": "formula",
+      "text": "(x_2,y_2)"
+    },
+    "904939aa21f06692b850827e320b3f1b54bfad69a4148175deb49e7ea6d5a72c": {
+      "action": "formula",
+      "text": "\\sqrt{a^2+b^2}"
+    },
+    "f56db9999e10de7246eac0033db2a52547ea560e56a4b4898402926ddd89bdd7": {
+      "action": "formula",
+      "text": "\\lvert a\\rvert-\\lvert b\\rvert>0"
+    },
+    "e9ac7812ced8505fdf8b623c213af9671de61d165c048a2aa232ed0bcaf771e4": {
+      "action": "formula",
+      "text": "\\sqrt{a^2}-\\sqrt{b^2}"
+    },
+    "91268a8725ba0204049e0976d040dd0b349d0b218439052a87c2f7dcff085fa0": {
+      "action": "formula",
+      "text": "m\\sqrt{2x^2+5x+7}"
+    },
+    "f074fe155d1c433f84e44a99396ac6e2cc26d34e6a45512be69944a6c42483c2": {
+      "action": "formula",
+      "text": "\\lvert x-2\\rvert+(y+1)^2=0"
+    },
+    "671e1b71549169bb7d6e6e9bc3bab5db7ea9eef4a73c3180bacb4249c820b353": {
+      "action": "formula",
+      "text": "\\sqrt{x+y-1}+(y+3)^2=0"
+    },
+    "2a858a1f393f8b36ae1968e441de4d46ff1b0e0cd7b245fb84552cbaaa83bbb1": {
+      "action": "formula",
+      "text": "\\sqrt{a^2+1}"
+    },
+    "70d85696059165c67343af687e7a0ba9248bbf69896ba0fb0672d4d52d0909ba": {
+      "action": "formula",
+      "text": "\\sqrt{x^2-9}"
+    },
+    "96b0f5d792dc968aa6899277435350321b7f91aecf9e2657605dc65233f50a55": {
+      "action": "formula",
+      "text": "\\sqrt{(-3)^2}=3"
+    },
+    "227f290446af7fdb738cb44552608000712335da0e9f1bd65a692670349fb52c": {
+      "action": "formula",
+      "text": "\\sqrt{(-13)^2}=\\pm13"
+    },
+    "b50effc99fbf7f5038973d0dc6b8824f034b5e4d4ba03dd75251d06d11d9ead0": {
+      "action": "formula",
+      "text": "\\sqrt{5x^3y}"
+    },
+    "7797ff62935bbd9b76db86658ae2bca17802e38b3a9eac56eae7a2e83bf5f081": {
+      "action": "formula",
+      "text": "-\\frac{1}{2}a^2\\le0"
+    },
+    "1b5e6ae8af39dd49f817f2a0484a2df22af1a26a42ab449a32c55e763e4c49b1": {
+      "action": "formula",
+      "text": "\\sqrt{x^2+y^2}"
+    },
+    "f9a091a09e74d44bff0514b44b0c8454359238c8d0bc33a715512a221f6f85f2": {
+      "action": "formula",
+      "text": "\\frac{10000}{x}-\\frac{10000}{x+50}=10"
+    },
+    "836512cccdcf4e87fea42f5cf018de9c5d7d561c492dc0745a3fe38a1115aa11": {
+      "action": "formula",
+      "text": "\\frac{10000}{x+50}-\\frac{10000}{x}=10"
+    },
+    "598952535c201eb727d0a8e873d6e829febdee172ddf7b373ed4cd9b8a832a4f": {
+      "action": "formula",
+      "text": "\\frac53"
+    },
+    "246c4b24e56810dacf91442bba422de928f43de27d1ec55b638efbaf4f0f8961": {
+      "action": "formula",
+      "text": "y=\\frac{k}{x}"
+    },
+    "1cc75c0bf389908b5d20bd4fe47414a9e7a77154f3ada201d88c683a165609a8": {
+      "action": "formula",
+      "text": "\\sqrt{a^2+1}"
+    },
+    "e6571b792935afc2e20c6b08aee6bbfb344e1a0895e41d3f1c0957cea173b4a7": {
+      "action": "formula",
+      "text": "\\sqrt{1-m^2}"
+    },
+    "718f41d119afafca97bb93f59d6fcb391e81d306219c28bdb9b710e32e962140": {
+      "action": "formula",
+      "text": "(5\\sqrt{3}+2)\\,\\mathrm{m}"
+    },
+    "711331c4abc7ece70923721b9f47e7647f2481ca1d4e547a0b0b5b5d394b84a8": {
+      "action": "formula",
+      "text": "(10\\sqrt{3}+2)\\,\\mathrm{m}"
+    },
+    "b7afe3f7afced5129395e2f8425bb72bc8932711d8c9cd523f6fcef891741f65": {
+      "action": "formula",
+      "text": "(15\\sqrt{3}+2)\\,\\mathrm{m}"
+    },
+    "fa8a67cd6798ee86a8a92dd874064fd3cab12ef3755c1359890ce28c9dcabac3": {
+      "action": "formula",
+      "text": "(20\\sqrt{3}+2)\\,\\mathrm{m}"
+    },
+    "360df08ea4f6b21e4a0ac8cd2adbed015f89829f5ced6fb517f51c5b4d456e85": {
+      "action": "formula",
+      "text": "(\\sqrt{3},-1)"
+    },
+    "23e25226141d1665bcc2b9ddcbbd74aad0ea1b41aab0941c312c4fb34c1c1c5e": {
+      "action": "formula",
+      "text": "\\frac12x^2+3x+\\frac52"
+    },
+    "69f3b9062320b6898353689f0b6d9876f1a2186d8c994a7244e3868f2c77665d": {
+      "action": "formula",
+      "text": "\\frac{10000}{x}-\\frac{10000}{x-50}=10"
+    },
+    "8b887566a0e1e0e88dcadc6da081da37dfde1179b4245c949919900b3965e004": {
+      "action": "formula",
+      "text": "\\sqrt{3}\\approx1.732，\\sqrt{2}\\approx1.414"
+    },
+    "20ebcedffd1183c44d04a7a3f002a6e5ed693708f47efa32e0324231ed156a20": {
+      "action": "formula",
+      "text": "\\frac14"
+    },
+    "7853c6bdf7b849f4bebbefc5d7c4095380a2ba9a2a7c5af043956ea87a0146e2": {
+      "action": "formula",
+      "text": "\\frac12"
+    },
+    "07dead5081abec13726455b40a8be9b185ba9a5d34d8232c0752c56da44cc74d": {
+      "action": "formula",
+      "text": "\\frac43"
+    },
+    "fcaf522fe696180858a7add4fa35c938a804043b39e0836813797310d4a5d891": {
+      "action": "formula",
+      "text": "\\frac34"
+    },
+    "e6627dffd299cf74bfc73133a7e045e7ef0c50104be8286252e057af397e3460": {
+      "action": "formula",
+      "text": "\\frac{k_1}{x}"
+    },
+    "040e19b4a425d61214d96394b70f898d33f5f61ac04926e52b83f14ba19538b1": {
+      "action": "formula",
+      "text": "\\frac{k_3}{x}"
+    },
+    "ac18e7ee126e0f3f56b54468227f20558bbce5070fc52d5496433c13591178ec": {
+      "action": "formula",
+      "text": "\\frac{k_2}{x}"
+    },
+    "e0905e3bbd47a28856eda63bd736d82e2e4cfb74d2bec6e828be449ab85abbd7": {
+      "action": "formula",
+      "text": "\\frac{x+4}{10}"
+    },
+    "c4f42007e539467768d320c1d617e1cf0e20cfa31bdbc6e61a226aeafd16d6bf": {
+      "action": "formula",
+      "text": "-\\frac14"
+    },
+    "f004faec9db2c74bef49b12db373e5ef0c75c6dd217deb82f4edde3268f3daaf": {
+      "action": "formula",
+      "text": "y=\\frac{k}{x}"
+    },
+    "95558df17c8f4cbf79947a37230ba532709a95bdb188124506f45d2dc1e64257": {
+      "action": "formula",
+      "text": "(1,-\\sqrt{3})"
+    },
+    "ba015d82f88c9cc789dd95160c3ef01e5e3f5e2c23cb4f4369b2f79e0a2314cc": {
+      "action": "figure"
+    },
+    "b3bfae5c8de9b37c16c1765c60774bfa995fa7523fb2ed1c1e3784783dc1820b": {
+      "action": "figure"
+    },
+    "2ba925a984d07c64721a95abc025b4d130bc1ce45780e339a21fbfb200895b9b": {
+      "action": "formula",
+      "text": "\\frac12"
+    },
+    "3a8f06f47e04341805b0c619f2a1f624b2d3d60a4332605af0c6236ac8c4dc7f": {
+      "action": "formula",
+      "text": "\\frac13"
+    },
+    "462129285216d827c0df01b768fd94416d4f7adf302873b4866caef421364adf": {
+      "action": "formula",
+      "text": "\\frac34"
+    },
+    "72bbb25703843fe155460e863c15c2fb5c0d534bc6a890cc961ed960d705757e": {
+      "action": "formula",
+      "text": "\\frac12"
+    },
+    "7933dd3cc8bc5bd3caba67e622239ca8f23bb500385fed47e42e0755e32d16df": {
+      "action": "formula",
+      "text": "\\frac14"
+    },
+    "93836f62817aeccd488bfab63d6ce317c5ae580f6ec80a5c2c182ca0f124995b": {
+      "action": "formula",
+      "text": "\\frac12"
+    },
+    "ce7ebbc25dc60dd93d0413cb2e5380455080d165f2ad56d50bd2085b4d81dbc4": {
+      "action": "formula",
+      "text": "\\frac92"
+    },
+    "e97995dc007a304a7b7b6fc502479bb36e648b0eceaa1714f335caec5b76f4ca": {
+      "action": "formula",
+      "text": "\\frac15"
+    },
+    "f2df5c2ea5b4b529e34c34b5a0e0a530a9e8aebf319ac26dcf5b79e77e63ee13": {
+      "action": "formula",
+      "text": "\\frac12"
+    },
+    "f995302cff4a5a27e255a23c214a132ac9d8b22c7acf373a15b818889e8a2e3f": {
+      "action": "formula",
+      "text": "\\frac52"
+    },
+    "6511eddffa9da71c25c512d3cc117b63da9bf6aac4d37c18022c69cf30dfb502": {
+      "action": "formula",
+      "text": "\\frac14"
+    },
+    "452a6725700447da8082512b1bf5f2032de310de16bf5206b83ca8f20fb53a46": {
+      "action": "formula",
+      "text": "\\frac18"
+    },
+    "652fc4431371095418e6d24525de1ad3afeebb99e7b8912b7d5a7d79476a65ae": {
+      "action": "formula",
+      "text": "\\frac13"
+    },
+    "059b031fc52605bf855773d23ae5d0ba090e1a375de37ad25d04d2a6e335978f": {
+      "action": "formula",
+      "text": "y=\\frac4x"
+    },
+    "404ad0a6bc7a1a23bf4018defd3e9061b6bf403a98f8c961b32f748bf12a08fb": {
+      "action": "formula",
+      "text": "y=\\frac5x"
+    },
+    "5e4c905510318fd62d5ad45fe0a94493d4b2ca3247e7ac99fee07fd6346f21b8": {
+      "action": "formula",
+      "text": "y=\\frac3x"
+    },
+    "7203aeeba11feaa042ef1bd9cdf1748a6be4721a95b60a5712571efe8ec3005c": {
+      "action": "formula",
+      "text": "y=\\frac2x"
+    },
+    "781d849ee1765cceb8f6a21373c9892bac2bb62da0fe27f4e9c30ca0dea5f6e2": {
+      "action": "formula",
+      "text": "-\\frac94"
+    },
+    "b705bb4e9793afc331751ff50029eaffb7ea059181f27a80e7689ea3a512c1cd": {
+      "action": "formula",
+      "text": "y=\\frac2x"
+    },
+    "0243a74fd2b02e7b6ec1c815d225c0ed5f40d55343a44bc0f98cc7d8dd5119b2": {
+      "action": "formula",
+      "text": "\\frac{15}{50+x}"
+    },
+    "10162c9157ace65629246790deed6c4945efeb9ed36e96590e3f394368f57ead": {
+      "action": "formula",
+      "text": "\\frac{15}{15+x}"
+    },
+    "b76d704518e5cf4c2a6aa5bd88e46e8d5c7c308c1f00bd8953e120b27eea2ea9": {
+      "action": "formula",
+      "text": "\\frac{50}{50+x}"
+    },
+    "fb52500d496d7da934498d20f628dafd146a7fe1f45b6c4d6cea32b5f696457c": {
+      "action": "formula",
+      "text": "\\frac{30}{50+x}"
+    },
+    "1a92505ef4466a42f1da343ead696704761edeb53e79da8cff68b1292f018b1d": {
+      "action": "formula",
+      "text": ">-\\frac94"
+    },
+    "9ffa7c8a9441273cd2d673133bbb5ec1be22d3d22e79ec80fcaa78f7d53cc303": {
+      "action": "formula",
+      "text": ">-\\frac94"
+    },
+    "c1a14fbb74e48215d85a59653700e4d1bba2ac7933be85bf78d2f06955ce1b10": {
+      "action": "formula",
+      "text": "-\\frac{1}{2016}"
+    },
+    "037d54e3ddc912a12978a8231b403e2a51f496d26167094c281b5fafc67dd209": {
+      "action": "formula",
+      "text": "3x^2-\\frac2x=0"
+    },
+    "2cedd325748fdfb850243c5523f399e5bba801f7f59362d531fb78ef16fd29b8": {
+      "action": "formula",
+      "text": "\\frac34\\times\\frac{90}{x}=\\frac{129}{x+3}"
+    },
+    "38931dfdadf39d4b2ade820a86cd8f9b79c6929a3dc5156cf716ad8aa2818a5f": {
+      "action": "formula",
+      "text": "\\frac{90}{x}=\\frac34\\times\\frac{129}{x+3}"
+    },
+    "dcb95762ccb32460ce213b66006c9e73ea8256dbb14b396b764ef824ba0f16a5": {
+      "action": "formula",
+      "text": "y=\\frac{k}{x}\\text{的图象过点}A(-2,\\frac12)"
+    },
+    "9a71d319d37f3587260246bfa22655c1d4af17897fdc86853da9dc8acc4cb097": {
+      "action": "formula",
+      "text": "\\frac34"
+    },
+    "04e8bc7355a9988ec2d840151f6ab9e89bbeba4825b146d40b9a2c5208335a2e": {
+      "action": "formula",
+      "text": "\\frac23"
+    },
+    "14719d9e2923823487526aa42a50c41c581a134769871ab805386c101c33b20a": {
+      "action": "formula",
+      "text": "\\frac83"
+    },
+    "1696fb93fe17cb7f68baafca3cbc8bb71786b522404f9dbc5d92e43a92a70ce5": {
+      "action": "formula",
+      "text": "\\frac43"
+    },
+    "1ffaa6ba1c884c2f40895dd899b2eb57fe449af6518b719efcf7e776b55decf2": {
+      "action": "formula",
+      "text": "\\frac52"
+    },
+    "2e5f7a02c050cb9f8c94f74ee3264ac9f0d3a6576e61240419f9f5b90c691964": {
+      "action": "formula",
+      "text": "\\frac34"
+    },
+    "6f8cab3ff95dd1d8c02f1178d9d269750ba42d43c6d81ea6db7d698c8897adca": {
+      "action": "formula",
+      "text": "\\frac12"
+    },
+    "7897088dd1cbfd9d40df4b62feac7a1b43f72fb2e802fa7f36a61eb76da31948": {
+      "action": "formula",
+      "text": "\\frac13"
+    },
+    "83525a3c912d6d57cf740cd7e3c4731b0c4a695a3122af12acb17ab4712bf00d": {
+      "action": "formula",
+      "text": "\\frac34"
+    },
+    "8d0fa7adcf162928bf440c54e3a08fd07d18edfb876d454afedc1aeb08521835": {
+      "action": "formula",
+      "text": "\\frac12"
+    },
+    "a4b96a90063dd59fa7bc0cb4031b9c33f9b834db341c1df9c9dc67300a3f8785": {
+      "action": "formula",
+      "text": "\\frac45"
+    },
+    "af687464a9a701c083e44023426800e8b137aa10be2a1ac9df8c6b12676321fd": {
+      "action": "formula",
+      "text": "\\frac54"
+    },
+    "cec3d2f5ff3ba7345ab678a067c1b90aec08b1add8593fd9135e76ba1f28aca4": {
+      "action": "formula",
+      "text": "\\frac92"
+    },
+    "d2ef304fd175d9e8ce9e8e5cb7da6a460bab650529cef09c3a68a983ed64f91e": {
+      "action": "formula",
+      "text": "\\frac13"
+    },
+    "00ed1f621dc1465fdc8bf3994fc71a30279e7d6fdfa1485793d3fc4a5da85305": {
+      "action": "formula",
+      "text": "\\frac{k}{x}"
+    },
+    "262ebda194a49ba92e3e1f4ad94a19232d3bcb9a20262742abf77952af8acbfa": {
+      "action": "formula",
+      "text": "\\frac{k}{x}"
+    },
+    "6c81d1b09b36bd4045cb29d15b7ce6e168a8449dec9fddf5b9c85af2000a6c2c": {
+      "action": "formula",
+      "text": "\\frac{k}{x}"
+    },
+    "94dceb151114de703bf0fdfea87cc6e86ee2eb89c1c98609607f7eab4aa4738e": {
+      "action": "formula",
+      "text": "\\frac4x"
+    },
+    "9a89c44f75026ab2476959c9da6c1cc23df7a16f2dba14b1e02e56fe89ffa95e": {
+      "action": "formula",
+      "text": "\\frac8x"
+    },
+    "1ba857ee5b57b37761af0e1b9c0e3007d6377e6301e961b0e741f841ee8dedde": {
+      "action": "formula",
+      "text": "\\frac ab"
+    },
+    "562daa22f734371f319940f45586e71845f98cf54fa6d0393e6175104e667693": {
+      "action": "formula",
+      "text": "\\frac{k}{x}"
+    },
+    "8217852a95d7faa52d1c568ca05efcbe07c58c518a7f6762126223da73a5b7d9": {
+      "action": "formula",
+      "text": "\\frac k2"
+    },
+    "a8d47270a1b4080f42a7d53dbc5d92aa200a7b592bee35139fea19bb459d64c0": {
+      "action": "formula",
+      "text": "\\frac{11}{4}"
+    },
+    "2e3cabb7f345fb00fd70dd1575dc67bc47159dd4727133d709a8b6d7824f97b8": {
+      "action": "formula",
+      "text": "\\frac{-3}{x}"
+    },
+    "cb2f40ead6b09b715baae9e337b6d36828ec913eb61baaf7e9c47bfc4f6eaa0e": {
+      "action": "formula",
+      "text": "-\\frac92"
+    },
+    "95bd770a1db40aab7bd7bb35a02d3ef08aca0a6387e8a0ae34e16d01e1cef87a": {
+      "action": "formula",
+      "text": "-\\frac12"
+    },
+    "73f84e5432d7451680c2ff90199bd4f7c700aaff5a977f2d97e3daa670869b42": {
+      "action": "formula",
+      "text": "-\\frac ab"
+    },
+    "557e7da1fde585ceb20381c982120cbc207134485ba6b0307bc77b54dd93bacb": {
+      "action": "formula",
+      "text": "\\frac{120}{13}"
+    },
+    "e89a0693b009dc1bcc3799012e55964e6ceec5e311ac5e3a3e0ef6ecd9576efc": {
+      "action": "formula",
+      "text": "\\frac{500}{V}"
+    },
+    "a8377c704dad46b4be954c0139453e6cf4730aeb71acd45fd2f90d8e24731598": {
+      "action": "formula",
+      "text": "\\frac{1+b}{1+a}"
+    },
+    "a52531e3e4fbf6454051c7e759f51fb2b786b1704b136ef5e075b40acf0d0e98": {
+      "action": "formula",
+      "text": "\\frac{a+b}{2}"
+    },
+    "5cbe59bc1eb243ba4b9c4f9b40c38336013cdb1bc09f4ecdc7398c2504fd80d2": {
+      "action": "formula",
+      "text": "\\frac{1000}{V}"
+    },
+    "7d601b9688314321855443954faede8b999d7959846507265634875342650e52": {
+      "action": "formula",
+      "text": "\\frac{1440}{169}"
+    },
+    "820689a2e8886001a7a7782e0bf730d6160b84823bfe493bb10f0314ee1f70b3": {
+      "action": "formula",
+      "text": "\\frac{8000}{x}"
+    },
+    "ffd6352837040f8616f513b66da68d9763380bb22de0325a38c49edf26058953": {
+      "action": "formula",
+      "text": "y=\\frac1x"
+    },
+    "17f1e9bdd09c98d27cd054db367ff1fb95d2ba59bd7678b48c92f535137ee57b": {
+      "action": "formula",
+      "text": "y=\\frac6x"
+    },
+    "348c2f97ad842a8dfa2d1925a3864f716b452b95879733ad291d6b4352fc0fa5": {
+      "action": "formula",
+      "text": "y=\\frac2x"
+    },
+    "aa5fcc81e3bc495b64f07570648c6f3ee72a229005c78d8a2726ae81e0b32405": {
+      "action": "formula",
+      "text": "y=\\frac1x"
+    },
+    "ebafb7113ea7659b992ee4d32848c4403c94ba4c4fc3f02c2f5375866754ce34": {
+      "action": "formula",
+      "text": "y=\\frac{k}{x}"
+    },
+    "957b3a658213deb06ec55793d42f0ad48c3507c830f40854d0179c4b4eeaa43c": {
+      "action": "formula",
+      "text": "\\frac{1}{2016}"
+    },
+    "51ec8ca377246bce0ad1c945ebaca1102f69e7f49eb5896b0102c8367df0754e": {
+      "action": "formula",
+      "text": "y=\\frac{1}{2x}"
+    },
+    "bf2dafce36b36c9c2753b521228346f65137ae6b08efa2139c34a44953c0e399": {
+      "action": "formula",
+      "text": "y=-\\frac1x"
+    },
+    "c62ef0ddb95d57e4a0767976007aa2415faee8adf82f223a607bca7474fcd7ac": {
+      "action": "formula",
+      "text": "y=-\\frac2x"
+    },
+    "5e895b6283151b0ccd27c05d621ef3f4c4d02a88283802d9d7fe39fc1773a2f1": {
+      "action": "formula",
+      "text": "y=-\\frac1x"
+    },
+    "bf6f46fc5204249e5485360702439a8fa6fdd24f51f2785206557c018adbf385": {
+      "action": "formula",
+      "text": "\\sqrt[3]{(-2)^3}"
+    },
+    "37f194a34f0fc310619df892db82fdb43e64a1a3bb7e37f8ce2eb2cc6ec5f0b8": {
+      "action": "formula",
+      "text": "y=\\frac{-1-a^2}{x}"
+    },
+    "76d4635bd013be3d609e630fd2ad95f1989e61eb53bdfe2aa81038e9cc3aae97": {
+      "action": "formula",
+      "text": "y=\\frac12x+b"
+    },
+    "afa384d55f373287987ac06d288954107e075f5079633d10e121d92cb48d9ef3": {
+      "action": "formula",
+      "text": "\\frac{-x-y}{x-y}=-1"
+    },
+    "b27938c2459d6b5bda5a81e9667271c1b1510a557111b54295d05a152af7d609": {
+      "action": "formula",
+      "text": "\\frac{n+10}{40}=\\frac{n+1}{43}"
+    },
+    "b4cdeea71c4181b169d329c30a50f1c6a9b893949a1234a43e0130e7b71daab1": {
+      "action": "formula",
+      "text": "\\frac{n-10}{40}=\\frac{n-1}{43}"
+    },
+    "944a71e720a04b10dc439d28eb31c2f8848da7478abb5fcefe683772d4e5ea7a": {
+      "action": "formula",
+      "text": "\\pm\\sqrt{(-25)^2}"
+    },
+    "0bf9c0a1f0cd2a4b1cece06e4552fd5542fef12fc33e000e9d3089d886e087be": {
+      "action": "formula",
+      "text": "\\frac{2\\pi(60+x)}8=\\frac{2\\pi\\times60}6"
+    },
+    "d9c4163993ce05f73d7fd81d4b78dcf49cc21c96445bf7bf21be20a50db440b3": {
+      "action": "formula",
+      "text": "\\frac1{1+a}-\\frac1{1+b}=\\frac1{b-a}"
+    },
+    "2b7c361ed461500631a4d90073b25a758f865d0d7c2b406c1711f7e9fba88391": {
+      "action": "formula",
+      "text": "\\frac{2\\pi(60+10)}6=\\frac{2\\pi(60+10+x)}8"
+    },
+    "9eebb54d17ddfc8cae6e4c265105227f71dd74aecc783658003b518cac9564a5": {
+      "action": "redundant",
+      "id": "EMB-P-WEB2-TIKU-3855100",
+      "required_context": "函数y₁=x(x≥0)，y₂=4/x(x＞0)",
+      "evidence": "原网页紧接公式图的文字为“＞0)”，v0.3已在前文完整转写两式。"
+    },
+    "0f2987ad5aae564ee8d080ea10edabf9b39be47a0b70bf17657e30c4f095aabd": {
+      "action": "formula",
+      "text": "\\frac{10000}{x-50}-\\frac{10000}x=10"
+    },
+    "cfe49380e9e71af510e4124a64254a82d859cbfddd13422d93cdb39fb0e9e5b2": {
+      "action": "formula",
+      "text": "\\frac{\\sqrt{5}}2"
+    },
+    "3c3196138641dc5b059929619caae992278ad46f8e76f3b87e63009838e7c9da": {
+      "action": "formula",
+      "text": "\\frac{\\sqrt{3}}4"
+    },
+    "ca7c000640b504aaf4d3692ce753a9aba606ea240c8eadee267a9f42b9d8710b": {
+      "action": "formula",
+      "text": "\\frac{\\sqrt{3}}3"
+    },
+    "16db92cd322ff7151e5e69e92eb46f2e074fec9549c96711ba998ecef2498420": {
+      "action": "formula",
+      "text": "\\frac{\\sqrt{2x}}8"
+    },
+    "0b0c484fe9ea6f804de19f0a586c864c11cf56aebfa5ffdeed914ece53b49999": {
+      "action": "formula",
+      "text": "\\frac{1\\pm\\sqrt{5}}2"
+    },
+    "7bfaa6b81a3da16b28433ce523fbd0956720b6e27bce6ff4d5801b73d6a5bcac": {
+      "action": "formula",
+      "text": "\\frac{3\\pm\\sqrt{5}}2"
+    },
+    "b936454dc6900e8754468c58ae2a8c68d0936f136dc118dd5b2f50e07e33e6af": {
+      "action": "formula",
+      "text": "y=\\frac{k}{x}"
+    },
+    "f65431206cb083d01392cae3be092c447217f1aabc9758a2818fcd5334111511": {
+      "action": "formula",
+      "text": "y=-\\frac1x"
+    },
+    "59aa60b30a240d2b6215dba494d2a63d8caf08945e4b122a42afa5536d0b1186": {
+      "action": "formula",
+      "text": "1-\\frac{\\sqrt{3}}3"
+    },
+    "6ef0a164137c180820bc684aa5f15db4462aca13d092326d987f9fa339bb7d20": {
+      "action": "formula",
+      "text": "\\pm\\frac{1+\\sqrt{5}}2"
+    },
+    "a3c311ea0e4e0033fff369502f05911e5f401aab143f67758e393a5165426792": {
+      "action": "formula",
+      "text": "\\pm\\frac{3-\\sqrt{5}}2"
+    },
+    "09340c270ed6033a4842bbb23935aa94a2696add006660d1cb17df2c6ed7ea4e": {
+      "action": "formula",
+      "text": "y=\\frac{1-k}x"
+    },
+    "2b6ea5f7c0ec7717a06053b3918dda24d81c9dfb9e99f8c42d888ee57f098590": {
+      "action": "formula",
+      "text": "(\\sqrt{2})^2=2"
+    },
+    "5ea0ee51f2e74188024969c9520137634f6492fc9c3993ac3e6dfa0fa0be8493": {
+      "action": "formula",
+      "text": "y=\\frac{k}{x}(k<0)"
+    },
+    "796c6984bd2d7b6ed15ae17830aaab0142a52c4b47e7a5a68d1e747e34e9ffe2": {
+      "action": "formula",
+      "text": "\\frac23"
+    },
+    "fc73b354394a9ec0f3afa06579147e11435e4cf6d287e1a66afad171fb014e66": {
+      "action": "formula",
+      "text": "\\frac13"
+    },
+    "d90c6b5c54b3da6d5fcba7db9205029a52d39f306302b99bf3a1cf736f90143c": {
+      "action": "formula",
+      "text": "\\frac x2"
+    },
+    "e73b77d20e77350481325db9acdf7525146821ce2139d0c3a8a213e96137d424": {
+      "action": "formula",
+      "text": "\\frac15"
+    },
+    "b3c8bdacb6b23308cec11e991f3a820e2d2b8dbefa1f686a50b515aa2188d413": {
+      "action": "formula",
+      "text": "\\frac{k_2}x"
+    },
+    "aea14471a7b959eca7764860e5e5aee14cfe00f1734982263c252e4922215b67": {
+      "action": "formula",
+      "text": "y=\\frac1x"
+    },
+    "c74c13c4e90b3e09487da70baca0b5ea0144a4391ca3ab16c36ec3cb7968f05b": {
+      "action": "formula",
+      "text": "y=\\frac{k}{x}"
+    },
+    "d7cf1e54f417aa0b34c644860048e8fae554215f55279662e213336684e09f9e": {
+      "action": "formula",
+      "text": "\\frac{720}{48}-"
+    },
+    "db90f53058b50cca2318f3e3345f50cd56059e7064cb134924ab3505a77cbbb1": {
+      "action": "formula",
+      "text": "\\frac{720}{48+x}"
+    },
+    "f803a00d401f03bcfbd95e17c4b6a5d7b5b6a351e4aea0c9e4e7e972d9ec88d4": {
+      "action": "formula",
+      "text": "\\frac{720}{48}-\\frac{720}{x}=5"
+    },
+    "0a501aa7044544ac6f970d24645799bd7694047118c3aaa9c3fe2b621832a04a": {
+      "action": "formula",
+      "text": "\\frac34\\times\\frac{90}{x-3}=\\frac{129}x"
+    },
+    "0be10128debfcb02b77aac6668fc5cae008998b88be59030859c2f648d5a9add": {
+      "action": "formula",
+      "text": "\\frac{90}{x-3}=\\frac34\\times\\frac{129}x"
+    },
+    "53f94f90177727d89c4283b2005edff338bf7bc52e402b5f8b235326baf273ef": {
+      "action": "formula",
+      "text": "\\frac{720}{48}+5=\\frac{720}{48+x}"
+    },
+    "4a5fac5378ef76b0b93593f6904cffa565cbb2558145315917e9d3a32457479b": {
+      "action": "formula",
+      "text": "\\sqrt{(1-\\sqrt{3})^2}=\\sqrt{3}-1"
+    },
+    "01c6c1e6843ee5e8b7fc2a15ce470376f2b00ec74cda7d60795f5345a9115124": {
+      "action": "formula",
+      "text": "\\frac{25}{x}-\\frac{30}{(1+80\\%)x}=10"
+    },
+    "3d26839cf86a3b4db4e625ee335e4fa6a76129826a7ad71d19122fb36b29e491": {
+      "action": "formula",
+      "text": "\\frac{30}{(1+80\\%)x}-\\frac{25}x=10"
+    },
+    "8b0c89db8568ff33010de1d3b43e5d666e0b1b1d0cb871ca52ffcc91ab7bfe45": {
+      "action": "formula",
+      "text": "\\frac{30}{(1+80\\%)x}-\\frac{25}x=\\frac{10}{60}"
+    },
+    "dab215517cef7c0580502f341c16b0eb88af3c927a367c1ecf4adbb43f52a3e8": {
+      "action": "formula",
+      "text": "\\frac{25}{x}-\\frac{30}{(1+80\\%)x}=\\frac{10}{60}"
+    },
+    "37edf1a5b0990a7812cdf8ef819e17dc76b4dceeffcb29b97c6938b6592e7c43": {
+      "action": "formula",
+      "text": "\\frac13"
+    },
+    "4aeba2c99ab770645c3a96be4f20bafd1c4d6a0f44e5128c25b9867ba6194813": {
+      "action": "formula",
+      "text": "\\frac13"
+    },
+    "043e3f111167f33ae62f63b006f263c10afe0b4a0b6edaca38f947e7641672c9": {
+      "action": "formula",
+      "text": "\\frac14"
+    },
+    "0aea6618ec0599b9febd8f20eb8ab2efb9b5c8d340d0227110ecf55f003c64d3": {
+      "action": "formula",
+      "text": "\\frac23"
+    },
+    "1c0780e1dfcf05d660993ae17250e01a31913722df1aa2971cdfd8e170878509": {
+      "action": "formula",
+      "text": "\\frac34"
+    },
+    "981f205b9d5c8f18cdb77af2519c70ee60b1a8e9341c10f7043105874aef2970": {
+      "action": "formula",
+      "text": "\\frac56"
+    },
+    "a3b6ff4bb23bb71248ff0eaa758034e71426405a0435d6207c95926ebaa8bcf5": {
+      "action": "formula",
+      "text": "\\frac12"
+    },
+    "c384214c268e6c6d0aace599d1117ce4d04bdbfc467664f323056ab7e4a6d1b5": {
+      "action": "formula",
+      "text": "\\frac13"
+    },
+    "8d065997f24a90f0f92157313236cf29b23c257fcd71f462a580fc4dca82b9de": {
+      "action": "formula",
+      "text": "y=\\frac{k}x"
+    },
+    "f51b1ae671963ebbb20bc69eb79f31bae862c222819a54f5c392807f796b8d1e": {
+      "action": "formula",
+      "text": "(-\\sqrt{2},\\sqrt{2})"
+    },
+    "28bb433ea14b0de1ae0cb08cd02b722fb4c6642bdad182e8a20e6b32d49cad56": {
+      "action": "formula",
+      "text": "\\frac13"
+    },
+    "7c9595196b65989e03fbcdd998b7a690f7d5947bdb670cbe84d338ee780f6ce7": {
+      "action": "formula",
+      "text": "\\frac13"
+    },
+    "3b0b91fca2823028a7d9c0aa4e3a95bd4d4a972b576d72aaf743095368b7cd24": {
+      "action": "formula",
+      "text": "\\frac43"
+    },
+    "86ad573b214ad8629f7ea865c58980ce93ba272f45bb2724b53ef8abfb37b4ba": {
+      "action": "formula",
+      "text": "\\frac23"
+    },
+    "aa02cd28bc46f5f24363111074bb21869c87872dd03f4182795b67e19eb705f3": {
+      "action": "formula",
+      "text": "\\frac12"
+    },
+    "c73738f7c3cc65146a0e133a7f62555db9e1e90205e6a07a8edc1e2bb1ceb1fe": {
+      "action": "formula",
+      "text": "\\frac16"
+    },
+    "e162ae2c8cf73836ace8fbfac1da61d1633c18252c564f31457b17eeb73c5665": {
+      "action": "formula",
+      "text": "\\frac12"
+    },
+    "f3594582b4153f103cd3b5016aaa028afb4ca38a505e04e4035d6b1ebcb4c542": {
+      "action": "formula",
+      "text": "\\frac12"
+    },
+    "f7226a0551097e3bb09a271e7aac9d9d7feee8df4827662e79ad01022be03b48": {
+      "action": "formula",
+      "text": "\\frac12"
+    },
+    "0fc3ee5fcda649e10616fb1a7bae9bd4d06d6606320a1c2c028820cb31039e2a": {
+      "action": "formula",
+      "text": "\\frac14"
+    },
+    "4516f31ed208f5cc21ad14856c702ed43e1a5f1b2f1d89c063b091ed769271bf": {
+      "action": "formula",
+      "text": "\\frac12"
+    },
+    "719bca8a48e7259513c3fefd220e5d44a8679158cf7428a64c9d1e8476d95c39": {
+      "action": "formula",
+      "text": "\\frac16"
+    },
+    "927a0944f3fc99d0cdb1e562dd507e87edc7aeb501edb66cf80f73d4a08d7630": {
+      "action": "formula",
+      "text": "\\frac12"
+    },
+    "a1a282826b2f47cf7b723e86a75402d937a38488f627bec023d6d23b282730cf": {
+      "action": "formula",
+      "text": "\\frac12"
+    },
+    "c435ad8376b46bdf41617ef05ae870896729a4291d1a4dd5a47e7e5928ee05cb": {
+      "action": "formula",
+      "text": "\\frac56"
+    },
+    "d9e2785e42edf911df996696f39c6b96c2769b2d1d823087ae3291deb552702e": {
+      "action": "formula",
+      "text": "\\frac15"
+    },
+    "df3cd899688afe28c990b95621cba4d8bfb266a7ea5f345ff47623f734fe66b2": {
+      "action": "formula",
+      "text": "\\frac34"
+    },
+    "f28064192943d1b956e641d622d818550b1d9cfa8e6990ee86aa63b499ffd92f": {
+      "action": "formula",
+      "text": "\\frac14"
+    },
+    "5f3a221fac0b6839247bd05a328d7b5cc3cd5763fc06bc0156c5f5482de13cbd": {
+      "action": "formula",
+      "text": "\\frac45"
+    },
+    "38f4b1b2055c81ce669732318470704aee3173188d28e1a088c50efbf29aada2": {
+      "action": "formula",
+      "text": "\\frac34"
+    },
+    "9d66b032deaa5d26f5fd296f400540544498735072a7026e5ddcce5f59373f0c": {
+      "action": "formula",
+      "text": "-\\frac13"
+    },
+    "f4578ecad9e32afac883a1c83adcbfdd5efec5339c0938a3cd968621a3d7011c": {
+      "action": "formula",
+      "text": "y=\\frac3x"
+    },
+    "9a9984791765a51568878a874cd82746999ccb89bdd8330968dee0066b6bb2f8": {
+      "action": "formula",
+      "text": "y=\\frac{k}x"
+    },
+    "15354396f1240228d0fcdcc4c1aa844255d83bde2f092d9e37f0016fa8d57216": {
+      "action": "formula",
+      "text": "y=-\\frac2x"
+    },
+    "5c09027fb7bd18d49577a3d0c5692da8f4824c4f2acc208cc1719e6a69677ee7": {
+      "action": "formula",
+      "text": "\\frac{AO}{CO}=\\frac{DO}{BO}"
+    },
+    "8d3e9203f27ea72dca221d5952ea08766711721ae5cd4af10777d76c614196d7": {
+      "action": "formula",
+      "text": "\\frac35"
+    },
+    "0f17b47ad70f5abd97be0f0825f67c6a9eed3d70076f812b39d32f42699584dd": {
+      "action": "formula",
+      "text": "\\frac12"
+    },
+    "488ecdf697dbbb2eaa546f1a97040b0907f43c23938a9b7f52f2bd03f408f703": {
+      "action": "formula",
+      "text": "-\\frac18"
+    },
+    "9588db62d3fcdb852fb3f9353062c0f8c82ac4ffd96b67afedda218431078197": {
+      "action": "formula",
+      "text": "\\frac{720}{48+x}-\\frac{720}x=5"
+    },
+    "2842b455558dee841530e6d904d226f9b8bb6b66406292cf001d89e3f2daacac": {
+      "action": "formula",
+      "text": "\\frac38"
+    },
+    "34ebfe9347e5640bcd984ed18e7828d70cac2b17ce41d42c42493f6bdd8f95f6": {
+      "action": "formula",
+      "text": "\\frac1b"
+    },
+    "5acaf67cf6be30228101bd6d8e8896211d8b6d1ae5bed909322ee71b0d2cc230": {
+      "action": "formula",
+      "text": "\\frac13"
+    },
+    "83bab889b9437f0ec2a1d427d8b1afd56f50c49a4eff1fb55e48f82f05261f85": {
+      "action": "formula",
+      "text": "\\frac18"
+    },
+    "96dab00908bfb3a155945e8b6b904e48d52393a7f2dc17c7e646cc67b085bb5e": {
+      "action": "formula",
+      "text": "\\frac38"
+    },
+    "9b37f4eca785f30b0db742dc4f7406d24faffbf6aa8caba704ece6acfb4fb7cc": {
+      "action": "formula",
+      "text": "\\frac15"
+    },
+    "c70a3144def41a400d128f0a7b93581768a242c1071697de373155047ccd4eb7": {
+      "action": "formula",
+      "text": "\\frac13"
+    },
+    "e5f9af720c120e61e55c77cc7e910f89345c9b4d868afd0ac9e54431312a4b65": {
+      "action": "formula",
+      "text": "\\frac59"
+    },
+    "fa4c2b91518a4eb48d371f730016e6fbefb0031ea83bc45dd6b8ae85cb07bedd": {
+      "action": "formula",
+      "text": "\\frac13"
+    },
+    "1bc97de259e662ba7a7fe048d6ebed14e9edaaa33ebb5a9f7f8bd0d0b014e0cf": {
+      "action": "formula",
+      "text": "\\frac17"
+    },
+    "1e0b64f00e50892b05cc5b21f3c570419ef2957cf1dc13838807eebd2b4d7e51": {
+      "action": "formula",
+      "text": "\\frac34"
+    },
+    "397f235f7c6bf018212836397618abcadc5d4d1bb1f872c185845a147ddaaaab": {
+      "action": "formula",
+      "text": "\\frac14"
+    },
+    "422414bd1ab94e9893deb17f61d7a98ddde7b86a13bb131160409f4133c3925f": {
+      "action": "formula",
+      "text": "\\frac14"
+    },
+    "48215d64314903b2dc38a43e1a379c72dc6782604417b3584b79133a5da2f20a": {
+      "action": "formula",
+      "text": "\\frac29"
+    },
+    "5425168c7d333be5ebab0a791a71d5a71bfa20f0217ee1b7f90a9f7119fece20": {
+      "action": "formula",
+      "text": "\\frac14"
+    },
+    "63bca8143f5c39da4da5ac060df9736a3360a695996c0edf76b5e121f264d332": {
+      "action": "formula",
+      "text": "\\frac12"
+    },
+    "a8a9af540dc2e03811994936c6309e823ff6e8ae231176b75296cd6c17e474a5": {
+      "action": "formula",
+      "text": "\\frac12"
+    },
+    "bd47a0105aca9a4d0aaffac09ae7a8adbf564b38d803d8f1c591d6682462e643": {
+      "action": "formula",
+      "text": "\\frac12"
+    },
+    "c36960e1c24adbf675cf2b714944cba25490cef78d9b7f89e3773f1a60cfdb64": {
+      "action": "formula",
+      "text": "\\frac12"
+    },
+    "c9a20dab254565262b525049705b772eb9884f42997c70e78d6dcf00582cfb31": {
+      "action": "formula",
+      "text": "\\frac1a"
+    },
+    "e8dc9fd91f002f514f918edd1ff22c5bf4071d4bb794a815f3734445c1523c36": {
+      "action": "formula",
+      "text": "\\frac23"
+    },
+    "efe6d0a3f9fdd68e9ecfb8c951fbfa9b62f8903ed16d4ead1ee378fd1bd4869a": {
+      "action": "formula",
+      "text": "\\frac16"
+    },
+    "0667b28112fd57779752282d3a5f27ef5f53391cbabf89a3bb9af780647cc203": {
+      "action": "formula",
+      "text": "\\frac{\\pi}{2}"
+    },
+    "be84c8ebda420d74c4142528b672cb3c33c65e45a42d5f4d698a1a0070fac26d": {
+      "action": "formula",
+      "text": "\\frac2\\pi"
+    },
+    "84917e23e48e5358b127310b126f3ae471d271eba391f3033486e17e36eae072": {
+      "action": "formula",
+      "text": "\\frac16"
+    },
+    "9695a8e50f438da4ff824edd1ccead95327a3144759d7b19323291a399a73a84": {
+      "action": "formula",
+      "text": "\\frac3{11}"
+    },
+    "bf9aa6a255aa390e25ed372813612a8da76565f6dd3672ecb14e77473603b0f8": {
+      "action": "formula",
+      "text": "\\frac8{11}"
+    },
+    "08ffd85ba2d340e9ff90f8a0fd51ee543f333a6c2f0553266b375ab6ecb73752": {
+      "action": "formula",
+      "text": "\\frac3{14}"
+    },
+    "3c58a7415d1e76ddddd13df9da30fc734d119f96b7a23e6aa52f2650573926e7": {
+      "action": "formula",
+      "text": "\\frac7{16}"
+    },
+    "48a812d2ccfdd47dfa2719f8105c2bbe315f45d2f941eb5eeceb8ab1675296f2": {
+      "action": "formula",
+      "text": "\\frac9{16}"
+    },
+    "4b92d27e57b64c819d7416875dfffba13d80bc1645ff5f8abb3bfcddedd0e935": {
+      "action": "formula",
+      "text": "\\frac2{15}"
+    },
+    "702430dab418f3ce1b506850399a2866f950166737aa990081e8a0e6fa5f7bc0": {
+      "action": "formula",
+      "text": "\\frac1{10}"
+    },
+    "7597f4020b118028259bad9b87035b2439c01c993f0634c0f314b6090c93f265": {
+      "action": "formula",
+      "text": "\\frac{11}{14}"
+    },
+    "b9d753084aff9f92ca746bd9223e6a65d61f109c9e7511ec0da2957620611045": {
+      "action": "formula",
+      "text": "\\frac4{15}"
+    },
+    "d0946ce149fc54bdc126e6ca6bcc670b9aa2efe662e94153084f6fae8a03fb2d": {
+      "action": "formula",
+      "text": "\\frac12"
+    },
+    "18692bfbf205efff5d41c4283879016f06fedc928a3c05e88e5785fab6be55da": {
+      "action": "formula",
+      "text": "\\frac1{2\\pi}"
+    },
+    "7a2388c5ad7c982fd63b639171bda475692d439fa19926e8df932d41c5f69d5b": {
+      "action": "formula",
+      "text": "y=\\frac6x"
+    },
+    "7e68192b9e7d3eef39ec80609a08f109d475d502b9fd8d14c7993dc71e1055ac": {
+      "action": "formula",
+      "text": "y=\\frac{k}x"
+    },
+    "a0698b8353f54d32ecd91fa3e4b83cf5387495c68357aa32d7a69b637ffec224": {
+      "action": "formula",
+      "text": "y=\\frac1x"
+    },
+    "cf0bdcad861766956bb142fae44f38243620b63b30f4a94c125bb7507922da5d": {
+      "action": "formula",
+      "text": "y=\\frac2x"
+    },
+    "e2deb3dde74a3546c0a264dc7e5f174b9fc2ee6de63a085b67e7eafd9122fd72": {
+      "action": "formula",
+      "text": "y=\\frac3x"
+    },
+    "6639a51c9625cb529625b647b4029aeff33ac94506cf2d044eba0b80cecc57dd": {
+      "action": "formula",
+      "text": "y=\\frac{k}x"
+    },
+    "4b2c1b467027ad7e69a2e27cf0c8b8f5f5b2b078d08cd0399ba579fc9f84cde5": {
+      "action": "formula",
+      "text": "y=-\\frac1x"
+    },
+    "04e9b66355a6278ceae725be51ddb22bce9c397a589ecd7d242734018b1a844d": {
+      "action": "formula",
+      "text": "\\frac{70}{x-3}=\\frac{60}x"
+    },
+    "72df44cb7447020ad32804bc6ff4e0d901997cd4408dc2a827f62ba3c90f9848": {
+      "action": "formula",
+      "text": "\\frac{70}x=\\frac{60}{x-3}"
+    },
+    "b93fa42dac703cf7be0060138b622f95c888f30bbd907892f269ca3a48c14ee7": {
+      "action": "formula",
+      "text": "\\frac{70}{x+3}=\\frac{60}x"
+    },
+    "d4a84c9acb83b79b506964748717470af6da007ea3a318c0437660586c636d99": {
+      "action": "formula",
+      "text": "\\frac{70}x=\\frac{60}{x+3}"
+    },
+    "02d90fa46c95a90327fef8171bfda5cbdf5bf7290d716064f9de380f4ea0d76b": {
+      "action": "formula",
+      "text": "\\frac{20x+10}{x-4}=15"
+    },
+    "7498f0709d457ffb286794001d96df4b97c7e4c0d4d97884b31509fabfa68c7b": {
+      "action": "formula",
+      "text": "y=\\frac13x^2-3"
+    },
+    "91d6e26bcc014202bc9f2dc63483544d881e1f4c84e620cad10c4a30168af157": {
+      "action": "formula",
+      "text": "\\frac{20x+10}{x+4}=15"
+    },
+    "a4472cb320bc5fc88233128ca64f20b3da9f85cf975c28f3d08b61f582502d78": {
+      "action": "formula",
+      "text": "\\frac{20x-10}{x+4}=15"
+    },
+    "a910e6295df31339f05989afac75b9246a776edccf8531958ee58f6970de1a86": {
+      "action": "formula",
+      "text": "y=\\frac{k}x(k\\ne0)"
+    },
+    "b050c07d820d46b605ac11975f80f8d498fe39cbc3ef2edf2c70728a5348c95c": {
+      "action": "formula",
+      "text": "\\frac{20x-10}{x-4}=15"
+    },
+    "659a68851c88ba504b48ae0c7c652987722ea5267d704a5b61894ded70fc1ee1": {
+      "action": "formula",
+      "text": "y=\\frac13(x-4)^2"
+    },
+    "75b2d227aab751071574c58c2291e3a97e8ce1d371c81f24886705e40c02f142": {
+      "action": "formula",
+      "text": "y=\\frac13(x+4)^2"
+    },
+    "43845480d1ee34680861a9e0e08167332e9cb2feb3f9794cc2d92755fac826b4": {
+      "action": "formula",
+      "text": "\\frac{n-10}{40}=\\frac{n-1}{43}"
+    },
+    "65a44ac1945e45725da0d08d572f6403393a2e1b4d84b26f13fb78058e6aacb4": {
+      "action": "formula",
+      "text": "\\frac{n+10}{40}=\\frac{n+1}{43}"
+    },
+    "5ce4cc10562c5c5270454df40233cfb6e87b13fe0b0fe1444cbbffbbbacd154b": {
+      "action": "formula",
+      "text": "\\frac{300}x-\\frac{300}{1.2x}=20"
+    },
+    "8a2223b2b9c7929a42874183adae3f67304d98f7e0064a113f4b955486d38690": {
+      "action": "formula",
+      "text": "\\frac{300}x=\\frac{300}{1.2x}-\\frac{20}{60}"
+    },
+    "cee68598c4a69ae0f911d2b7c47ca410a5d71265446239fd37e3b45912b1a29c": {
+      "action": "formula",
+      "text": "\\frac{300}x-\\frac{20}{60}=\\frac{300}{1.2x}"
+    },
+    "9aebf308fd26a6898f92b670bfef81b8fe45dd61733934703f87bda88ee65a1c": {
+      "action": "formula",
+      "text": "(\\frac3a)^2=\\frac6{a^2}(a\\ne0)"
+    },
+    "bce2094627c171ae3f0c7e2f7e0996d847bd450f1932315a4db10589644e958c": {
+      "action": "formula",
+      "text": "y=\\frac13(x-2)^2+3"
+    },
+    "2ccbaa290239467bfed70e17a4f3603f0cbfab23a96b07569bd20b31fded8a0e": {
+      "action": "formula",
+      "text": "\\frac{3600}x+\\frac{3600}{1.8x}=20"
+    },
+    "ce7892e86715c3993f9f4e0b70866cfe18b48ff47dea70c5fa9476c564624f1e": {
+      "action": "formula",
+      "text": "\\frac{3600}x-\\frac{3600}{1.8x}=20"
+    },
+    "0236b0923672cc87bb6c75b1c1d0450b0ef19c73fe293cbf5eb90b9e086a0758": {
+      "action": "formula",
+      "text": "\\frac{1080}x=\\frac{1080}{x+15}-12"
+    },
+    "06adf7a928c83d953637336a1342593145af2c0971c9147cddd3671d284a6d9e": {
+      "action": "formula",
+      "text": "\\frac{1080}x=\\frac{1080}{x+15}+12"
+    },
+    "91f7fd52676f39ebd93c8dde8387e8c647ea110156f9d7bba5e9fd244a37723e": {
+      "action": "formula",
+      "text": "\\frac{1080}x=\\frac{1080}{x-15}+12"
+    },
+    "9f3b417a0efd80ce40a6bd51358e598ffeb31bca73851e059f422467e0609b37": {
+      "action": "formula",
+      "text": "\\frac{1080}x=\\frac{1080}{x-15}-12"
+    },
+    "5153f0b800cc0ee7e56146acf8ea40166cefdfaaf323de077c0a56aee14b97d5": {
+      "action": "formula",
+      "text": "\\frac{300}x-\\frac{300}{x+1.2x}=\\frac{20}{60}"
+    },
+    "d52a807ccf92239b272b9f3b5890ef16e6808187aef8d4020ef4bce51cd81327": {
+      "action": "formula",
+      "text": "\\frac14"
+    },
+    "6e4e45cda6cbe7df272ae615f793ea7b8029c1d7c2229735200264a9378ccbd7": {
+      "action": "formula",
+      "text": "\\frac\\pi4"
+    },
+    "35e8acb4c6c25a85e7a4f52c7532647cdb9d6d798f62a691549bf84cb729bbf2": {
+      "action": "formula",
+      "text": "\\frac\\pi{16}"
+    },
+    "e96d0a68f124b2b649f890e5ed04043527cbb85dfff0756a6e59ed534eaf38d9": {
+      "action": "formula",
+      "text": "\\frac1{16}"
+    },
+    "26c51889df715a5887a8c600d59b76ff0cd22cbb52b612f7389cb1487bb2a805": {
+      "action": "formula",
+      "text": "\\frac1b"
+    },
+    "64ed83c93da5193686e65a1715bdc4ef172170113dfa1a3a31dfb38b7be53784": {
+      "action": "formula",
+      "text": "\\frac1a"
+    },
+    "7ee381e6c21ecc90eb9e917c88ac474d5f0f5c109e9122b7d589eaea472f6ecc": {
+      "action": "formula",
+      "text": "\\frac12"
+    },
+    "fff42210a64e12ccec2537c5ffb8a441737d2745ec52a4f8308dea43593398e0": {
+      "action": "formula",
+      "text": "\\frac34"
+    },
+    "6ca8833f527ab87bf54ba4e4e2a9e1a82ea6bfa978d4537c47d6913b37a0ba40": {
+      "action": "formula",
+      "text": "\\frac53"
+    },
+    "87822a4be48356543c36b24e2960e8fa4081e7ba26dd566d16410fdcf82decef": {
+      "action": "formula",
+      "text": "\\frac1{12}"
+    },
+    "8af6c76477500284ddaf04a256444892fa67ee5770831810860c264dbe146072": {
+      "action": "formula",
+      "text": "\\frac1{18}"
+    },
+    "fcfba25b6364e9e78a8a1fca9d1e3664c90ca9f19e5e7e375ae7288725e66c90": {
+      "action": "formula",
+      "text": "\\frac{16}3"
+    },
+    "d34f32f5e926fe33ea8f9c14700afbac68212455cb0f6f34361c1fd21ba58ac9": {
+      "action": "formula",
+      "text": "\\frac{n\\pi l}{180}"
+    },
+    "30a4fc6c1bbfe80362227a52c1e3ee822c94ff2cd9529d3154e4d51313eafe54": {
+      "action": "formula",
+      "text": "\\frac\\pi3R"
+    },
+    "73fd161cef69d23d4b1d99b2342ae97e00f53a308ae82e497385f09ca1f30489": {
+      "action": "formula",
+      "text": "\\frac\\pi2R"
+    },
+    "74c84b543a37f59308efa33bccd76a43f5ba7a053399a8219c8aee9caead0ca5": {
+      "action": "formula",
+      "text": "\\frac\\pi6R"
+    },
+    "fc724b70a91784e1718f63825c7fb73a004c5e891a6994d36b8b8e93a8427542": {
+      "action": "formula",
+      "text": "\\frac\\pi4R"
+    },
+    "8bddf2c42664c366cbc7fc8c4fb4594d0664b10b976c3bf594d090c1d31ea23c": {
+      "action": "formula",
+      "text": "\\frac{180l}{n\\pi}"
+    },
+    "8abe501449e532e8829257d24c02d8d4b68f2ba8b7f51ab1df9eb6c7a86daddd": {
+      "action": "formula",
+      "text": "\\frac{360l}{n\\pi}"
+    },
+    "54eaae2b46c3885f86b7ae778754d926780e20e848e383ce4536849ea7e7803e": {
+      "action": "formula",
+      "text": "\\frac25\\sqrt{5}"
+    },
+    "0c84efc24d5eb2a314165c80584d45b89d37a8f96b9540f76a310810f948f6fe": {
+      "action": "formula",
+      "text": "x\\ge\\frac32"
+    },
+    "5921d104e0acc7b5410d3cf23cccbb23f71c7feaf931ccbca1422e7aa2a5dd49": {
+      "action": "formula",
+      "text": "x\\le\\frac32"
+    },
+    "6d5e9e1180aec90911e1726c4ffe326a485fd15d802091ac58c1d97e58446691": {
+      "action": "formula",
+      "text": "x<\\frac32"
+    },
+    "02e9869ab256009e451f70751e32efcb8c7c58668d4e952c5fc97fe05b457b73": {
+      "action": "formula",
+      "text": "y=\\frac3x"
+    },
+    "1dde05885b66ae621bc53e3baf8bead9b715bacf28e3d54cb2093a46bc56009a": {
+      "action": "formula",
+      "text": "x>\\frac32"
+    },
+    "956e722fab5fc642e0e119a386d80dab6910bc761146241ba198eca4a811f69d": {
+      "action": "formula",
+      "text": "y=\\frac4x"
+    },
+    "6916def8f0bc12258d5f2f2e6872e37742c0971985ac94f1dfc784a68f94b2c7": {
+      "action": "formula",
+      "text": "y=\\frac1x"
+    },
+    "94f7e079e68282cb8eddfd233ecfdcf4cae37b44ec27017ce6e0a3468983f9e3": {
+      "action": "formula",
+      "text": "\\frac{180\\pi l}{n}"
+    },
+    "67de83a36bb0c997b74c34d77aba4af01e0c5fc9d311a26ab266e88b88dc517d": {
+      "action": "formula",
+      "text": "\\frac{3+2m}{m}"
+    },
+    "9f375e33f12c500c6c199aaf1609fb7fe8ec2b19c5ea1ad785ede8d6e82dbdbb": {
+      "action": "formula",
+      "text": "y=\\frac{m-2}x"
+    },
+    "4e7074430df43b339203bebeb7ac5d4ad0673003a77c30ac2888e81b27575b92": {
+      "action": "formula",
+      "text": "y=\\frac{k}x(k>0)"
+    },
+    "97a6b50315e3063338e127e795bdb2da1499d6d7d81a291937c076c648db2f5c": {
+      "action": "formula",
+      "text": "\\frac{3600}x=\\frac{3600}{1.8x}"
+    },
+    "2663301e85b827c648bb41c66148d04d420176140cb3dc2f8fa215ed7c60ed81": {
+      "action": "formula",
+      "text": "(\\sqrt{2},-\\sqrt{2})"
+    },
+    "08ac2104fe6a664516e8430629860f1cab577f2165a77de5ab5ccb6a5cd4e22d": {
+      "action": "formula",
+      "text": "y=\\frac1{x^2}+\\sqrt{-x}"
+    },
+    "78771aca1e84bee198435ed251f5aad833ed1b568f4e03e8c00de96e774fcd84": {
+      "action": "formula",
+      "text": "\\frac{3600}{18x}-20=\\frac{360a}{x}"
+    },
+    "1ca336e0c9408e4a8e44b9ef22938674d8f1d33afeb6c0dc8ef8d725910c15c9": {
+      "action": "formula",
+      "text": "\\frac y3-m=5(y-2\\frac23)"
+    },
+    "537f970aafa062f3e7defed20962e3f931ddc7279c798bd260b3d95a302033fa": {
+      "action": "figure"
+    },
+    "60df4ac0c459efe2c10ec5e56ead3a28c9b0e7a7ce7420615af7afb8f6beeea4": {
+      "action": "formula",
+      "text": "-\\frac2b\\sqrt{ab}"
+    },
+    "b74295cf343087bfa693758658f8808bfc34da4c55b94fbb77682dcc31b687e7": {
+      "action": "formula",
+      "text": "\\frac2b\\sqrt{-ab}"
+    },
+    "80c5e3d293bea2ad209d8ed4898371326403bd61e9515c676f98a9b71bf9cf92": {
+      "action": "formula",
+      "text": "-\\frac2b\\sqrt{-ab}"
+    },
+    "2d12db95b3d501fc6843622d0f51138a3a4b91440c211495ffd44c423b232b9d": {
+      "action": "formula",
+      "text": "\\frac{15000}{x+3000}"
+    },
+    "79512d329a561cc6b5532cace0d54f227ba4ff66081868d4a561b76840bc64e4": {
+      "action": "formula",
+      "text": "\\frac{15000}{x-3000}"
+    },
+    "eeaac4e3bfa42b23289ac1f71339891179d0d9d83a9fed6dfcfeaaa6b71add19": {
+      "action": "formula",
+      "text": "\\frac13"
+    },
+    "68be26fad973076e4bfe059642952999fa04d8db0effc0771f451aefb40ac27f": {
+      "action": "formula",
+      "text": "-\\frac3x"
+    },
+    "5554c54e3db598e8f7c996c554332c42c1b4f8ca4fdd4cb06259739d3b4478f7": {
+      "action": "figure"
+    },
+    "5b6e67e1aa886b0557e27a4b1d0bf8a3612d83766a490489c789bcdd4048d45d": {
+      "action": "formula",
+      "text": "\\frac52"
+    },
+    "f92b4b6ba00d3a4d0be71a5f78513df92c782f3aff7152636f1031eb13981d81": {
+      "action": "formula",
+      "text": "-\\frac12"
+    },
+    "05f6b57e7cacbc05e442a600dcd7ffea2cba0ff4f31383a94845485424229462": {
+      "action": "formula",
+      "text": "\\frac{9000}x"
+    },
+    "28708d0ce2dd6e6498a401f1025558cc0a68d7fc3eeab6fd8dd2806ccfb95712": {
+      "action": "formula",
+      "text": "\\frac{9000}{x-3000}"
+    },
+    "176466250e5e9a47ed24b4124b9332d53f17cefc8ea8991a12100ee3aa468e85": {
+      "action": "formula",
+      "text": "\\frac{9000}{x+3000}"
+    },
+    "99328fe1e96b5e8f0fadabef50e900acc98c353d5b6753c93d754e1bc5a96444": {
+      "action": "formula",
+      "text": "\\frac{15000}x"
+    },
+    "618b23dff8a67db8601e4b0aaa19517c077dfdccedf7381d9051a059af0bffeb": {
+      "action": "figure"
+    },
+    "c22e412e8cc5499bd4cf7af885e64daff15bfef601fbae6eafac05b6e04631c3": {
+      "action": "figure"
+    },
+    "cfc08f4bdaac0ec8e8279b74f8af08413f5731e308b1e2ada7d6adcac6a51ae0": {
+      "action": "blank",
+      "evidence": "源图只有空白、透明像素或1×1像素，无可辨认文字、公式和解题图形。"
+    },
+    "9e54d76f0888145e63daf99d11d13a100f42c96aa0fbc02cb6e82b387aa0cd2b": {
+      "action": "blank",
+      "evidence": "源图只有空白、透明像素或1×1像素，无可辨认文字、公式和解题图形。"
+    },
+    "6a602bf9079b0231509a1fa3a558747506c1052fa5b496d4aadbb695a4941b66": {
+      "action": "figure"
+    },
+    "b6e32123305d476f508f536836276b5f4812c2615a12657f610e34f4112292d9": {
+      "action": "blank",
+      "evidence": "源图只有空白、透明像素或1×1像素，无可辨认文字、公式和解题图形。"
+    },
+    "699bd5a7ef4648ab680caa2a1480049598ffed8c6032da5fddc88b9c5502cf51": {
+      "action": "blank",
+      "evidence": "源图只有空白、透明像素或1×1像素，无可辨认文字、公式和解题图形。"
+    },
+    "3d640e2d225f67aa4e4e9cb55ac08fcc3cd149364731919690bdad909b948870": {
+      "action": "figure"
+    },
+    "3fdc34d6cdde422f98ab2f7c64073172419cdf8c54bc29dedf52c63cd2eb84b8": {
+      "action": "formula",
+      "text": "\\sqrt{5^2-4^2}=\\sqrt{5^2}-\\sqrt{4^2}=5-4=1"
+    },
+    "4db1153081f761403fcfcd6153ebdbbf54e5afe79dd77a3ba17521039c0800a7": {
+      "action": "formula",
+      "text": "\\sqrt{\\frac32}"
+    },
+    "6d0ef053f728345bcb5ab6c72d582bcdbf50b15aeaa4df412fdd3ce858afa406": {
+      "action": "formula",
+      "text": "\\sqrt{\\frac13}"
+    },
+    "bbe1934af7bd3f7aa2bccb62ca8acaf725ee362bd387645f65cf6af6ba43a9c0": {
+      "action": "formula",
+      "text": "\\sqrt{\\frac a2}"
+    },
+    "d82b37209133cd36734f813bfbb2686a5f93526deb7d5e1265d173706314557c": {
+      "action": "figure"
+    },
+    "87094a4045815caa358e80b7d03f0d74673b721a70a51490c4301ab840a96764": {
+      "action": "formula",
+      "text": "\\frac23"
+    },
+    "d25d415d25112e89c996b2688832be5423f93e143b4c57b35ee20802600534f3": {
+      "action": "formula",
+      "text": "\\frac32"
+    },
+    "093b542800c09a839c1a393a5b47ede66f2c8b7805f70be19c85795b06159c86": {
+      "action": "formula",
+      "text": "\\frac12"
+    },
+    "9b71e03e6aecff810309482e3796e6485710da1a47de12e12366de935bd98233": {
+      "action": "figure"
+    },
+    "81b9c1f358cd2184789b1d434ba52e4060597ba6a9c6e0a9f45c0f78a2bb6f5b": {
+      "action": "figure"
+    },
+    "3d2ceb0bc89790401a939a3c3574787d324aed3dfeeaa47c09db78582bf77d7d": {
+      "action": "formula",
+      "text": "\\begin{cases}x+1\\ge0\\\\x+2<3\\end{cases}"
+    },
+    "83bbab46a43a85b6e4761f3a13019aa9f92444daa23cba137f12116696cbef62": {
+      "action": "formula",
+      "text": "\\begin{cases}-2x<0\\\\3-x\\ge0\\end{cases}"
+    },
+    "b7cab06e67ef5360cef1b990b05bae8c22ea0b7db317613999a4bbd2305a5ad1": {
+      "action": "formula",
+      "text": "\\begin{cases}-x<0\\\\5-x>0\\end{cases}"
+    },
+    "d3bdb4ef992ffc05a0bb84c422d5688f0f98d4da608f241bfb2f236e03402f3d": {
+      "action": "formula",
+      "text": "\\begin{cases}x-a\\ge0\\\\x-2<0\\end{cases}"
+    },
+    "f3d5c3847920ea4765a038feab0ac4ed9be6f0cf18064129050ce81adc9c9fef": {
+      "action": "formula",
+      "text": "\\begin{cases}-x\\le2\\\\x-2<1\\end{cases}"
+    },
+    "6919d31236696c2ba1a6770e6d0ba1ad75a29bea7c9d327d295167e834192e1a": {
+      "action": "formula",
+      "text": "\\begin{cases}2x-4>0\\\\x-7<0\\end{cases}"
+    },
+    "3d6ea838718dbfbaec3a32384214e0302eacebf2d1703a1bdb94a2c1dcbcd397": {
+      "action": "formula",
+      "text": "\\begin{cases}48x-3\\ge-15\\\\x-3<-1\\end{cases}"
+    },
+    "599c93844257a941600aa18ae01c2c353869cee1f964a731edda690d1f27056a": {
+      "action": "formula",
+      "text": "\\frac{100\\sqrt{3}}3"
+    },
+    "c71bc77405d54f906868b0a0645baa471540f1a6a3f705eb199e1713108e62a1": {
+      "action": "formula",
+      "text": "y=\\frac{a^2-a+2}x"
+    },
+    "e57a8cd3615bf5fcfaf8f7fcb73e05561afe6899fdf0d44db2aef2c2b47a15eb": {
+      "action": "formula",
+      "text": "y=\\frac{\\sqrt3}x"
+    },
+    "def043c504440e6351121e19a9d9cf7deef52a40e3f7d3463b92b81ee40c2f76": {
+      "action": "figure"
+    },
+    "c17a256ec088e3b56c86ff6b6b1a884522ff2e8533647b5042f864d55a5d361a": {
+      "action": "figure"
+    },
+    "60385e7610a6e13dc8911972803428971b88caa98781919206ab0bcb237c998f": {
+      "action": "formula",
+      "text": "\\frac{\\sqrt{10}}{10}"
+    },
+    "f5c755865d5b3b4bdf5a45afbe13899a25f0928cd4e68823c6b90482a8c9009b": {
+      "action": "formula",
+      "text": "y_1=\\frac{k_1}x"
+    },
+    "06bfc63c8cd7acf66216a1ae7ef54d0e0c191734dc4b37d8628ab299d0e7cc8d": {
+      "action": "formula",
+      "text": "\\frac12"
+    },
+    "51e7fe8487a363ff77ca8d1cb0bbb55d8dbcbd11e3e55dd66113a23d62bfdd74": {
+      "action": "formula",
+      "text": "\\frac12"
+    },
+    "5e99ced31fdcdbdc871e85e757ab6d34f433d7eed7520f17036fe4e6353f6410": {
+      "action": "formula",
+      "text": "\\frac12"
+    },
+    "72eb294004ef75a63468b142bf2c13940c1bd271fd12eec71547bb77aa0eae88": {
+      "action": "formula",
+      "text": "\\frac12"
+    },
+    "a422804dc6ab482b2e80fe3121454d716e68d1f6e587242bab9019e35df395af": {
+      "action": "formula",
+      "text": "\\frac12"
+    },
+    "8f41a8b90a97de9061ff770915f316ef051c6ef8561b1cb34e8bb789b8649ab7": {
+      "action": "formula",
+      "text": "\\frac{3\\sqrt{10}}{10}"
+    },
+    "055aabe58f08155ea63249ec7959ba67d062aa4fc5f7699f35a00f21d7f58e0b": {
+      "action": "formula",
+      "text": "\\frac{x^2-1}{x-1}"
+    },
+    "962bfe1ef61b3128517ae7a72a8ec88e5eae3d0619a339c3f0cdfcd225a648f4": {
+      "action": "formula",
+      "text": "y=\\frac2{\\sqrt{x+1}}"
+    },
+    "31d1f79172e8bf3e15f28549c712f96710d209421e730994e36cd6f1f999706b": {
+      "action": "figure"
+    },
+    "7b02cca0c2230a9201dc03ebc0970106b2af9ea3b2ed82bc178a6a4f13d762e1": {
+      "action": "formula",
+      "text": "\\frac{\\sqrt3}3"
+    },
+    "ce1054f90134714412c753bf3e3f68aa8ea352ad8d950e93e30f56137230ec5f": {
+      "action": "formula",
+      "text": "\\frac{\\sqrt5}5"
+    },
+    "6c51fa5ce018bf3cfaa452a32571ee6b21d2a0ca2f6e48c972d8c1937733e132": {
+      "action": "formula",
+      "text": "\\frac{\\sqrt2}2"
+    },
+    "2138602925cb8a78e141e3a7df9d4b0703c5c9e9442a0346fbefbe443d4ca0a6": {
+      "action": "formula",
+      "text": "\\frac{\\sqrt{13}}2"
+    },
+    "c4927bd0dcb95471ec00bcfd5b921f4413961ddd2b080ed7c2e54a97fb0f1b6b": {
+      "action": "formula",
+      "text": "\\frac{\\sqrt{31}}2"
+    },
+    "39a6337bae8abc871e7f785ac4be457fee3840d3b9af809119f96dedd5be7409": {
+      "action": "formula",
+      "text": "\\frac{2\\sqrt3}3"
+    },
+    "776d6a468e8a7a281c5eae9830f6b2959a131a77cb2b6b6c2286a3e75e8d027a": {
+      "action": "formula",
+      "text": "\\frac{3+\\sqrt{19}}2"
+    },
+    "9db04595c2d027fc9098da01f4929009438b38b14ea0178ad49ada98bed52950": {
+      "action": "formula",
+      "text": "\\begin{cases}2-x\\ge-3\\\\x-1\\ge-2\\end{cases}"
+    },
+    "55a2a327d07aed36bec8e5d6b4c38ff823c7950a619ee979f34722057c906af0": {
+      "action": "formula",
+      "text": "1\\div\\sqrt2\\cdot\\frac1{\\sqrt2}=1"
+    },
+    "63501079ae70d1db7c5ef495d8cbbb9296d0b0dcef645899deb9b66abab6ff55": {
+      "action": "formula",
+      "text": "\\frac{\\sqrt5}2"
+    },
+    "acf224e2942bd5e6eec655af327735d5b057614c71336c2f476adc38ab886d37": {
+      "action": "formula",
+      "text": "\\frac{\\sqrt3}5"
+    },
+    "ff6395ceb6f8deeb2ef43321373167c28a4c6e6b8d31d7726243a72d32f0be4c": {
+      "action": "formula",
+      "text": "\\frac{\\sqrt5}3"
+    },
+    "13835cf3ec191e5ba7ed6b5a63521d654eebf7eb8ebfcb57d75fa6b4f1dac0d3": {
+      "action": "formula",
+      "text": "\\sqrt{-\\frac1a}"
+    },
+    "44f7ab749d114089aefe5aca0e55160a09444f9f83768c0248b55a7525d44129": {
+      "action": "figure"
+    },
+    "ab30ae8cdbff2223232c00b7d127a9b95f4df4a8500c84cd532ac61325d54204": {
+      "action": "figure"
+    },
+    "9a98d4465925358818b8c426e16deba9cd504c61f6cc3ecc0f3fb60f3883adb5": {
+      "action": "formula",
+      "text": "\\sqrt{\\frac12}"
+    },
+    "f98242c641b8c2a944424b454b1f916334632569f06f48883bd161582f137829": {
+      "action": "formula",
+      "text": "\\sqrt{\\frac1{x-1}}"
+    },
+    "b3ae185929cd24e8954a0c2ac73f04a58bca669449513c26905e83a46d294dd7": {
+      "action": "formula",
+      "text": "\\sqrt{\\frac12}=\\frac{\\sqrt2}2"
+    },
+    "058e85ea5ccfb92fb30c684c30a268b2663d5b191f1950a22c503a2a6d73d37e": {
+      "action": "formula",
+      "text": "\\sqrt{24}\\times\\sqrt{\\frac32}"
+    },
+    "28d388b1c82f4bc2172f5bf3137bd98ba4a6089cf8cd7acb0da534ec6f61b1b6": {
+      "action": "figure"
+    },
+    "472c745e14dba145058a4ce9d55e6456ffef136df4cbf525cbbf84474af4c2f9": {
+      "action": "formula",
+      "text": "\\text{若}\\frac25\\sqrt{25a}+10\\sqrt{\\frac a4}-3a\\sqrt{\\frac1a}=16，\\text{则}a="
+    },
+    "98d364edd7745a52b83753752a4f5baa605ff6a6e56306f4a8040bbf0bef08fa": {
+      "action": "formula",
+      "text": "\\sqrt{\\frac13}"
+    },
+    "ad0e8d9aad5224b0d3720d39ba54cb485558b2c2148f0321f214b14ae2418a24": {
+      "action": "formula",
+      "text": "\\sqrt{\\frac12}"
+    },
+    "d4579bd75ca82136595aa3ded26af36e71de724788d32ad7eeb7a5b08843af0d": {
+      "action": "formula",
+      "text": "\\sqrt{\\frac{-4a}b}"
+    },
+    "778273d081280fafa15322464b99c6c5b474aafdc7932a65029736bbcd89d9e5": {
+      "action": "formula",
+      "text": "\\sqrt{\\frac{a+b}b}"
+    },
+    "92ef8f0e1c1db1dd7a51ed19f21df919bf3ac3f2da6d614bfaa24ac2bde27888": {
+      "action": "formula",
+      "text": "\\begin{cases}-2x>3\\\\2x\\ge1\\end{cases}"
+    },
+    "ae574877a4fab62b7f5d36900018aa4cafa92fb704d7a1d35715ca5a7830edae": {
+      "action": "figure"
+    },
+    "cde80c9ba41fb967661e7a27507118d6116333d4cf3daf7dae902b4cadade261": {
+      "action": "formula",
+      "text": "2\\sqrt{x^2y}，\\allowbreak \\sqrt{\\frac{ab}2}，\\allowbreak \\frac{\\sqrt{3xy}}5，\\allowbreak \\sqrt{5(a^2-b^2)}，\\allowbreak \\sqrt{75x^3y^3}"
+    },
+    "2001425859da66bbff55a8029e101659b081731f85b3108f1681e92d761b5640": {
+      "action": "figure"
+    },
+    "44f244560f4866779f68012a9fafb58955558c5b24413ca4df0ad448ecc21268": {
+      "action": "figure"
+    },
+    "f6464aca8f9085a869f896235fe37c02d7aac42c60f423fbff11989cc3640b12": {
+      "action": "formula",
+      "text": "\\sqrt{\\frac{2y^2}{x}},\\sqrt{18a}"
+    },
+    "ff7a935a1c14ea6bdb49714da654377c7233f82a09e861f8ae29a44ed9f765e0": {
+      "action": "formula",
+      "text": "(\\frac23)^{2n}=(\\frac32)^{n-3}"
+    },
+    "73d04c0e93ecbad2ff0d51f7cf320bfdac96f35b4ab6a76e181d8eff5bb67b4b": {
+      "action": "figure"
+    },
+    "b3e53448e203d7292fe4beeabf1a7496920870e9c370c87511dc1dd38e412ce3": {
+      "action": "formula",
+      "text": "\\begin{cases}3x>-2\\\\2x\\le1\\end{cases}"
+    },
+    "7a686f1584aa04926013daa61ec3a1973a6f3f87fbfe731d36be5932b8f91b37": {
+      "action": "formula",
+      "text": "\\begin{cases}3x>-2\\\\2x\\ge1\\end{cases}"
+    },
+    "a41cd2b0f632c2d23257c090bc58ff4e96fca14809ef2a6d8c124e264568796f": {
+      "action": "figure"
+    },
+    "1adc7aae19a2374b74c58f1caee6e30e2a101058f3f097df31c07b5707591d70": {
+      "action": "figure"
+    },
+    "587bec2546df9431f9884d9f755cd2408b20df5238ea13472f0bf765fab6c365": {
+      "action": "figure"
+    },
+    "936abec30c38ff8f07a20fa50c2c673b8d99e67304e21d49daa9419aeabbc76c": {
+      "action": "figure"
+    },
+    "56ed65aaf611d17dce00594fedfa8d1d71ced86274ec870aa4b108767afeb071": {
+      "action": "formula",
+      "text": "\\frac{x^2-x+2\\sqrt3}{(x^2-x)^2-1+\\sqrt3}"
+    },
+    "b97b325da1be661c2471d85b36f65146a14e4808bbe49bf07d79549458e25239": {
+      "action": "figure"
+    },
+    "ea82eda9d53cbf24335d12522c21a8fbd166e64c5ea3f143e8f59bc8c0c95a4e": {
+      "action": "figure"
+    },
+    "350782380f164e43f03ee6be3c9348a489ee95d6887873494bed1f76a7de073a": {
+      "action": "figure"
+    },
+    "2a8d208b4366bd972662d516256d8884e9276d86d0c46016ff61acb139f81bf0": {
+      "action": "formula",
+      "text": "\\frac4m=\\frac14"
+    },
+    "307c2dec1f4df05c8974cb750a1bbbc444e3c70dcf2522608206d40d265d1b3f": {
+      "action": "figure"
+    },
+    "080362e035aff01228ce2797fc13817ba29c9f53378ed203271903570da8730b": {
+      "action": "figure"
+    },
+    "63da6d36c9ba22bb0fcef33d32cf080c08dbe2856b79a7bca37f1475551f3d92": {
+      "action": "figure"
+    },
+    "e3144bf04041f680b983a6db59f645a303cd7d640cf7f0bc60cc121c3b1444b8": {
+      "action": "figure"
+    },
+    "6a58106b1539ff28d07147c77692fb491a0919ea9bce7198693b6b747193dc08": {
+      "action": "figure"
+    },
+    "c2f718853ec1d53d86499c4b1732e983936d5488f1c8662765c7fc4686926224": {
+      "action": "figure"
+    },
+    "179f63a07200471e3fee15822405ca92a0147055d08bab2f2e1284bf06f9e80f": {
+      "action": "figure"
+    },
+    "f47f175b94ffad4cdefab28bf7649cc61683971dca9dbf878fdf0a9bbbf7cd6d": {
+      "action": "formula",
+      "text": "\\begin{cases}x\\ge-1\\\\x+\\frac12<2\\end{cases}"
+    },
+    "46a0f6ab0e285340eb51c1bbd1be120244b27e63fe3be53fe5b4c78f025c395a": {
+      "action": "figure"
+    },
+    "375504a5bc930ea4536bb4a38198f2371faae44b089a87b5d17f8711e3b6957c": {
+      "action": "figure"
+    },
+    "dc2ddcb441ada2106aa0cad18fa13e510953e221ede398ff98449fa46bbad6b3": {
+      "action": "figure"
+    },
+    "7259da6ffc76bdfb3e3556155435ecbead804bf30f8752886a71b71d4e390f0e": {
+      "action": "formula",
+      "text": "\\begin{cases}2x<3(x-3)+1\\\\\\frac{3x+2}4>x+a\\end{cases}"
+    },
+    "1f73bd397dcfc23ecd1093bbd5dcddad1f9d8f148d4b35a55b5d6fac718c41ce": {
+      "action": "table",
+      "text": "日用电量（度）：5、6、7、8、10。对应户数：2、5、4、3、1。"
+    },
+    "9e476e4ed42c7f1e2c1618c01edffcb8af16789777abe7fc1b4d8d15e6eb0a46": {
+      "action": "table",
+      "text": "每分钟输入汉字数：132、133、134、135、136、137。\n甲班对应人数：1、0、2、4、1、2。\n乙班对应人数：0、1、4、1、2、2。"
+    },
+    "82a140a93c093a59b178e0d316ca1c35776ff6a511576eac14e64a4c33f9a60f": {
+      "action": "figure"
+    },
+    "c5b027fab15cc66f690aeb35ab530e8b1c5994550b3416e464d3de52a9dfa0b1": {
+      "action": "figure"
+    },
+    "e6202a171bc8e9efc73e8e1923ba1c210126262ff28f091d05c3be8883555127": {
+      "action": "figure"
+    },
+    "7ab4b4112b5a5c6d5941c9ce51b6ca3c6fbbe3657608545f3e3186b53b1b35bc": {
+      "action": "figure"
+    },
+    "d3902276fad397ae28b5e89bc1118480f4f684d9e33e6e4ab237a34d170fbd4b": {
+      "action": "figure"
+    },
+    "1cc7d83ce16f16adf51f1ca67709da99eeeffb55db74d9e9c49a7403e5799fc6": {
+      "action": "formula",
+      "text": "\\begin{cases}3x>2\\\\2x\\le-1\\end{cases}"
+    },
+    "8fc1563765a989842d8927a2dfaeee5987531a6ce76aa2cfd9d873caeb4ce21f": {
+      "action": "figure"
+    },
+    "c92501b67cbedab79756f4dd485b4447d1fb36310d94ab8837f25e24f0a39981": {
+      "action": "figure"
+    },
+    "ac0051c7d931ece90b596b011fceec22e930e8b50937564d6c6cd4317e1bd527": {
+      "action": "figure"
+    },
+    "5c2f4f6ac8a0b715215559cb3a1883d1254c04a5fb1771c6a2e1e29e3c94db0d": {
+      "action": "figure"
+    },
+    "4679daeadaf917f6a0c3b316b1b30b86a435ebb9757190a33e698d12ace5282d": {
+      "action": "formula",
+      "text": "\\begin{cases}x-a<-1\\\\\\frac{1-x}3\\le1\\end{cases}"
+    },
+    "9ef8c66b294fa0e99f5ecef7cb4d358b2d2d38d7f483fdbb718045807a4a19d7": {
+      "action": "figure"
+    },
+    "20170e42e0aac26797db1c0c0759381517adc41d539b4251ed08eb4befa3cfb4": {
+      "action": "figure"
+    },
+    "4f695fccdb4f1cef570a422846cc81c63822f92c012aa2683aad0d4cfb484972": {
+      "action": "figure"
+    },
+    "a617e8e09ec655bd0cd906efe1db3f56a52e2ca8b36d34b2e370925c91a3ab7e": {
+      "action": "figure"
+    },
+    "959523879c2da90ed2281a35e39b3c8cf52a9a4e9df9d8de0463d3f95e154a00": {
+      "action": "figure"
+    },
+    "31c4fc32d29334ae15b00c2d0e1690996944f59da75073213d7ba6bd1a5d07b9": {
+      "action": "formula",
+      "text": "\\begin{cases}x+y=4\\\\x-(m-1)y=6\\end{cases}"
+    },
+    "e1a285049b1f724b337f19e46db6425b03a8064a0baa9edc921a510d5b67b4b5": {
+      "action": "figure"
+    },
+    "c52a1f31064837a640f7c03c5155bab5a02e6a0585c3250b9789b275abbd7f79": {
+      "action": "figure"
+    },
+    "df5d2d4fd79448bf036ac3697591d93cad894d1687dae2e8502e4634279796c0": {
+      "action": "figure"
+    },
+    "77bfa182e10c7949c013e7be1f9dd5bc5b523f2d16a00663dbb680be913e8ebc": {
+      "action": "figure"
+    },
+    "5cb47856441b94cf3444f96d5251e98cc3e20e005550e38f959b602f3351d12c": {
+      "action": "figure"
+    },
+    "0352d76632d59824b0d0f1dfdb3242f01bd6281edb7d822674a220ff990d3c2c": {
+      "action": "figure"
+    },
+    "2b5a5c2648f68e8ae397065360f07aa58c06a69507d8e7c25e727b07dc4af6a6": {
+      "action": "figure"
+    },
+    "9de69c4654929dc60e7e723f06bfcc73b87c88b0952bafa57c53591af15ec3fd": {
+      "action": "figure"
+    },
+    "93696478a42d954785191e163d168f78e29cea49b5b8240e73782caa09fdd68f": {
+      "action": "figure"
+    },
+    "169e040a8d66ca3a23447f85cfa54c4bd321bca1cdfc27d46ca6f0d962c9f3b1": {
+      "action": "formula",
+      "text": "\\begin{cases}\\frac{2(m-1)}3-\\frac{5m+1}2\\ge-3\\\\3m-2(m-1)\\ge a\\end{cases}"
+    },
+    "2daf28771fc6c876376695ce63c64650a7593d1cdc07fdaaf6a088d10a9a3480": {
+      "action": "figure"
+    },
+    "a7fb56e7b250aac76e9ada267aa21cb93d01388a8ff37f22718bd05e9daf5380": {
+      "action": "figure"
+    },
+    "2a56cb395a226224b0cf6c15d97ea0a342b54c335259e6e76269858a2c180f70": {
+      "action": "figure"
+    },
+    "019926b316c98daa29265952c8f9174464ac1cf0cdcefd73b728220562b3df3c": {
+      "action": "figure"
+    },
+    "cba9475bee66eaf87e57f0143147163265cde048da9640babafc6a75fc896b03": {
+      "action": "figure"
+    },
+    "1c01d066dff9fa54571fda3f7f34ddd135ee03d6b72529955826d3cca0d25fac": {
+      "action": "figure"
+    },
+    "640096161aee99ac414e261d55b971bac63ef35e86e9214b40f1493cc6932e9a": {
+      "action": "figure"
+    },
+    "4fb4ec773bc9a910381e39b4da67bf7be073e01eb35c93dc1f99063be0c4b4ad": {
+      "action": "figure"
+    },
+    "84a42088fe78964cb87b83d79d11e02adbbfe1868e42dd51908f05060688499b": {
+      "action": "formula",
+      "text": "\\begin{cases}x>a\\\\x<3\\end{cases}"
+    },
+    "5a1bd5dc84af39f6c528d8dc450bfd4ec50d30ce26fd893adb2ede7bd03979ba": {
+      "action": "figure"
+    },
+    "2fa53f2eba32071d3e2eab91a2bb1cc830fba6e8f86a18903635990827c16ba1": {
+      "action": "figure"
+    },
+    "fca062fbeff8d82e432661db0aa02919544faa2cbb2eca2433533bb91182850d": {
+      "action": "figure"
+    },
+    "d592928dfa36646402685c38e4cffb2e3a0e5af6a8f2fd6b528eb9e8ae67fa14": {
+      "action": "figure"
+    },
+    "2209311d957d7e5263831379b6333ae4c716d4fc64925131990c5def1885502b": {
+      "action": "figure"
+    },
+    "394d070ad64f77c55ba951aa0c8ccc1e1d8d5aa2dfb11fe64c8fe2d8d9e90ccf": {
+      "action": "figure"
+    },
+    "c92e341122859134489ed84ee016e4e906023c5bcde1a0f887969e47e831e544": {
+      "action": "figure"
+    },
+    "b31d8ac6e2b80ec72ad66603f260dd8910d647d1ce23f0866134c837a91ab05f": {
+      "action": "figure"
+    },
+    "87ca341352a0f074985c8847b915dfbde5912f03840c1baf2023ab0eedb1ad31": {
+      "action": "figure"
+    },
+    "9c273a8ef1dcee1708f153ecfc50518df97e0908626373a376aa81c839560d97": {
+      "action": "figure"
+    },
+    "7c47a32c3a21ad13d6411e9e9d78f9b68080262a31e3c5616d8ff13e410c0c03": {
+      "action": "figure"
+    },
+    "b04c29c57bad6cc58d43c7778b79009ee82479cb0b60b52270cd4655b7d07aae": {
+      "action": "figure"
+    },
+    "330439936186ad502e78fadcef39ce4504f9f9a894d653c699c1deaa72f4d506": {
+      "action": "figure"
+    },
+    "5b66356855fb5267e32103f1c546b48eb52303fb402b3a06215956250731d8f6": {
+      "action": "figure"
+    },
+    "b5dc4663aec745239f1c17c2154aead852291c784c53a9928a502160ea18bbde": {
+      "action": "figure"
+    },
+    "cd63ad2d4a90b6f89b44aa39f444374f6a58545b07d6e874249fd07dbe91b4d9": {
+      "action": "figure"
+    },
+    "f5425b57d47ed938a4b311efaa781a38c4fe2ef40d9b9104215e7a33f9f01da3": {
+      "action": "figure"
+    },
+    "f9b9e0d6fbc11af74c86a4df802c35b41dfabb44da02c38238a04f59aa20332b": {
+      "action": "figure"
+    },
+    "7a5a9d4194494c58a4f437bcc47e79421b3ebfa7ce8f0394a914d35c40aba955": {
+      "action": "figure"
+    },
+    "7f610d4cf35bcdc89fd86ba51cfcbbe3d811d2a32245b5822fcca14b53fa2162": {
+      "action": "figure"
+    },
+    "684e4860779bee6d52cdf809c9a07aa899721102e5c9b78a979b731c056206be": {
+      "action": "figure"
+    },
+    "17b758a11fe97ed0a2ac446ce0433347d6fe96f3598a6becfd0e75cfc2380be9": {
+      "action": "figure"
+    },
+    "3ff8480def5657b05de91eb1648c1c3b1480da3b954ee6aa2f7022fa29ea9690": {
+      "action": "figure"
+    },
+    "b8e67743ba1b9254ecad9e6245062e1d9479b4f73aedff2c4bf2ac67282c4f0a": {
+      "action": "figure"
+    },
+    "fe64fae08cbe7eaadbe54d2c043ba825d23b99f8a1738190abbee1a8bef92581": {
+      "action": "figure"
+    },
+    "0018ae88a3d1aa5e5b7c3370257e31386df62cf18f173255ff6f3e62d4c12fba": {
+      "action": "figure"
+    },
+    "0c37897d59f780cb5a931ba0c39cd2493a6a397f96306df0ff9c40a7f4041201": {
+      "action": "figure"
+    },
+    "c49ebc3b87677779ba916f094b9ab06caa64e5fca9bbd9f7c78aa69290cde9ed": {
+      "action": "figure"
+    },
+    "653478638fe62124a9f2968b76956c1314c7d23ee7b6dd35c57b6a28085db840": {
+      "action": "figure"
+    },
+    "16b5675042cc1878570573f1c6c9591fb31e1b5efc5ce52728e5455344193172": {
+      "action": "figure"
+    },
+    "7bdc50c0241b1784db29c983164061c927530e37761b0602108606002769ea9c": {
+      "action": "figure"
+    },
+    "42929f9de08530c8b5fab195a2ebe765d98cee788c865dab46b2f8550128b192": {
+      "action": "figure"
+    },
+    "e6bb2cb14b71c7ab1f250d82cd6d3ee9eb183de6c2c3c462ddb1ee86216c81a4": {
+      "action": "figure"
+    },
+    "be200ec673bd3ad9e08605242021f66602d81a5e106bf4e8a4606c46dbd10677": {
+      "action": "figure"
+    },
+    "24aa4f23bdd717e06fe886756c65c85425b79b45852b591ff545f8de3557db1e": {
+      "action": "figure"
+    },
+    "e8252848a2b962263140f4810e831407768dfb6b2aabb6cc3016e7f17e46e505": {
+      "action": "figure"
+    },
+    "05b66d93d658c5650b8fa804ce2d88403541be0efd5f8a311abe34cb624a3836": {
+      "action": "figure"
+    },
+    "0b7c657bd0d0d8e5c562404f6fe3920ae0780da364d290502085886db1234e73": {
+      "action": "figure"
+    },
+    "6b9eeca4057c9695a15969e4e0b3a51b063d6410957a9e935325dda9f28360cc": {
+      "action": "figure"
+    },
+    "48da5b83ce92912070831da30f16c1be8f421fe69465e653814a8dbaf5b18992": {
+      "action": "figure"
+    },
+    "c2d600f7b22865f86ec18278b88b31030708ee5f244dd545540595ba71a9015c": {
+      "action": "figure"
+    },
+    "1358bed00d786788eba099b5cadbc8aef580a8049846eae3b7f2f641335233c4": {
+      "action": "figure"
+    },
+    "2cabeca29c50b2e4f0520cc2cce1fe68331a8be06cb654f8fc6aa97e748b728f": {
+      "action": "figure"
+    },
+    "1136f1799a09d079edda93af85001c2bb869369766e4efd9ec21f9ba87849766": {
+      "action": "figure"
+    },
+    "104f3c64891cc29c5bad004050e073dceba328eb1b1af18b2dc7b77d2c52b7b6": {
+      "action": "figure"
+    },
+    "9ef3d6ce3b2938a9456ee6b7430bd33c7640c011db83aacca2f9a954a023ce90": {
+      "action": "figure"
+    },
+    "dbc76e7fa55fa720f1decac5c4d9c23535f06f228b56b396425ffeb5da6e220f": {
+      "action": "figure"
+    },
+    "d8c9afa0cacd2fba1c2dabf9909dc10acdb6f806dca4ede6c7b24318dbb8ccbc": {
+      "action": "figure"
+    },
+    "5f163126a06b4b3a33eb8561be304a2294f078929dec19bc4c53ab98d66ca0cd": {
+      "action": "figure"
+    },
+    "b0d04b1bffe0b2de2807097928de93983834852edbac3b2bbdd54c7df669f670": {
+      "action": "figure"
+    },
+    "348f3409255d9a5f859a1dc17dd44edba1182a8fb0903698d63656f2a18cbb29": {
+      "action": "figure"
+    },
+    "4665d77024442b2b3af0185ede6a2bdf98468b8976a45290e779d1d655fc31f1": {
+      "action": "table",
+      "text": "x：6.17、6.18、6.19、6.20。\ny = ax² + bx + c 对应值：−0.03、−0.01、0.02、0.04。"
+    },
+    "69be4d14e17abc8ffc4b5193fa479ed1c815bb586b31421ddd3931b94074c5f5": {
+      "action": "figure"
+    },
+    "a93704ed2d9da6f0b86d867a5d9c7e517d5a556818bb3bcbf506f3804c06b24f": {
+      "action": "figure"
+    },
+    "c5b41b350be68bcad551b916e533f62e64b2dc5177a584b6f833c735ba778604": {
+      "action": "figure"
+    },
+    "72bfd18b8b2a0366a00dc8275e1f130abaa6dc7dc5e3273f52ae42f7ff4109fb": {
+      "action": "figure"
+    },
+    "795135623ed35233681e1592f1ead7d09ef19eb70efff7199a79c7042d73a93e": {
+      "action": "figure"
+    },
+    "e36bcd9c6cd412c6da7617c78362221630a8eb0e683ddd1b559b3ae64836f594": {
+      "action": "figure"
+    },
+    "521076df3939eb780865160c3816693ff832a3d7e2c0e875a17ef7b6722c39d0": {
+      "action": "figure"
+    },
+    "10414623167070bf64f3d1167c98c67589bc8f566611444407247ccf69e08442": {
+      "action": "figure"
+    },
+    "8d21c7952f992e627911e230036323061da7814b91b0488a9fc316be90d28ed6": {
+      "action": "figure"
+    },
+    "8fb93289c6792409ed59d6738666d4f021d2a903ebdf809a0c7389140fcfe7ea": {
+      "action": "figure"
+    },
+    "05b25a10eee18b8d6ef348ce25a308a77fbed11c206f4a14f1168f5b77efab8d": {
+      "action": "figure"
+    },
+    "f29532a10cb26d873a75119f53a4d221c10f0afec120229c34fb6e6985627a58": {
+      "action": "figure"
+    },
+    "b75756b6b0505e4441a6ef097c5786bd07bd543a5e7bfbf0af676366fe051043": {
+      "action": "figure"
+    },
+    "ec44d5489f35351cab85268d16cedc708aef2ac4ac2ca833dc23b8b52ffb798a": {
+      "action": "figure"
+    },
+    "eac66549b60d9802ce0fe89677772e75bf31c6d7128c12583d5f381e824bc1b1": {
+      "action": "figure"
+    },
+    "048811606c747cefa30ced828bc35d0e0bfa4e4f1a8b07490997072df430edf8": {
+      "action": "figure"
+    },
+    "7575f9da62f0c77aa1cbdbd282a6e1497919a805186efa2574f5c94f393417c8": {
+      "action": "figure"
+    },
+    "eaf226ac386104882f0a1cf33ac8e0edcb7ca7e34e0ac9b17e9184d17eba914c": {
+      "action": "figure"
+    },
+    "81f8ee1ecd80dd591668b7f34b6319840e110a4de8f9bea7cd0f1b0595c40eb4": {
+      "action": "figure"
+    },
+    "b4a920098917cd8cc775bd54839c0812b0e57edadc7f62be84fe339e619fa25c": {
+      "action": "figure"
+    },
+    "bd648532043ed11d8ba9797ec9eb1d237e61e08ccd71d4740ac6c65dd9d83ed5": {
+      "action": "figure"
+    },
+    "f9dec8e2b9a91d56f020a562740a3377c92f4f480331b4924def7da3ed173aaa": {
+      "action": "figure"
+    },
+    "3cf34330d32b626326ca5f8cb5a71225b625b76d073ab9720b206894d31e7221": {
+      "action": "figure"
+    },
+    "243ea10a83913dc6e559f655eddd84f571a33ae277c3bc419bcc5ac4d1aa7909": {
+      "action": "figure"
+    },
+    "b747b35d8f3b3c668c0310e96e0c5759c3fe1cc5af2d39ae1f304822ab7f2b3b": {
+      "action": "figure"
+    },
+    "7a49e1801ff571e04296f2e892c1fb95ad457430aa3d762c0e593992f395c0f8": {
+      "action": "figure"
+    },
+    "8a9bb1035af8d19a665aadba4decf07dc4df47126e5dceb4383990471aa21ba3": {
+      "action": "figure"
+    },
+    "7799fe7c04a7da961a8bdeb44c848936b6c40200bf152e97af18db7a922def02": {
+      "action": "figure"
+    },
+    "dbb76f76ce84c0d0910ad4edb31d95c0dff0479844bd572c8db705277a9491ae": {
+      "action": "figure"
+    },
+    "6b4ea116dd23c09d4d3eb6676d76bf5e3cffd70e691ccdd46744c4744d008cd4": {
+      "action": "figure"
+    },
+    "c2fc34dc15597076a127817ef8c303aafd7348afe04ad3d134de022a878d2bf4": {
+      "action": "figure"
+    },
+    "1963b4b67d04fde9e06ff9387b16bf1c4f601c202e0d66d8eb1b2dcb9fb2607e": {
+      "action": "figure"
+    },
+    "895babd9d85bd992329d791b9336b78d7f50c920014f5920aed6dad2bf36e841": {
+      "action": "figure"
+    },
+    "e02d77b942cfe34cd3108dbfb01f30cd09b147a8fed326c81fb0f68f391edc33": {
+      "action": "figure"
+    },
+    "ea4def88c82994d5c27b7ce25656c385db159b223e3cfc2b0e6dc377a7e37463": {
+      "action": "figure"
+    },
+    "eb912574f81352fb757ba37ecdaee5e201a07083487496b5d64e1a2f65d3b75b": {
+      "action": "figure"
+    },
+    "deb83a69664246a466ab4cf55115465d2de1286a23c7ea6adfed2ebe0bd2e0e4": {
+      "action": "figure"
+    },
+    "99f0b79eafa70541f924916c15a79d92350162cf562be99b2466b6caf9b4b75c": {
+      "action": "figure"
+    },
+    "800e7c3d9f1224f363f27248fe42288f0b94a93f72a4ee50146c3da95f192d60": {
+      "action": "figure"
+    },
+    "652ada1fe73ab72a7416675a438eb23df5a5d300365bf6bcafd3cfeaa7807549": {
+      "action": "figure"
+    },
+    "e00d7c3e95767afc54e74860ce908f6ab33868c551d112e544f4174025c9fcd7": {
+      "action": "figure"
+    },
+    "ca18eaada47a12f455838794411dedfb2bc12a84e70ba297b135effa4d986d81": {
+      "action": "figure"
+    },
+    "0d73e265bcfd2ba0cefba7c51d22b8f3cfe53596465d701e726bac3225fb3b13": {
+      "action": "figure"
+    },
+    "fd186f006fcae09133f377adb358cb0efe524883a4ed37d89bd5bc6c5b0745b0": {
+      "action": "figure"
+    },
+    "7cffb2596575c851e032aafd2e7999f88be2f044fc92f7976f4889d4582be2ed": {
+      "action": "figure"
+    },
+    "e45a9b50cfb368bfda3097fc35d4061f446bab80a19062af4c1f1fd70b0c581f": {
+      "action": "figure"
+    },
+    "6b366f7d7c97a0fb2a28cdb2933bba951a85563a1ca0ee41aad23a8a43e0812c": {
+      "action": "figure"
+    },
+    "61be819cee5ec8eb8e2aef539735cf77222c7ba54a570006cd9385f51d9af8b5": {
+      "action": "figure"
+    },
+    "739dfc4653252a45ce755d64b28e9aba751582f22ad753567b32e3fd446e5c68": {
+      "action": "figure"
+    },
+    "31ee7d6706d40966e06088e78f2b739383ec01664db4e6600e2c36e8d29e3430": {
+      "action": "figure"
+    },
+    "61ff38cea424ea7e6ec32c23778c831b66a1e08041d7d4307e14f45b2eee4f72": {
+      "action": "figure"
+    },
+    "1e2e9eee9a501edeebf4b7f533f40c3651763aa4311f08040acaa945122f9a79": {
+      "action": "figure"
+    },
+    "1efa2ee14032aaee4a7515d3a2a8106860f6d1297b851f694137503d1c629bd4": {
+      "action": "figure"
+    },
+    "35b7fa977047590a6d158d5c887251d63e0f700f49893c06b0526bd737d17d72": {
+      "action": "figure"
+    },
+    "35bf4f4b50d6dfc407d9a5af00f33005eecc1ac0f96202175a9d457f58a3e093": {
+      "action": "figure"
+    },
+    "c22611826f76d39f91fa24f187aa192721af69ba4fced1b8baf37e0cf3144cc9": {
+      "action": "figure"
+    },
+    "ece66ce44e091ad94d5beb9c76348b6af9b0b8e8a2b74edf38f257686463a33c": {
+      "action": "figure"
+    },
+    "53a6d5bfdd34d2cf340c44e43d0633af1fc45e047458861ee06d4f90fe23e757": {
+      "action": "figure"
+    },
+    "22c7ba88b487b89816ca5a8ae6d13b0b34dbc6434ae9936a5a484bcd14f5d809": {
+      "action": "figure"
+    },
+    "d04ec2bf8a87d24cfdf13b0fdc59ce0dd4a28897721283115f7a622994b9c4cd": {
+      "action": "figure"
+    },
+    "d5286de07e270fcfa04a1c0fface3065beba596b4e16cadb256bf97151cf0133": {
+      "action": "figure"
+    },
+    "ccfa603d06c343587b1bc2417f94bc7c63687b8e65094ec66024d3927790232f": {
+      "action": "figure"
+    },
+    "36627896db602fcb3fafc97ecbb9bec39f59701fc0c225d936321bb55a16ad88": {
+      "action": "figure"
+    },
+    "a3b3cf6c33d752297396d9c4d307a0c35cd54bd379505569df045748bdfe5799": {
+      "action": "figure"
+    },
+    "e6e0af33de15cf27fd5bc9008decd77df940e6137680e8742845d15d35196c7b": {
+      "action": "figure"
+    },
+    "2b641cd5c9b7aacc2be220714f7f5c40ea52c55105c34529e47f5b366c5d358f": {
+      "action": "figure"
+    },
+    "d5963713dd1279861839076f9575305958fbefbdf83901d5301d5f2899139543": {
+      "action": "figure"
+    },
+    "dc5867ad20118e00c7a1b7d1cbca9ec4aaaaabda247d52f0d4f88d7b046c14cc": {
+      "action": "figure"
+    },
+    "79b50aa1b146f8898592ed4027db9d59cd314f7712ed64e270ac2b62a63a365c": {
+      "action": "figure"
+    },
+    "a84f7e2de927e1cd11f214254a7c0c8030c13de73b33b69ea5b5ac1274afcd95": {
+      "action": "figure"
+    },
+    "5b064def9110d7a8f5597250afd9fd781cbeba7e8617765248cffae8acd069f0": {
+      "action": "figure"
+    },
+    "13087630e6d5dc37716e7254fa2898c0683719db616b2c7f847a1f904143335b": {
+      "action": "figure"
+    },
+    "66e49c6829e5840bafed5c6e8961c9d75f4fc7b3f36b19ff1a03383f9014b489": {
+      "action": "figure"
+    },
+    "b1a9ab04ce94f03ed0fae03b64ba49e928222b3547e84c6caaaf37d48d5a6261": {
+      "action": "figure"
+    },
+    "cce340a180633a3d0794636285827204cec9d730ecc8b5644bcb4b4198b0c241": {
+      "action": "figure"
+    },
+    "14b7da748807abdc8fa65308489440062fa80dd899c2e234becb1e8e9a5685a4": {
+      "action": "figure"
+    },
+    "a0bb7a12ab300d3b14617073f35d81354dd287324fc05fcbf36a62479bc1dead": {
+      "action": "figure"
+    },
+    "1ee45d206c08eef21748c3fd521933e67fe3eb7b320e4a76bb5fd16a7e5428a4": {
+      "action": "figure"
+    },
+    "2579effceb71be484dbfae923574eb7e94f011e372c47c32744fbed518d831d7": {
+      "action": "figure"
+    },
+    "cb8dd555c104d5c16430dcef5f033f3d8d0ee61aa71b5e285bfc0bef901a70d8": {
+      "action": "figure"
+    },
+    "0e2696a59c38b6cb180387db0fb4d65fd132e582793c5b82e565752303d449c7": {
+      "action": "figure"
+    },
+    "77acb5f595aa1cd6263007c51165a33ff3a5c28b5e0d18ef268ee4605ce550aa": {
+      "action": "figure"
+    },
+    "8ef7cad79aab50aaa04be0b1ac395ee18f7efd60bdc457d1be1b00b69e3e5227": {
+      "action": "figure"
+    },
+    "e5700a411266b0cc8fef3d4fb56cbadc68f103457493543a1ec6c74aee8243b8": {
+      "action": "figure"
+    },
+    "4883aa1efa7ee8c908e4dee33d966f4f5828e08d51d6ae5af6c22cdfd63d33ea": {
+      "action": "figure"
+    },
+    "6cf8130353269b41e4d47a992a2ea1d6e26a1a2f15ca2b313c98558bc6109c89": {
+      "action": "figure"
+    },
+    "29cfeb8434f0d4ba6841d3163759f44ca1f94d430c280f97b8771d0d07669a44": {
+      "action": "figure"
+    },
+    "de3ff78b11d76f23e49a1c91059a589b9044f4e59ab1dec2fa23e2628052c276": {
+      "action": "figure"
+    },
+    "c925f1edca01b7fae06f048ddf4247ec11df8dff339564aba7b2a9cafb29a7d7": {
+      "action": "figure"
+    },
+    "4b2d85e6e2be53dbc6f092d1d4fc536b65e04c10af19f813f351b5a4af7a986b": {
+      "action": "figure"
+    },
+    "a7c530c37d991da6bbde6be259216483e483d42b27caf88ca8c40dbd2242bf7a": {
+      "action": "figure"
+    },
+    "709f08943d644d16dd30f31ac030fbb68575d8bb8fbc75e931de8dd0b8da5240": {
+      "action": "figure"
+    },
+    "3b25ef5031ff82fee1f6ddc28d36dab345db0bfbde7167eadf1f50b5d9317b0a": {
+      "action": "figure"
+    },
+    "3d97e16ad535dc65cae828aa0b1d472751f118d76d8c1ab6f5c5f25754450e9a": {
+      "action": "figure"
+    },
+    "c2c11c91eb8114b8ae13e8967d657b2e107399c7e623891e4108f17750a306df": {
+      "action": "figure"
+    },
+    "8ef94b644a9840d52cf34f0fc8102f95ea7733e7b774fb313a3b48818ca01d93": {
+      "action": "figure"
+    },
+    "a3c6efe94e85d76e92ead5d9efca676e3a4453a8a94e3d38cfbc8575ce161c7e": {
+      "action": "figure"
+    },
+    "511dfab87e0c4bdb4adc296447ca704f9ef6c4df185312ee7a613000616b22a6": {
+      "action": "figure"
+    },
+    "c95e4117c7b6a992c7c27bb6f398ec91856768ccb9f83c4b87284f75fbd5f1fe": {
+      "action": "figure"
+    },
+    "17009c1f976e12ccaec6f4ef275a9684c66ce31eed07a27532896e988a63d668": {
+      "action": "figure"
+    },
+    "5359ecc237e875a24b42eb36dc88d8a5665dd24f38f51727e60e270a9680a8cb": {
+      "action": "figure"
+    },
+    "8c1469209edb716f27138ab0b05b67e792afc27d862b67c3b11fc4c10697754b": {
+      "action": "figure"
+    },
+    "40289cf302a40985166f248bb94d26776025f111be3b7ce8ebc3759dfb08d2b7": {
+      "action": "figure"
+    },
+    "450bc825f913b1a50c99a30d8c075e2d1c6decfe3877096bd80b65f0c091c7e3": {
+      "action": "figure"
+    },
+    "3ad90bde8a8a12c17a21807f0648fae1ef0cb5eb1f1f688d793722637b7ba5b9": {
+      "action": "figure"
+    },
+    "b6a08ef031aa77d73ae5c97eaeabcb4cff57fdc79606e0ee41c569d83cb74caa": {
+      "action": "figure"
+    },
+    "11c717e939e380f463a983016e239fa501344da2e10e644acebcd75f0b0bfb83": {
+      "action": "figure"
+    },
+    "50b68bc5a43c41a240535a44438c69f5865385dbde1e82ef177350181fcdeb7b": {
+      "action": "figure"
+    },
+    "c6634b7bcefc2836202eeb558e0eaaafc0dd5a57139dc3207f243610fa586a22": {
+      "action": "figure"
+    },
+    "400a6cdff62cea1463e5a7a1806462a94d3b933c7ce4ab0faf42101277929429": {
+      "action": "figure"
+    },
+    "1353d336d1d519872e3283d3323729a93b73f2b0fc409da076f5a0c58e7411ad": {
+      "action": "figure"
+    },
+    "eb8396a1125955635d8d043b694e162af7ceb4a153e6e60a705b7b7a9b069b31": {
+      "action": "figure"
+    },
+    "529778325ba93e0b37838de79a7ad52bde6e232f508d0f06901777ca8d407380": {
+      "action": "figure"
+    },
+    "d432ef07c0c9fa44b7a95be609a7e49b10de86e5ee98d74ca172ab74f48bc83e": {
+      "action": "figure"
+    },
+    "f24fef5c2d58cd46ca9bf99b1ef22d3ba7a4d7c117ec14ecc790376c6b1c436c": {
+      "action": "figure"
+    },
+    "2435206cb419cbeede1802bad1d7a285cff790a83eacd0580f8669f42091bdbc": {
+      "action": "figure"
+    },
+    "031b59aed19dd22bfce07bcb4738a78ab4b7b0c38985a49ab7a0d0bbb9de561a": {
+      "action": "figure"
+    },
+    "0ff36b5ed1d49bd58d506042cac0f2529309bd7d3918b1c988a50ff2950c7f42": {
+      "action": "figure"
+    },
+    "8706a825191306b7cca82bbed737fc1f2c1d7155839496d431fa084ee0ab2705": {
+      "action": "figure"
+    },
+    "a056962f9498dc0956e7036b98cb90ccc12b0736ad05e811de5dc79062e4d66f": {
+      "action": "figure"
+    },
+    "b16880cb5c0bdf40ed1df81e251f09586f59b1d39e77aefdcf4951e9afe096a0": {
+      "action": "figure"
+    },
+    "f60c5b631d6118e980899d8cb0ec4691a4fde1db892c5d9a0da09336ad24f222": {
+      "action": "figure"
+    },
+    "38f4e34153528724769418862158222460a1cd30d3d92bf238e01044e3a6c8b7": {
+      "action": "figure"
+    },
+    "a3095a360c66d39ad1013a1b4bfe90c352bf3a327d18419c5446e596b97403d1": {
+      "action": "figure"
+    },
+    "1ab6a5e0ab1d2f65f7c39cdbbd95db75579e37254d4bf7dd3cd9dcddcdd21137": {
+      "action": "figure"
+    },
+    "95b79a4ae4457cc1b8985d8363befc4625b2dccdeb8080be7a12daeea6457bc0": {
+      "action": "figure"
+    },
+    "73e6e67d84897f6e79704e1a0ee59b76cdece0f533fe079a6b87bacfee9fdd4a": {
+      "action": "figure"
+    },
+    "7f84b86847f98d6680e6f76a283338f090154b3bd656918bc832f94f7eaffbeb": {
+      "action": "figure"
+    },
+    "3077b1f31aee48e119b6233c17182dfa642d18825f65e7ef3e8703a2e8677903": {
+      "action": "figure"
+    },
+    "b2725da1734aa4967cd04d12ba4724614a5fdb2da64a69e53760ede047c7c430": {
+      "action": "figure"
+    },
+    "ce6ab1d50eaebc64cc1eccbf9d1cbcc7ae75e444c831207d132c59ca373b761a": {
+      "action": "figure"
+    },
+    "f50220084b36e06d1ad01c16f9782a99f06f3da6c785fea967f4585fb0364a96": {
+      "action": "figure"
+    },
+    "6260333369454eeb54cb5c4730420f14637add2830879c7ef816886e15aace2a": {
+      "action": "figure"
+    },
+    "d62f73cec51eb9533453b76e0e9461fc252b41ca0c90e0f003f39a4391a345ec": {
+      "action": "figure"
+    },
+    "d86e2c8be5f8098f65390ea9a011a4ed485256a86fd50585157be5b2af7c9327": {
+      "action": "figure"
+    },
+    "5f2fe56b0ace65a6388677f27d286854c702927d1ca05992536346e7d553d7e3": {
+      "action": "figure"
+    },
+    "93577de99f0ce2e72deb71af70dddd54ad8e69f16909279228bbe406d8e982c1": {
+      "action": "figure"
+    },
+    "56c44e19ac722eb2b1635cef6ed3d056eca48cbee83ae155ab5dc37aaac1b628": {
+      "action": "figure"
+    },
+    "6fc1fcc97d3d2589798e09b3e5abb90b28a2528e78b3de7880f20c08e304fe31": {
+      "action": "figure"
+    },
+    "bbae29bfbc10f0e0963b940775998b341005f22026cf83bd64955fb3b622c493": {
+      "action": "figure"
+    },
+    "75628b7e835fc631c422859f1646bbe411ce50d7513743eb290b8fbd63e7c1eb": {
+      "action": "figure"
+    },
+    "bb6dfc22c6f0cda9bd08b2c31773afed7fe74cc244dbeccbb96546cfbb78941c": {
+      "action": "figure"
+    },
+    "6625941f2d45b319617b54264975a0893b9e72922200fe2376b012916f7fc39d": {
+      "action": "figure"
+    },
+    "f00713d8f3d5512f1fd85ab07e01b4bc32bf0e2afece0784e711cc79131671da": {
+      "action": "figure"
+    },
+    "a38ad742aff48a8696f70dedc2fd307c2200db729d3db2cb4f26dac6b3d37d9b": {
+      "action": "figure"
+    },
+    "8634cc2ddbc09246e3137a9a1af4347875a649f4578c02fdc47652f3db02bcc1": {
+      "action": "figure"
+    },
+    "16692dcfabf6e1c4beb8e34cb1f4c481a5cd9d976505ac127c4a18da7183030b": {
+      "action": "figure"
+    },
+    "77bbd507bfcebff9b50171a2c3529bf030dd6bf69cd9c9dbee959f8b4adf1100": {
+      "action": "figure"
+    },
+    "01e485c95a1ca2c9dca1d333b956d0f76b8e3a062dc9d49c3f3d77e30bd6a7a8": {
+      "action": "figure"
+    },
+    "a0c3cdc17ec16befc8c983f2e2f99a62d1552d93a6280dd09fd7022ac124825b": {
+      "action": "figure"
+    },
+    "3fe5978c2ce9e5a29ed50b142d8a4ce289923a918975febe61f2bf7d9f672cb0": {
+      "action": "figure"
+    },
+    "cfcdd99e969c47715f9e5ba68d0e8248221ca13da34b911edc0ad9185bd2633c": {
+      "action": "figure"
+    },
+    "5de0d20d107a0e6211ef3fd3f56cd5ef0c39e5b2a14c8d3a464310bf371a24b9": {
+      "action": "figure"
+    },
+    "9bd22256ef39089ea37ac951bd424866a12236cf6c5f37f70aabfafa8db8968d": {
+      "action": "figure"
+    },
+    "0c82c9ab84fdbec139332d6816aea1826ace4689b61a3a4ea2773959075995a4": {
+      "action": "figure"
+    },
+    "5a3565222cdefef77703d78e5301eacf3f43a754b08e9dd8a0bbb442bd2873ca": {
+      "action": "figure"
+    },
+    "2ed6f5c231325393bfd3ea0a1e52bf4631410b36433a30dc23dc51cc6df9fb73": {
+      "action": "figure"
+    },
+    "5ee9629f62371450f7db9650e31abd7de3965a80b70563bede9875b8a05d7da9": {
+      "action": "figure"
+    },
+    "cdb9182464d914df27e44070bd500d2439936ee3535f91d7d3f9d62a1da7d72c": {
+      "action": "figure"
+    },
+    "964786fb7d8ce00240cd728e73124c0906bd4db2b8517693703472f6737ee263": {
+      "action": "figure"
+    },
+    "d4182facbc9eabfe763a0462cd0402b2b8c071ddce9c1b492bb8258b5c40cf6a": {
+      "action": "figure"
+    },
+    "16739a434a1aa069536e1a457c72e46144ac94fb32f2f44c4e53ce85ff7b8e46": {
+      "action": "figure"
+    },
+    "62d3cda59ca9164e5b73c184d26c94e95cc51c738580506fe7f6df1b36380e4a": {
+      "action": "figure"
+    },
+    "f2e23a853fe25fac837aa51cc810b7a6e50eaeb5fe2312ed9711fb50b82bbc12": {
+      "action": "figure"
+    },
+    "80a15f81a04a54d2844f3e747f2a23be0ea0979a7af9d54afa67328b2fc4e730": {
+      "action": "figure"
+    },
+    "b4a75907134a8a0938c31c3cbd4c5e9387e038fd1dd6d64d2c502ae327a45364": {
+      "action": "figure"
+    },
+    "25519a998336cd2590d0c6fe41cf69c1cb9392d01bf2eb66c2fef1dacc9cb8e3": {
+      "action": "figure"
+    },
+    "66d842deb33b0991d012318010a9fc19f1dc942255e6f1096cd5bb87c4d434ad": {
+      "action": "figure"
+    },
+    "b4eafc5cc874688480fd13032d99d9a94c0edf5f2c759bb1409eaf49b2ef512c": {
+      "action": "figure"
+    },
+    "23b0ebe1b9462fd0c452d2191352ae10f05b464a81dd56b830ccf5a2580eb0ac": {
+      "action": "figure"
+    },
+    "99934353683f4815e9f16b6e19d6bac0def9a14fdd673b4686e1b90a1151c345": {
+      "action": "figure"
+    },
+    "a104367c826b38a54fb9bcb5eb9451a68c5f3e3ed0d4e93bc6340caf321a1eda": {
+      "action": "figure"
+    },
+    "9eefc119bfe970ff4800df6e9ab17b0a14856d78b93e67b6b755059124abc08f": {
+      "action": "figure"
+    },
+    "775bcfbb60f3896f9c2176ea3636cf87be8714b56bbafc1cc8e5741be187400e": {
+      "action": "figure"
+    },
+    "af8df72e0593ac200b5ad604e62cb8b785145b60ee8a2474acbbcdf01786b831": {
+      "action": "figure"
+    },
+    "00d2013c13965085a4c7738343d91369c1be8867413915940b90057b8af46a2d": {
+      "action": "figure"
+    },
+    "0127e03bf99e3def9531870ef25491855476e4711c3f16c361b54fc1c97c2a31": {
+      "action": "figure"
+    },
+    "4cea9ef0f0f523276479db5f21bbbdaa63098c7771bbc16cb9a926cd6aaed7e2": {
+      "action": "figure"
+    },
+    "5679cab9d825a20d4ecdfd6ca61668a9daa7421a121b11cd885ea19ba172c4c5": {
+      "action": "figure"
+    },
+    "2dff481b7a86b9945ceba849453aa1e4b1ed71a8a72d945029a4d748f6a16749": {
+      "action": "figure"
+    },
+    "97e24f0513738bfea4dc58ee98c6512ac07b9329b45f5069217fd0ca79833e95": {
+      "action": "figure"
+    },
+    "6d1619f099a6791d281bb195af8811390f65f10b341bd589cfd472a225bae580": {
+      "action": "figure"
+    },
+    "7cce1fbd8444839af55aaca4dbb7df9ea4cc944318a4fa650fcdc68cf8d3b120": {
+      "action": "figure"
+    },
+    "01e7f0983e078118e927e6b6788cbdbb95246ed6bde2b90bae7419d2629d6450": {
+      "action": "figure"
+    },
+    "587f6b143a8bfbe046ce2acd4ede2c5fd6cc649bec9c807f13e5657ab0de351c": {
+      "action": "figure"
+    },
+    "c94421d89a27f5bf32a301bcb8f61ad9719c0622f408e9f7da78db28099db6e0": {
+      "action": "figure"
+    },
+    "d9efdfc8a61ea2bd03ad15e7de2a88c21e5466089dd3c27a4a903144dc02332d": {
+      "action": "figure"
+    },
+    "cdbbb9d311f5a3540fd1e9e4a3a36283b6fe9a07384c63f41eaf189a1d461fa9": {
+      "action": "figure"
+    },
+    "dabda03155a79872a37e7e0fdfa8f23785cdef819cc2b90dd042052eb223bdfd": {
+      "action": "figure"
+    },
+    "04ca62c223f636b76effb4e1f5a2d3f6f0fbe1c7fd3c2ac4c06dc1630485184f": {
+      "action": "figure"
+    },
+    "30007e11e02a8f3204b1f7a90050acf41fe00232d84ab166ad1e91d4bef8a13f": {
+      "action": "figure"
+    },
+    "882724e77d3c7fd03771eada57d9ad6d1c6d9c3dcbed8a63c2e372952ed19480": {
+      "action": "figure"
+    },
+    "4adf41cb24d68c629586a7ff75fba7a63b16fe00bf70ef9d2927092a0f767868": {
+      "action": "figure"
+    },
+    "6ce566df977308d3652dafa9c8d57ad2c25e7542057e628da069d9f9cbdf7353": {
+      "action": "figure"
+    },
+    "8c0b1ad26d6e91d4a28b45b977de2616133bb3eb8c33d07f3e092a3cb5a20e9f": {
+      "action": "figure"
+    },
+    "880e9d6e7ddf93701a3b5ab96e74c3d2794beac7e9c3148f7b7d25d16f576e9d": {
+      "action": "figure"
+    },
+    "66ad78bdd89b593dc0b9595e106fb2e6904f649933ae5684ef4cdff94981dd79": {
+      "action": "figure"
+    },
+    "399d79a93810e51c0e72ca824d1edf3f6fce75d91675583aa4192e99ff2ae30e": {
+      "action": "figure"
+    },
+    "facac6b494dd18d23de7cdfcb7f19d0eaec5b38c6519c698f2a7a6154f4a45ea": {
+      "action": "figure"
+    },
+    "0e2e66a8491f10f5716b8e7f7a6228c8a9d262423bd3b034b88f279144d8d87c": {
+      "action": "figure"
+    },
+    "e5562ccff7cf3ee2409a60a9232d9bf66e46e92eba89dab5b4591c84d489df02": {
+      "action": "figure"
+    },
+    "f55528abed4a76508efd74e0e542efc41e554739876a041d3fbf215714e9f1ed": {
+      "action": "figure"
+    },
+    "b11a6fff1d33da8b0e93707b2846a92dcc83ae549f0b55a1227c30154adb8b7a": {
+      "action": "figure"
+    },
+    "21991ec980aae386140ec61f86b386668d7129d77266478d80602325dbd528d0": {
+      "action": "figure"
+    },
+    "7573cd01bc19a8d9c3ea157ce5f02272beb6501dc25d7bd71138af22250cb64b": {
+      "action": "figure"
+    },
+    "5e36d51e3faeb2fecc6eeb41c1add7de6c5bf28f57465cd8531dad0704df7488": {
+      "action": "figure"
+    },
+    "1bf9825d1a91854c10a423e29b00fa52495c785c0248ab8a6603e62a792a6243": {
+      "action": "figure"
+    },
+    "999375f118712001aeac257f65ee90b64dd3d59f45f1e053c30c0d0b075929ab": {
+      "action": "figure"
+    },
+    "438519b9f8cabbd429319bac1422828e80c2af198fe8d1639f194077019d6f3b": {
+      "action": "figure"
+    },
+    "fc494a5fd64a1816efbeb110b0ec00f821c096e7de947329143a6914d1773c91": {
+      "action": "figure"
+    },
+    "50552e179ae63ff44e245bec56802250bc6851f0ea49d5909a7b1eadd6e30dbb": {
+      "action": "figure"
+    },
+    "23eac889c1d18bb6f19b4cccdcda81e356dfee9f0d35a835abafe6dfb27aef54": {
+      "action": "figure"
+    },
+    "1037d9f94572c6baacbe92893769fa65023db3cd176a3a80430deef5d022e3ea": {
+      "action": "figure"
+    },
+    "2020567c5d11f49cb3049e50977dd9f9a4342c75515cbb03e6344ca533508de4": {
+      "action": "figure"
+    },
+    "1475d77af37f5a46ab8d47f53e03bdcdaef347fba6db0be01bdda868342db56b": {
+      "action": "figure"
+    },
+    "d925f3d88209d97e46b71d47e0bf6c44bbd7ea4adef79c9e076142228c9e1610": {
+      "action": "figure"
+    },
+    "99253c72af3747f44db8596dfc5e59022a97da94efd9641dac861d67c2c93747": {
+      "action": "figure"
+    },
+    "3ea8c58128bf98232950216281dd175303291384ebd695580a3009493cbd639b": {
+      "action": "figure"
+    },
+    "2b426d242bf619600e6caf97562af00625befc86aacee5fb1cd3dba2b936b439": {
+      "action": "figure"
+    },
+    "7f89e7cb5c4e85b6d2418a7d7e2da0314877efe5370e7fc5180884e9126c44c8": {
+      "action": "figure"
+    },
+    "7b93c440f20d219c14949bb49351c2acf23e64aba008e935ee0c63df5cb8a077": {
+      "action": "figure"
+    },
+    "e6dfcd6856ccd47f93da7c69fa6aafe81bd5daeff0c39ba6d2100d368cd5b8b8": {
+      "action": "figure"
+    },
+    "d30032ba4bff70d47c4aba6261cf62e658cc548a511626e4b52220e30b1b5a20": {
+      "action": "figure"
+    },
+    "d0a050ca6957902d363d70f5bb0bec2aff95f0b46a3009e4ae87d3c83f539dd8": {
+      "action": "figure"
+    },
+    "a4e32388372f5fa5adade515de169c54dd588e92c291a0b1333fc4a252679b98": {
+      "action": "figure"
+    },
+    "4a57554bd588c4b32ca7296b49b2e65440f68d2124ea78fd145395ff1f6b97eb": {
+      "action": "figure"
+    },
+    "cc72194594f63e7d533fc9f8f5564f2a1c5ff44aa2f49010d9d9cd7111cbf860": {
+      "action": "figure"
+    },
+    "8a33694ddc8f538ea8eb459213a3d8d91c736bcc93423095a9d663619cb9a267": {
+      "action": "figure"
+    },
+    "ee37b1236ba1bff472fcf0249ba3025360dfa443618df31f8781454cbf8a10e0": {
+      "action": "figure"
+    },
+    "83aa8170547852c2e8b3f7b7c2b7e526c8004f4fd0ad9d6a19ccb85b1ffb69d8": {
+      "action": "figure"
+    },
+    "8d487af7800fa96e46555e8832ec1e6d2f987778a8646da6eb29db7692a4ea9f": {
+      "action": "figure"
+    },
+    "d53b31f7702d437d78aa2740cb194128df83105c96bb0cb4c3f7e358d3061a9a": {
+      "action": "figure"
+    },
+    "946c8b152aa17d2ca7ee9a63b44e44e9665147eb093275e60beefe8ae9102744": {
+      "action": "figure"
+    },
+    "7ee1f7754ccc59afd141603fb890d76376dea20c876de9ebe0e2301c321508d5": {
+      "action": "figure"
+    },
+    "78352a61245183425f913538477f3292d33aeb5c00f76bb171f835cfbd74507a": {
+      "action": "figure"
+    },
+    "8f60dda2daa0ba470c2ada3b8d4a972a7010bbf7443cc9a7ceafd615aa5fd51a": {
+      "action": "figure"
+    },
+    "5419189f7e9f3dc1d241c5c5b3867fcca8f0f8762616d842f2ec85a5eefc8ffd": {
+      "action": "figure"
+    }
+  }
+}

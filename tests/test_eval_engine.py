@@ -81,6 +81,75 @@ class FixtureCase(unittest.TestCase):
         return engine.read_jsonl(self.output / "predictions.jsonl")
 
 
+class ProviderRecoveryTests(FixtureCase):
+    def test_budget_supplement_only_reopens_never_sent_items_once(self):
+        self.dataset([item(i, split="test") for i in ("first", "second", "third")], split="test")
+        config = self.config(type="openai-compatible", model="test-provider", base_url="https://example.invalid",
+                             api_key_env="EMB_TEST_KEY")
+        config.update(split="test", formal_release_required=True, max_requests=1)
+        opts = {"allow_test": True, "formal_release": True}
+        ok = {"status": "received", "http_status": 200, "retryable": False,
+              "raw_response": {"choices": [{"message": {"content": "最终答案：A"}}], "usage": {"total_tokens": 1}}}
+        error = {"status": "timeout", "retryable": True}
+        with mock.patch.dict(os.environ, {"EMB_TEST_KEY": "unit-key"}), mock.patch.object(engine, "call_openai", side_effect=[ok, error, ok]) as send:
+            engine.execute_run(config, self.output, **opts)
+            first = engine.file_sha256(self.output / "items" / engine.item_filename("first"))
+            with self.assertRaisesRegex(engine.EvaluationError, "exactly the unsent"):
+                engine.execute_run(config, self.output, resume=True, budget_supplement=("first", "second"), **opts)
+            engine.execute_run(config, self.output, resume=True, budget_supplement=("second", "third"), **opts)
+            engine.execute_run(config, self.output, resume=True, **opts)
+            self.assertEqual(send.call_count, 3)
+        meta = engine.read_json(self.output / "run.json")
+        self.assertEqual([a["item_id"] for a in meta["remote_attempts"]], ["first", "second", "third"])
+        self.assertEqual(first, engine.file_sha256(self.output / "items" / engine.item_filename("first")))
+        self.assertEqual([r["status"] for r in self.records()], ["ok", "timeout", "ok"])
+
+    def test_user_stop_forbids_resume_and_preserves_logs(self):
+        self.dataset([item("first", split="test")], split="test")
+        config = self.config(type="openai-compatible", model="test-provider", base_url="https://example.invalid",
+                             api_key_env="EMB_TEST_KEY")
+        config.update(split="test", formal_release_required=True, pause_on_provider_error=True, max_requests=4)
+        opts = {"allow_test": True, "formal_release": True}
+        failed = {"status": "api_error", "http_status": 402, "retryable": False, "raw_response": {}}
+        with mock.patch.dict(os.environ, {"EMB_TEST_KEY": "unit-key"}):
+            with mock.patch.object(engine, "call_openai", return_value=failed):
+                with self.assertRaisesRegex(engine.EvaluationError, "Provider paused"):
+                    engine.execute_run(config, self.output, **opts)
+            frozen = {name: engine.file_sha256(self.output / name) for name in ("run.json", "predictions.jsonl")}
+            engine.write_json(self.output / "user_stop.json", {"state": "user_stopped", "run_sha256": frozen["run.json"],
+                                                               "predictions_sha256": frozen["predictions.jsonl"]})
+            with mock.patch.object(engine, "call_openai", side_effect=AssertionError("stopped run made a request")):
+                with self.assertRaisesRegex(engine.EvaluationError, "User stopped"):
+                    engine.execute_run(config, self.output, resume=True, **opts)
+        self.assertEqual(frozen, {name: engine.file_sha256(self.output / name) for name in frozen})
+
+    def test_retry_paused_item_keeps_previous_attempts_and_completed_items(self):
+        self.dataset([item(i, split="test") for i in ("first", "paused", "remaining")], split="test")
+        config = self.config(type="openai-compatible", model="test-provider", base_url="https://example.invalid",
+                             api_key_env="EMB_TEST_KEY")
+        config.update(split="test", formal_release_required=True, pause_on_provider_error=True, max_requests=5)
+        failed = {"status": "api_error", "http_status": 429, "retryable": True, "raw_response": {}}
+        ok = {"status": "received", "http_status": 200, "retryable": False,
+              "raw_response": {"choices": [{"message": {"content": "最终答案：A"}}], "usage": {"total_tokens": 1}}}
+        spec = {"id": "paused", "http_status": 429}
+        opts = {"allow_test": True, "formal_release": True}
+        with mock.patch.dict(os.environ, {"EMB_TEST_KEY": "unit-key"}):
+            with mock.patch.object(engine, "call_openai", side_effect=[ok, failed, failed]):
+                with self.assertRaisesRegex(engine.EvaluationError, "Provider paused"):
+                    engine.execute_run(config, self.output, **opts)
+            with mock.patch.object(engine, "call_openai", side_effect=[ok, ok]) as send:
+                engine.execute_run(config, self.output, resume=True, provider_recovery=spec, **opts)
+                self.assertEqual(send.call_count, 2)
+            with mock.patch.object(engine, "call_openai", side_effect=AssertionError("duplicate request")):
+                engine.execute_run(config, self.output, resume=True, **opts)
+        metadata = engine.read_json(self.output / "run.json")
+        self.assertEqual(len(metadata["remote_attempts"]), 5)
+        backup = engine.read_json(self.output / metadata["provider_recovery"]["backup"])
+        self.assertEqual([a["http_status"] for a in backup["attempts"]], [429, 429])
+        self.assertEqual([(r["id"], r["status"], r["attempt_count"]) for r in self.records()],
+                         [("first", "ok", 1), ("paused", "ok", 3), ("remaining", "ok", 1)])
+
+
 class ParsingTests(unittest.TestCase):
     def test_all_choices_and_format_noise(self):
         examples = {

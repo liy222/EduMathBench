@@ -1,0 +1,7 @@
+﻿model,mode,matched_questions,latency_median_seconds,latency_p95_seconds,known_usage_uncached_list_rate_cny,prompt_tokens_sum_known,prompt_tokens_unknown,completion_tokens_sum_known,completion_tokens_unknown,reasoning_tokens_sum_known,reasoning_tokens_unknown,total_tokens_sum_known,total_tokens_unknown
+deepseek-flash,off,300,1.4070285,2.696548,0.5113,62700,0,48241,0,,300,110941,0
+deepseek-flash,on,300,1.750143,11.915124850000005,1.4128,70200,0,159056,0,134915,0,229256,0
+doubao-seed-2.1-lite,off,300,3.590834,10.631925350000008,0.3672,173938,5,84455,5,0,5,258393,5
+doubao-seed-2.1-lite,on,300,4.742276,31.493692050000007,0.7451,173383,6,224581,6,173713,6,397964,6
+qwen3.8-flash,off,300,5.7155445,24.93943395000001,0.5325,56322,4,180526,4,,304,236848,4
+qwen3.8-flash,on,300,5.5776905,25.68637215000001,0.5599,63373,3,188589,3,127624,3,251962,3

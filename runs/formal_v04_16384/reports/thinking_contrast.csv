@@ -1,0 +1,10 @@
+﻿model,group,total,matched,off_correct,on_correct,wrong_to_right,right_to_wrong,accuracy_delta,families,95pct_cluster_bootstrap_interval
+deepseek-flash,overall,300,300,285,298,14,1,0.043333333333333335,210,"[0.01922770700636943, 0.0707070707070707]"
+deepseek-flash,hard,77,77,68,76,8,0,0.1038961038961039,60,
+deepseek-flash,image,60,60,50,59,9,0,0.15,60,
+doubao-seed-2.1-lite,overall,300,300,294,297,5,2,0.01,210,"[-0.006734006734006734, 0.02903697109342264]"
+doubao-seed-2.1-lite,hard,77,77,72,74,4,2,0.025974025974025976,60,
+doubao-seed-2.1-lite,image,60,60,55,58,5,2,0.05,60,
+qwen3.8-flash,overall,300,300,292,292,6,6,0.0,210,"[-0.02287581699346405, 0.023257751937984468]"
+qwen3.8-flash,hard,77,77,71,74,4,1,0.03896103896103896,60,
+qwen3.8-flash,image,60,60,54,57,4,1,0.05,60,

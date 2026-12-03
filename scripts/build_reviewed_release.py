@@ -201,16 +201,17 @@ def group_and_split(public,variants,old,config):
     for q in allrows:q['split']='dev' if q['family_id'] in forced else 'test';q['debug_subset']=q['id'] in debug
     return allrows
 
-def export(rows,meta):
+def export(rows,meta,*,output=None,version=VERSION):
+    output=OUT if output is None else Path(output)
     rows.sort(key=lambda q:(q['grade'],q['module'],q['source_type']=='variant',q['id']))
     for index,q in enumerate(rows,1):q['display_no']=index
-    jsonl(OUT/'questions.jsonl',rows)
+    jsonl(output/'questions.jsonl',rows)
     cols=['display_no','review_no','id','source_type','grade','module','difficulty','question','option_a','option_b','option_c','option_d','answer','parent_id','family_id','split','debug_subset','source_url','release_review_status','record_json']
-    with (OUT/'questions.csv').open('w',encoding='utf-8-sig',newline='') as f:
+    with (output/'questions.csv').open('w',encoding='utf-8-sig',newline='') as f:
         w=csv.DictWriter(f,fieldnames=cols);w.writeheader()
         for q in rows:
             row={k:q.get(k,'') for k in cols};row.update({'option_'+k.lower():v for k,v in q['options'].items()});row.update(source_url=q['source']['url'],release_review_status=q['release_review']['status'],record_json=json.dumps(q,ensure_ascii=False));w.writerow(row)
-    manifest={'version':VERSION,'status':'ready_for_development_pilot','created_date':'2026-11-10','seed':SEED,'inputs':{},'answers':{},'source_build':meta,'external_model_calls':0,'member_review_basis':'user-confirmed submitted versions; no new human review assigned','quota_status':'matched'}
+    manifest={'version':version,'status':'ready_for_development_pilot','created_date':'2026-11-10','seed':SEED,'inputs':{},'answers':{},'source_build':meta,'external_model_calls':0,'member_review_basis':'user-confirmed submitted versions; no new human review assigned','quota_status':'matched'}
     for split,pred in [('debug',lambda q:q['debug_subset']),('dev',lambda q:q['split']=='dev'),('test',lambda q:q['split']=='test'),('all',lambda q:True)]:
         subset=[q for q in rows if pred(q)];inputs=[];answers=[]
         for q in subset:
@@ -218,14 +219,14 @@ def export(rows,meta):
             for asset in inputs[-1]['image_assets']:
                 if asset['field'].startswith('option_'):asset['field']='options.'+asset['field'][-1].upper()
             answers.append({k:q[k] for k in ['id','answer']})
-        ip=f'inputs/{split}_inputs.jsonl';ap=f'answers/{split}_answers.jsonl';jsonl(OUT/ip,inputs);jsonl(OUT/ap,answers)
-        manifest['inputs'][split]={'path':ip,'sha256':sha(OUT/ip),'count':len(inputs)}
-        manifest['answers'][split]={'path':ap,'sha256':sha(OUT/ap),'count':len(answers)}
-        p=OUT/'splits'/f'{split}_ids.txt';p.parent.mkdir(exist_ok=True);p.write_text(''.join(q['id']+'\n' for q in subset),encoding='utf-8')
-    manifest['questions_sha256']=sha(OUT/'questions.jsonl');manifest['csv_sha256']=sha(OUT/'questions.csv')
-    dump(OUT/'manifest.json',manifest)
+        ip=f'inputs/{split}_inputs.jsonl';ap=f'answers/{split}_answers.jsonl';jsonl(output/ip,inputs);jsonl(output/ap,answers)
+        manifest['inputs'][split]={'path':ip,'sha256':sha(output/ip),'count':len(inputs)}
+        manifest['answers'][split]={'path':ap,'sha256':sha(output/ap),'count':len(answers)}
+        p=output/'splits'/f'{split}_ids.txt';p.parent.mkdir(exist_ok=True);p.write_text(''.join(q['id']+'\n' for q in subset),encoding='utf-8')
+    manifest['questions_sha256']=sha(output/'questions.jsonl');manifest['csv_sha256']=sha(output/'questions.csv')
+    dump(output/'manifest.json',manifest)
     stats={'count':len(rows),'kinds':dict(Counter(q['source_type'] for q in rows)),'grades':dict(Counter(q['grade'] for q in rows)),'original_grade_modules':[{'grade':g,'module':m,'count':v} for (g,m),v in sorted(Counter((q['grade'],q['module']) for q in rows if q['source_type']=='public').items())],'public_difficulty':dict(Counter(q['difficulty'] for q in rows if q['source_type']=='public')),'variant_difficulty':dict(Counter(q['difficulty'] for q in rows if q['source_type']=='variant')),'split':dict(Counter(q['split'] for q in rows)),'dev_grades':dict(Counter(q['grade'] for q in rows if q['split']=='dev')),'debug':sum(q['debug_subset'] for q in rows),'with_necessary_images':sum(bool(q['image_assets']) for q in rows),'asset_occurrences':sum(len(q['image_assets']) for q in rows),'review_basis':dict(Counter(q['release_review']['status'] for q in rows)),'acquisition':dict(Counter(q.get('acquisition_origin') for q in rows)),'all_mother_pairs_in_test':all(q['split']=='test' for q in rows if q['source_type']=='variant'),'whole_question_screenshots_used_as_inputs':0}
-    dump(OUT/'statistics.json',stats);return manifest,stats
+    dump(output/'statistics.json',stats);return manifest,stats
 
 def build():
     source_sha=sha(OLD/'questions.jsonl');original,reviewed,reserves,retired,edits,duplicates=prepare();old={q['id']:q for q in original}

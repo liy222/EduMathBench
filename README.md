@@ -12,18 +12,19 @@
 
 ## 仓库内的评测资料
 
-- 现有评测程序及离线浏览页对应 `data/benchmark_web_v0.3/`。课程提交版位于 `data/collection_submission/`。
-- 评测划分包括 150 道原题作为开发集，以及 1,350 道原题和 300 道变式作为测试集。
-- `runs/campaign_1000/` 保存此前的六模型开发集实验，共 900 份答卷，记账 922 次。该批实验使用提示词 `emb-choice-v1`，输出上限 8,192 token。
+- 最终公式图转文字题库位于 `data/benchmark_web_v0.4_text/`（1,800 题、365 张必要原图）；课程提交版位于 `data/collection_submission/`；早期历史版位于 `data/benchmark_web_v0.3/`。
+- 正式评测结果位于 `runs/formal_v04_16384/`（含六家国产模型在 1,650 题主测试集与 300 题轻度思考对照集上的 `predictions.jsonl` 及汇总报告 `reports/`，提示词 `emb-choice-v2`，输出上限 16,384 token）。
+- 汇报 PPT、技术报告与配图位于 `汇报材料/`。
+- `runs/campaign_1000/` 保存此前基于 v0.3 的六模型开发集实验（900 份答卷，提示词 `emb-choice-v1`，输出上限 8,192 token）。
 
 ## 文件
 
-- `scripts/`、`tests/`：爬虫、清洗、结构/数学辅助检查、评测、限次续跑及协议审计程序。
+- `scripts/`、`tests/`：爬虫、清洗、公式图转写、结构/数学辅助检查、评测、限次续跑、汇总报告及提交包导出校验程序。
+- `data/benchmark_web_v0.4_text/`：最终 1,800 题 JSONL/CSV、无答案输入、独立答案表、365 张必要原图、分集与离线浏览页。
 - `data/collection_submission/`：按课程模板导出的 JSONL 和配图。
-- `data/benchmark_web_v0.3/`：1800题JSONL/CSV、无答案输入、独立答案表、必要原图、分集和离线浏览页。
-- `runs/campaign_1000/完成说明.txt`：开发集结果；`reports/frozen_protocol.json`保存原本地实验协议。
-- `runs/campaign_1000/development/*/predictions.jsonl`：逐题最终选项及状态，未发布含账户信息的原始HTTP日志。
-- `config/api_keys.env.example`：空密钥模板。公开副本中的已有配置调用上限均设为0，避免误调用。
+- `runs/formal_v04_16384/reports/`：正式评测主报告、分模块/难度分层表、母变式配对表与 300 题思考对照表。
+- `汇报材料/`：答辩 PPT、技术报告、逐页讲稿及高分辨率配图。
+- `config/api_keys.env.example`：空密钥模板。实际运行 API 评测前需在本地配置 `.env.local` 并明确预算上限。
 
 ## 本地运行
 

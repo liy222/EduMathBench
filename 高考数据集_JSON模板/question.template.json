@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0.0",
+  "id": "",
+  "question_type": "single_choice",
+  "question": "",
+  "choices": {},
+  "answers": [],
+  "img_url": null,
+  "metadata": {
+    "source": {
+      "name": null,
+      "type": null,
+      "url": null,
+      "file_path": null,
+      "page_numbers": [],
+      "original_question_id": null,
+      "collected_at": null,
+      "license": null,
+      "attribution": null
+    },
+    "exam": {
+      "name": null,
+      "year": null,
+      "date": null,
+      "exam_type": null,
+      "paper_code": null,
+      "paper_version": null,
+      "province": null,
+      "city": null,
+      "region": null,
+      "education_stage": "高中",
+      "grade": null,
+      "subject": null,
+      "curriculum_standard": null,
+      "textbook_version": null,
+      "language": "zh-CN",
+      "session": null,
+      "duration_minutes": null,
+      "total_score": null
+    },
+    "position": {
+      "section": null,
+      "question_number": null,
+      "subquestion_number": null,
+      "parent_id": null,
+      "group_id": null
+    },
+    "content": {
+      "knowledge_points": [],
+      "competencies": [],
+      "difficulty": null,
+      "difficulty_basis": null,
+      "score": null,
+      "estimated_time_seconds": null,
+      "tags": []
+    },
+    "answer": {
+      "explanation": null,
+      "answer_source": null,
+      "scoring_rubric": null,
+      "answer_slots": []
+    },
+    "assets": [],
+    "quality": {
+      "status": "pending",
+      "transcription_method": null,
+      "has_ocr": null,
+      "ocr_confidence": null,
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "issues": []
+    },
+    "provenance": {
+      "created_at": null,
+      "updated_at": null,
+      "annotator": null,
+      "original_text": null,
+      "transformations": []
+    },
+    "extensions": {}
+  }
+}

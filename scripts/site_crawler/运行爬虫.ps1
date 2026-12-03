@@ -1,4 +1,4 @@
-param(
+﻿param(
     [ValidateSet('http', 'browser', 'replay')][string]$Mode = 'http',
     [ValidateSet('all','21cnjy','jyeoo','chujuan','tiku')][string]$Site = 'tiku',
     [int]$Limit = 5,

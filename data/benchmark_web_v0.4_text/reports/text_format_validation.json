@@ -1,0 +1,819 @@
+{
+  "version": "benchmark-web-v0.4-text",
+  "questions_checked": 1800,
+  "text_fields_checked": 9000,
+  "source_image_occurrences": 1283,
+  "unique_images_reviewed": 1149,
+  "actions_by_reference": {
+    "figure": 363,
+    "formula": 911,
+    "redundant": 1,
+    "table": 3,
+    "blank": 5
+  },
+  "unique_assets_by_action": {
+    "formula": 779,
+    "figure": 362,
+    "redundant": 1,
+    "blank": 4,
+    "table": 3
+  },
+  "with_figures_before": 462,
+  "with_figures_after": 260,
+  "figure_occurrences_after": 366,
+  "figure_only_options": 112,
+  "questions_with_figure_only_options": 28,
+  "figure_only_option_records": [
+    {
+      "id": "EMB-P-WEB2-TIKU-1754094",
+      "option": "A",
+      "figures": [
+        "[图2]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1754094",
+      "option": "B",
+      "figures": [
+        "[图3]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1754094",
+      "option": "C",
+      "figures": [
+        "[图4]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1754094",
+      "option": "D",
+      "figures": [
+        "[图5]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1913412",
+      "option": "A",
+      "figures": [
+        "[图2]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1913412",
+      "option": "B",
+      "figures": [
+        "[图3]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1913412",
+      "option": "C",
+      "figures": [
+        "[图4]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1913412",
+      "option": "D",
+      "figures": [
+        "[图5]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1938372",
+      "option": "A",
+      "figures": [
+        "[图2]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1938372",
+      "option": "B",
+      "figures": [
+        "[图3]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1938372",
+      "option": "C",
+      "figures": [
+        "[图4]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1938372",
+      "option": "D",
+      "figures": [
+        "[图5]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1938407",
+      "option": "A",
+      "figures": [
+        "[图2]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1938407",
+      "option": "B",
+      "figures": [
+        "[图3]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1938407",
+      "option": "C",
+      "figures": [
+        "[图4]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1938407",
+      "option": "D",
+      "figures": [
+        "[图5]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1938408",
+      "option": "A",
+      "figures": [
+        "[图2]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1938408",
+      "option": "B",
+      "figures": [
+        "[图3]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1938408",
+      "option": "C",
+      "figures": [
+        "[图4]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1938408",
+      "option": "D",
+      "figures": [
+        "[图5]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1938409",
+      "option": "A",
+      "figures": [
+        "[图1]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1938409",
+      "option": "B",
+      "figures": [
+        "[图2]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1938409",
+      "option": "C",
+      "figures": [
+        "[图3]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1938409",
+      "option": "D",
+      "figures": [
+        "[图4]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1938410",
+      "option": "A",
+      "figures": [
+        "[图2]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1938410",
+      "option": "B",
+      "figures": [
+        "[图3]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1938410",
+      "option": "C",
+      "figures": [
+        "[图4]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1938410",
+      "option": "D",
+      "figures": [
+        "[图5]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1938411",
+      "option": "A",
+      "figures": [
+        "[图2]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1938411",
+      "option": "B",
+      "figures": [
+        "[图3]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1938411",
+      "option": "C",
+      "figures": [
+        "[图4]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1938411",
+      "option": "D",
+      "figures": [
+        "[图5]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1913413",
+      "option": "A",
+      "figures": [
+        "[图2]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1913413",
+      "option": "B",
+      "figures": [
+        "[图3]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1913413",
+      "option": "C",
+      "figures": [
+        "[图4]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1913413",
+      "option": "D",
+      "figures": [
+        "[图5]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1913433",
+      "option": "A",
+      "figures": [
+        "[图2]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1913433",
+      "option": "B",
+      "figures": [
+        "[图3]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1913433",
+      "option": "C",
+      "figures": [
+        "[图4]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1913433",
+      "option": "D",
+      "figures": [
+        "[图5]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1944726",
+      "option": "A",
+      "figures": [
+        "[图2]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1944726",
+      "option": "B",
+      "figures": [
+        "[图3]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1944726",
+      "option": "C",
+      "figures": [
+        "[图4]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1944726",
+      "option": "D",
+      "figures": [
+        "[图5]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1945014",
+      "option": "A",
+      "figures": [
+        "[图5]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1945014",
+      "option": "B",
+      "figures": [
+        "[图6]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1945014",
+      "option": "C",
+      "figures": [
+        "[图7]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1945014",
+      "option": "D",
+      "figures": [
+        "[图8]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1945020",
+      "option": "A",
+      "figures": [
+        "[图2]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1945020",
+      "option": "B",
+      "figures": [
+        "[图3]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1945020",
+      "option": "C",
+      "figures": [
+        "[图4]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1945020",
+      "option": "D",
+      "figures": [
+        "[图5]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1945065",
+      "option": "A",
+      "figures": [
+        "[图2]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1945065",
+      "option": "B",
+      "figures": [
+        "[图3]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1945065",
+      "option": "C",
+      "figures": [
+        "[图4]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1945065",
+      "option": "D",
+      "figures": [
+        "[图5]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1945071",
+      "option": "A",
+      "figures": [
+        "[图2]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1945071",
+      "option": "B",
+      "figures": [
+        "[图3]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1945071",
+      "option": "C",
+      "figures": [
+        "[图4]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1945071",
+      "option": "D",
+      "figures": [
+        "[图5]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-3421159",
+      "option": "A",
+      "figures": [
+        "[图2]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-3421159",
+      "option": "B",
+      "figures": [
+        "[图3]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-3421159",
+      "option": "C",
+      "figures": [
+        "[图4]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-3421159",
+      "option": "D",
+      "figures": [
+        "[图5]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-3855035",
+      "option": "A",
+      "figures": [
+        "[图1]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-3855035",
+      "option": "B",
+      "figures": [
+        "[图2]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-3855035",
+      "option": "C",
+      "figures": [
+        "[图3]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-3855035",
+      "option": "D",
+      "figures": [
+        "[图4]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1928309",
+      "option": "A",
+      "figures": [
+        "[图2]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1928309",
+      "option": "B",
+      "figures": [
+        "[图3]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1928309",
+      "option": "C",
+      "figures": [
+        "[图4]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1928309",
+      "option": "D",
+      "figures": [
+        "[图5]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1928360",
+      "option": "A",
+      "figures": [
+        "[图1]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1928360",
+      "option": "B",
+      "figures": [
+        "[图2]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1928360",
+      "option": "C",
+      "figures": [
+        "[图3]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1928360",
+      "option": "D",
+      "figures": [
+        "[图4]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1928364",
+      "option": "A",
+      "figures": [
+        "[图1]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1928364",
+      "option": "B",
+      "figures": [
+        "[图2]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1928364",
+      "option": "C",
+      "figures": [
+        "[图3]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1928364",
+      "option": "D",
+      "figures": [
+        "[图4]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1928370",
+      "option": "A",
+      "figures": [
+        "[图1]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1928370",
+      "option": "B",
+      "figures": [
+        "[图2]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1928370",
+      "option": "C",
+      "figures": [
+        "[图3]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-1928370",
+      "option": "D",
+      "figures": [
+        "[图4]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-2020350",
+      "option": "A",
+      "figures": [
+        "[图1]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-2020350",
+      "option": "B",
+      "figures": [
+        "[图2]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-2020350",
+      "option": "C",
+      "figures": [
+        "[图3]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-2020350",
+      "option": "D",
+      "figures": [
+        "[图4]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-3824722",
+      "option": "A",
+      "figures": [
+        "[图1]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-3824722",
+      "option": "B",
+      "figures": [
+        "[图2]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-3824722",
+      "option": "C",
+      "figures": [
+        "[图3]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-3824722",
+      "option": "D",
+      "figures": [
+        "[图4]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-3824724",
+      "option": "A",
+      "figures": [
+        "[图1]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-3824724",
+      "option": "B",
+      "figures": [
+        "[图2]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-3824724",
+      "option": "C",
+      "figures": [
+        "[图3]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-3824724",
+      "option": "D",
+      "figures": [
+        "[图4]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-3824725",
+      "option": "A",
+      "figures": [
+        "[图1]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-3824725",
+      "option": "B",
+      "figures": [
+        "[图2]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-3824725",
+      "option": "C",
+      "figures": [
+        "[图3]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-3824725",
+      "option": "D",
+      "figures": [
+        "[图4]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-3824727",
+      "option": "A",
+      "figures": [
+        "[图1]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-3824727",
+      "option": "B",
+      "figures": [
+        "[图2]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-3824727",
+      "option": "C",
+      "figures": [
+        "[图3]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-3824727",
+      "option": "D",
+      "figures": [
+        "[图4]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-3824728",
+      "option": "A",
+      "figures": [
+        "[图1]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-3824728",
+      "option": "B",
+      "figures": [
+        "[图2]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-3824728",
+      "option": "C",
+      "figures": [
+        "[图3]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-3824728",
+      "option": "D",
+      "figures": [
+        "[图4]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-3824738",
+      "option": "A",
+      "figures": [
+        "[图1]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-3824738",
+      "option": "B",
+      "figures": [
+        "[图2]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-3824738",
+      "option": "C",
+      "figures": [
+        "[图3]"
+      ]
+    },
+    {
+      "id": "EMB-P-WEB2-TIKU-3824738",
+      "option": "D",
+      "figures": [
+        "[图4]"
+      ]
+    }
+  ],
+  "changed_fields": 1043,
+  "changed_questions": 462,
+  "changed_dev_questions": 33,
+  "answers_and_splits_byte_identical": true,
+  "retained_figures_byte_identical": true,
+  "csv_roundtrip": true,
+  "api_calls": 0
+}

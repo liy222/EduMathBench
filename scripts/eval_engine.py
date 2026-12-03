@@ -31,6 +31,14 @@ from typing import Any
 
 PROMPT_VERSION = "emb-choice-v1"
 SYSTEM_PROMPT = "请给出简短解答，并以“最终答案：A-D”的格式给出唯一最终答案（A-D表示A、B、C或D）。"
+PROMPTS = {
+    PROMPT_VERSION: SYSTEM_PROMPT,
+    "emb-choice-v2": (
+        "请先简要说明解题依据。最后一行以“最终答案：”开头，冒号后只写你实际选中的一个大写字母"
+        "（从 A、B、C、D 中选一个）。答案标签只出现一次，正文不要使用任何答案标签。"
+        "最后一行不要附选项内容、解释、标点或第二个字母。"
+    ),
+}
 LABELS = ("A", "B", "C", "D")
 ATTEMPTED_STATUSES = {"ok", "parse_failure", "refusal", "timeout", "api_error", "transport_error", "invalid_response"}
 SKIPPED_STATUSES = {"unsupported_image", "missing_image", "invalid_image"}
@@ -41,6 +49,13 @@ PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
 class EvaluationError(ValueError):
     """A configuration, data-integrity or resume error; no request is warranted."""
+
+
+def prompt_spec(config: dict) -> dict:
+    version = config.get("prompt_version", PROMPT_VERSION)
+    if not isinstance(version, str) or version not in PROMPTS:
+        raise EvaluationError("Unknown prompt_version")
+    return {"version": version, "system_prompt": SYSTEM_PROMPT if version == PROMPT_VERSION else PROMPTS[version]}
 
 
 def utc_now() -> str:
@@ -300,12 +315,23 @@ def normalize_config(raw: dict) -> dict:
     if not isinstance(raw, dict):
         raise EvaluationError("Config must be an object")
     config = copy.deepcopy(raw)
+    prompt_spec(config)  # Keep legacy configs byte-identical when no version is declared.
     if "priority_ids" in config:
         priority_ids = config["priority_ids"]
         if not isinstance(priority_ids, list) or any(not isinstance(identifier, str) or not identifier.strip() for identifier in priority_ids):
             raise EvaluationError("priority_ids must be a list of nonempty strings")
         if len(priority_ids) != len(set(priority_ids)):
             raise EvaluationError("priority_ids must not contain duplicates")
+    if "selection" in config:
+        selection = config["selection"]
+        if (not isinstance(selection, dict) or set(selection) != {"path", "sha256"}
+                or not isinstance(selection["path"], str) or not selection["path"].strip()
+                or not isinstance(selection["sha256"], str)
+                or not re.fullmatch(r"[0-9a-f]{64}", selection["sha256"])):
+            raise EvaluationError("selection requires a path and a lowercase SHA-256")
+        selection["path"] = str(Path(selection["path"]).resolve())
+    if "pause_on_provider_error" in config and not isinstance(config["pause_on_provider_error"], bool):
+        raise EvaluationError("pause_on_provider_error must be a boolean")
     backend = config.get("backend", {})
     if not isinstance(backend, dict):
         raise EvaluationError("backend must be an object")
@@ -399,6 +425,34 @@ def prioritize_items(items: list[dict], config: dict) -> list[dict]:
         raise EvaluationError(f"priority_ids contain unknown dataset ids: {', '.join(missing)}")
     priority_set = set(priority_ids)
     return [by_id[identifier] for identifier in priority_ids] + [row for row in items if row["id"] not in priority_set]
+
+
+def select_items(items: list[dict], config: dict, data_info: dict) -> tuple[list[dict], dict]:
+    """Choose an ordered cohort only from the already verified input split."""
+    selection = config.get("selection")
+    if selection is None:
+        return prioritize_items(items, config), data_info
+    try:
+        raw = Path(selection["path"]).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != selection["sha256"]:
+            raise EvaluationError("Selection SHA-256 mismatch")
+        hold = json.loads(raw)
+    except (OSError, ValueError) as exc:
+        raise EvaluationError("Cannot read or verify the selection manifest") from exc
+    if (not isinstance(hold, dict) or hold.get("split") != data_info["split"]
+            or hold.get("input_sha256") != data_info["input_sha256"]):
+        raise EvaluationError("Selection does not belong to the verified input split")
+    ids = hold.get("ids")
+    if not isinstance(ids, list) or not ids or not all(isinstance(i, str) and i for i in ids):
+        raise EvaluationError("Selection needs a nonempty list of item IDs")
+    if len(ids) != len(set(ids)):
+        raise EvaluationError("Selection contains duplicate IDs")
+    by_id = {row["id"]: row for row in items}
+    if not set(ids) <= by_id.keys():
+        raise EvaluationError("Selection includes an ID outside its input split")
+    return prioritize_items([by_id[i] for i in ids], config), {
+        **data_info, "selection_sha256": selection["sha256"], "selected_count": len(ids),
+    }
 
 
 def image_content(
@@ -497,12 +551,12 @@ def image_content(
     return blocks, None, None
 
 
-def build_request(item: dict, backend: dict, image_blocks: list[dict]) -> dict:
+def build_request(item: dict, backend: dict, image_blocks: list[dict], *, system_prompt: str = SYSTEM_PROMPT) -> dict:
     text = item["question"] + "\n\n" + "\n".join(f"{key}. {item['options'][key]}" for key in LABELS)
     content: str | list[dict] = [{"type": "text", "text": text}, *image_blocks] if image_blocks else text
     request = {
         "model": backend["model"],
-        "messages": [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": content}],
+        "messages": [{"role": "system", "content": system_prompt}, {"role": "user", "content": content}],
     }
     if backend.get("temperature", 0) is not None:
         request["temperature"] = backend.get("temperature", 0)
@@ -700,26 +754,138 @@ def reserve_remote_attempt(metadata: dict, metadata_path: Path, item_id: str, at
     return reservation_id
 
 
-def execute_run(raw_config: dict, output: Path, resume: bool = False, allow_test: bool = False) -> dict:
+def prepare_provider_recovery(output: Path, metadata: dict, request: dict | None) -> dict:
+    """Reopen one provider-rejected item without dropping any paid attempts."""
+    meta_path = output / "run.json"
+    policy = metadata.get("provider_recovery", {})
+    if request is not None and request != policy.get("request"):
+        pause = metadata.get("pause", {})
+        identifier = request["id"]
+        if metadata.get("state") != "provider_paused" or pause != {"id": identifier, "http_status": request["http_status"]}:
+            raise EvaluationError("Requested recovery does not match the paused provider item")
+        detail = read_json(output / "items" / item_filename(identifier))
+        if (detail.get("run_id") != metadata["run_id"] or detail.get("status") != "api_error"
+                or not detail.get("complete") or detail["attempts"][-1].get("http_status") != request["http_status"]):
+            raise EvaluationError("Recovery requires a committed provider error")
+        backup = output / "recoveries" / f"{item_filename(identifier)[:-5]}-{len(detail['attempts'])}.json"
+        if backup.is_file() and read_json(backup) != detail:
+            raise EvaluationError("Recovery backup conflict")
+        write_json(backup, detail)
+        policy = {"request": request, "original_attempt_count": len(detail["attempts"]),
+                  "backup": backup.relative_to(output).as_posix(), "authorized_at": utc_now()}
+        metadata["provider_recovery"] = policy
+        write_json(meta_path, metadata)
+    if not policy:
+        return {}
+    original = read_json(contained_path(output, policy["backup"]))
+    identifier = original["id"]
+    detail_path = output / "items" / item_filename(identifier)
+    current = read_json(detail_path)
+    if current == original:
+        journal = output / "predictions.jsonl"
+        rows = read_jsonl(journal)
+        old = [r for r in rows if r["id"] == identifier]
+        if old and old != [summary_record(original)]:
+            raise EvaluationError("Provider recovery journal differs from archived record")
+        if old:
+            atomic_write(journal, b"".join(json_bytes(r) + b"\n" for r in rows if r["id"] != identifier))
+        keep = {k: current[k] for k in ("id", "run_id", "synthetic", "created_at", "attempts")}
+        write_json(detail_path, {**keep, "complete": False, "recovery_backup": policy["backup"]})
+    return policy
+
+
+def user_stop_record(output: Path) -> dict | None:
+    path = output / "user_stop.json"
+    if not path.is_file():
+        return None
+    stop = read_json(path)
+    run = output / "run.json"
+    predictions = output / "predictions.jsonl"
+    if (not isinstance(stop, dict) or stop.get("state") != "user_stopped"
+            or stop.get("run_sha256") != file_sha256(run)
+            or stop.get("predictions_sha256") != file_sha256(predictions)):
+        raise EvaluationError("Stopped run records differ from the preserved snapshot; no request was sent")
+    return stop
+
+
+def reopen_unrun_budget_items(output: Path, metadata: dict, ids: tuple[str, ...] | None) -> dict:
+    """Preserve and reopen only items that were never sent due to a request cap."""
+    policy = metadata.get("budget_supplement", {})
+    journal = output / "predictions.jsonl"
+    if ids is not None and not policy:
+        rows = read_jsonl(journal)
+        pending = {r["id"]: r for r in rows if r.get("status") == "unrun_budget_limit" and r.get("attempted") is False}
+        used = {a["item_id"] for a in metadata["remote_attempts"]}
+        if (metadata["state"] != "budget_exhausted" or not ids or len(set(ids)) != len(ids)
+                or set(ids) != pending.keys() or used.intersection(ids) or metadata["config"]["max_requests"] != len(metadata["remote_attempts"])):
+            raise EvaluationError("Supplement must cover exactly the unsent items of a run at its request cap")
+        archived = {}
+        for identifier in ids:
+            name = item_filename(identifier)
+            detail = read_json(output / "items" / name)
+            if (not detail.get("complete") or detail.get("attempts") or detail.get("budget_limit_reason") != "max_requests"
+                    or detail.get("run_id") != metadata["run_id"] or summary_record(detail) != pending[identifier]):
+                raise EvaluationError("Supplement item is not a committed, never-sent request-cap record")
+            archived[identifier] = detail
+        backup = output / "supplement" / "original_unrun.json"
+        if backup.is_file() and read_json(backup) != archived:
+            raise EvaluationError("Unrun-item archive differs from the original records")
+        write_json(backup, archived)
+        policy = {"ids": list(ids), "additional_request_cap": len(ids), "authorized_at": utc_now(),
+                  "backup_sha256": file_sha256(backup)}
+        metadata["budget_supplement"] = policy
+        write_json(output / "run.json", metadata)
+    if not policy:
+        return {}
+    if ids is not None and list(ids) != policy["ids"]:
+        raise EvaluationError("Cannot change the authorized supplemental cohort")
+    backup = output / "supplement" / "original_unrun.json"
+    if file_sha256(backup) != policy["backup_sha256"]:
+        raise EvaluationError("Original unrun-item archive changed")
+    archived = read_json(backup)
+    rows = read_jsonl(journal)
+    saved = {r["id"]: r for r in rows}
+    reopen = {}
+    for identifier, detail in archived.items():
+        path = output / "items" / item_filename(identifier)
+        if read_json(path) != detail:
+            continue
+        if identifier in saved and saved[identifier] != summary_record(detail):
+            raise EvaluationError("Unexpected journal entry while reopening an unrun item")
+        reopen[identifier] = (path, detail)
+    if reopen:
+        atomic_write(journal, b"".join(json_bytes(r) + b"\n" for r in rows if r["id"] not in reopen))
+        for path, detail in reopen.values():
+            write_json(path, {**{k: detail[k] for k in ("id", "run_id", "synthetic", "created_at", "attempts")},
+                              "complete": False})
+    return policy
+
+
+def execute_run(raw_config: dict, output: Path, resume: bool = False, allow_test: bool = False, formal_release: bool = False, provider_recovery: dict | None = None, budget_supplement: tuple[str, ...] | None = None) -> dict:
     config = normalize_config(raw_config)
+    prompt = prompt_spec(config)
     split = config["split"]
     if split in {"test", "all"} and not allow_test:
         raise EvaluationError("Test/all execution requires --allow-test; development checks should use debug/dev")
+    if config.get("formal_release_required") and not formal_release:
+        raise EvaluationError("This formal configuration requires the v0.4 campaign release gate")
     backend = config["backend"]
     synthetic = backend["type"] == "mock"
     items, data_info = load_dataset(Path(config["data_root"]), split)
-    items = prioritize_items(items, config)
+    items, data_info = select_items(items, config, data_info)
     secret = ""
     if not synthetic:
         secret = os.environ.get(backend["api_key_env"], "")
         if not secret:
             raise EvaluationError(f"Environment variable {backend['api_key_env']} is empty; no request was sent")
     hashes = {
-        "config_sha256": digest(config), "prompt_sha256": digest({"version": PROMPT_VERSION, "system_prompt": SYSTEM_PROMPT}),
+        "config_sha256": digest(config), "prompt_sha256": digest(prompt),
         "input_sha256": data_info["input_sha256"], "manifest_sha256": data_info["manifest_sha256"], "split": split,
     }
     output = output.resolve()
     with run_lock(output):
+        if user_stop_record(output) is not None:
+            raise EvaluationError("User stopped this run; no request was sent")
         metadata_path = output / "run.json"
         if metadata_path.exists():
             if not resume:
@@ -743,14 +909,23 @@ def execute_run(raw_config: dict, output: Path, resume: bool = False, allow_test
                 "schema_version": 1, "run_id": str(uuid.uuid4()), "created_at": utc_now(),
                 "synthetic": synthetic, "result_kind": "synthetic_software_check" if synthetic else "model_evaluation",
                 "config": config, "identity": hashes, "dataset": data_info,
-                "prompt_version": PROMPT_VERSION, "system_prompt": SYSTEM_PROMPT,
+                "prompt_version": prompt["version"], "system_prompt": prompt["system_prompt"],
                 "engine_sha256": file_sha256(Path(__file__).resolve()),
                 "state": "running", "resume_guarantee": "Committed item results are never requested again. An interrupted in-flight remote request may have reached the provider before local commit.",
                 "remote_attempts": [], "budget_usage": budget_usage({}),
             }
             write_json(metadata_path, metadata)
+        if provider_recovery is not None and (not formal_release or not resume or synthetic):
+            raise EvaluationError("Provider recovery is only available for an existing formal run")
+        if budget_supplement is not None and (not formal_release or not resume or synthetic or provider_recovery is not None):
+            raise EvaluationError("Budget supplement requires an existing formal run and no concurrent recovery")
+        recovery = prepare_provider_recovery(output, metadata, provider_recovery) if not synthetic else {}
+        supplement = reopen_unrun_budget_items(output, metadata, budget_supplement) if not synthetic else {}
+        supplemental_ids = set(supplement.get("ids", []))
         if not synthetic:
             reconcile_remote_attempts(metadata, output, items)
+            if recovery:
+                metadata.update(state="running", pause=None)
             write_json(metadata_path, metadata)
         records_path = output / "predictions.jsonl"
         records = read_jsonl(records_path) if records_path.exists() else []
@@ -785,6 +960,8 @@ def execute_run(raw_config: dict, output: Path, resume: bool = False, allow_test
                     recovered += 1
                     continue
             minimum_dimension = backend.get("minimum_image_dimension", 0)
+            if recovery:
+                minimum_dimension = recovery["request"].get("minimum_image_dimension", minimum_dimension)
             processing_evidence = [] if minimum_dimension > 0 else None
             blocks, skip, error = image_content(
                 item,
@@ -802,17 +979,23 @@ def execute_run(raw_config: dict, output: Path, resume: bool = False, allow_test
             if skip:
                 result.update(status=skip, answer=None, attempted=False, error=error, usage={}, latency_seconds=0)
             else:
-                request = build_request(item, backend, blocks)
+                request = build_request(item, backend, blocks, system_prompt=prompt["system_prompt"])
                 result["raw_request"] = request
                 attempts = result["attempts"]
                 # Recover a response already atomically written before a crash.
                 last = attempts[-1] if attempts else None
                 stopped_by_budget = None
-                while last is None or (last.get("retryable") and len(attempts) <= backend["max_retries"]):
-                    stopped_by_budget = budget_limit_reason(config, metadata)
+                recovery_attempt = bool(recovery and identifier == recovery["request"]["id"]
+                                        and len(attempts) == recovery["original_attempt_count"])
+                supplemental_item = identifier in supplemental_ids
+                limits = {**config, "max_requests": config["max_requests"] + supplement["additional_request_cap"]} if supplemental_item else config
+                while recovery_attempt or last is None or (not supplemental_item and last.get("retryable") and len(attempts) <= backend["max_retries"]):
+                    stopped_by_budget = budget_limit_reason(limits, metadata)
+                    if not stopped_by_budget and supplemental_item and any(a['item_id'] == identifier for a in metadata['remote_attempts']):
+                        stopped_by_budget = "supplement_already_reserved"
                     if stopped_by_budget:
                         break
-                    if last is not None:
+                    if last is not None and not recovery_attempt:
                         time.sleep(min(60, backend["retry_backoff_seconds"] * (2 ** (len(attempts) - 1))))
                     reservation_id = None if synthetic else reserve_remote_attempt(metadata, metadata_path, identifier, len(attempts) + 1, backend["request_interval_seconds"])
                     started = time.monotonic()
@@ -827,6 +1010,8 @@ def execute_run(raw_config: dict, output: Path, resume: bool = False, allow_test
                         metadata["remote_attempts"][-1].update(state="completed", total_tokens=response_total_tokens(last.get("raw_response")))
                         metadata["budget_usage"] = budget_usage(metadata)
                         write_json(metadata_path, metadata)
+                    if recovery_attempt:
+                        break  # This authorizes exactly one retry of the paused item.
                     if not last.get("retryable"):
                         break
                 if stopped_by_budget:
@@ -848,6 +1033,13 @@ def execute_run(raw_config: dict, output: Path, resume: bool = False, allow_test
             append_jsonl_atomic(records_path, record)
             by_id[identifier] = record
             processed += 1
+            if config.get("pause_on_provider_error") and result["attempts"]:
+                last_http = result["attempts"][-1].get("http_status")
+                if last_http in {400, 401, 402, 403, 404, 413, 422, 429}:
+                    metadata.update(state="provider_paused", completed_count=len(by_id),
+                                    pause={"id": identifier, "http_status": last_http})
+                    write_json(metadata_path, metadata)
+                    raise EvaluationError(f"Provider paused after HTTP {last_http}")
         budget_unrun = sum(row["status"] == "unrun_budget_limit" for row in by_id.values())
         metadata.update(state="budget_exhausted" if budget_unrun else "complete", finished_at=utc_now(), completed_count=len(by_id), budget_usage=budget_usage(metadata))
         write_json(metadata_path, metadata)
@@ -996,10 +1188,11 @@ def score_run(output: Path, report_path: Path | None = None) -> dict:
     output = output.resolve()
     metadata = read_json(output / "run.json")
     config = normalize_config(metadata["config"])
-    expected_prompt = digest({"version": PROMPT_VERSION, "system_prompt": SYSTEM_PROMPT})
+    expected_prompt = digest(prompt_spec(config))
     if digest(config) != metadata["identity"]["config_sha256"] or expected_prompt != metadata["identity"]["prompt_sha256"]:
         raise EvaluationError("Recorded configuration or prompt hash is inconsistent")
     items, data_info = load_dataset(Path(config["data_root"]), config["split"])
+    items, data_info = select_items(items, config, data_info)
     if data_info["input_sha256"] != metadata["identity"]["input_sha256"] or data_info["manifest_sha256"] != metadata["identity"]["manifest_sha256"]:
         raise EvaluationError("Dataset changed after the run; score refused")
     records = read_jsonl(output / "predictions.jsonl") if (output / "predictions.jsonl").exists() else []
@@ -1031,7 +1224,8 @@ def score_run(output: Path, report_path: Path | None = None) -> dict:
         "schema_version": 1, "run_id": metadata["run_id"], "synthetic": metadata["synthetic"],
         "result_kind": metadata["result_kind"], "scored_at": utc_now(), "identity": metadata["identity"],
         "run_state": metadata["state"], "budget_usage": budget_usage(metadata),
-        "budget_limits": {"max_requests": config["max_requests"], "max_total_tokens": config["max_total_tokens"]},
+        "budget_limits": {"max_requests": config["max_requests"], "max_total_tokens": config["max_total_tokens"],
+                          **({"additional_request_cap": metadata["budget_supplement"]["additional_request_cap"]} if "budget_supplement" in metadata else {})},
         "answer_tables": provenance, "overall": group_metrics(items, predictions, answers), "groups": groups,
         "pairs": pair_metrics(items, predictions, answers),
         "pairs_by_split": {name: pair_metrics([item for item in items if item["split"] == name], predictions, answers) for name in sorted({item["split"] for item in items})},

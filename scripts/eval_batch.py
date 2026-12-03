@@ -23,6 +23,11 @@ SPLITS = {"debug", "dev", "test", "all"}
 STAGE_COUNTS = {"domestic_six_first": 6, "domestic_four_retest": 4, "domestic_two_precheck": 2, "domestic_six_development": 6}
 STAGE_SPLITS = {"domestic_two_precheck": "debug", "domestic_six_development": "dev"}
 ORDER_MATCH_STAGES = {"domestic_six_first", "domestic_six_development"}
+FORMAL_STAGES = {"v04_precheck_main": (6, "dev"), "v04_precheck_on": (3, "dev"),
+                 "v04_test_main": (6, "test"), "v04_test_on": (3, "test")}
+STAGE_COUNTS.update({k: v[0] for k, v in FORMAL_STAGES.items()})
+STAGE_SPLITS.update({k: v[1] for k, v in FORMAL_STAGES.items()})
+ORDER_MATCH_STAGES.update(FORMAL_STAGES)
 OUTPUT_NAME = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9._-]{0,78}[A-Za-z0-9_-])?\Z")
 
 
@@ -45,7 +50,7 @@ def _safe_read(path: Path):
         raise engine.EvaluationError("JSON file is unreadable or invalid") from None
 
 
-def _load_plan(manifest_path: Path, *, allow_test: bool, project_root: Path) -> tuple[dict, list[dict]]:
+def _load_plan(manifest_path: Path, *, allow_test: bool, project_root: Path, stopped_names=()) -> tuple[dict, list[dict]]:
     root = project_root.resolve()
     manifest_path = manifest_path.resolve()
     report = {
@@ -99,14 +104,14 @@ def _load_plan(manifest_path: Path, *, allow_test: bool, project_root: Path) -> 
     if not _positive_int(total_limit):
         issues.append(_issue("batch_budget_required", "Set an explicit positive max_requests_total before running."))
     expected_manifest = manifest.get("expected_data_manifest_sha256")
-    if stage in {"domestic_four_retest", "domestic_two_precheck", "domestic_six_development"} and expected_manifest is None:
+    if (stage in {"domestic_four_retest", "domestic_two_precheck", "domestic_six_development"} or stage in FORMAL_STAGES) and expected_manifest is None:
         issues.append(_issue("dataset_hash_required", "This stage must pin expected_data_manifest_sha256."))
     if expected_manifest is not None and (not isinstance(expected_manifest, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", expected_manifest)):
         issues.append(_issue("invalid_expected_data_hash", "Expected dataset manifest hash must be SHA-256."))
         expected_manifest = None
     entries = manifest.get("models")
     if not isinstance(entries, list) or len(entries) != expected_count:
-        code = {6: "six_models_required", 4: "four_models_required", 2: "two_models_required"}[expected_count]
+        code = {6: "six_models_required", 4: "four_models_required", 2: "two_models_required", 3: "three_models_required"}[expected_count]
         issues.append(_issue(code, f"The selected stage must contain exactly {expected_count} model entries."))
         return report, []
     seen = {"vendor": set(), "config": set(), "output_name": set(), "model": set()}
@@ -114,6 +119,7 @@ def _load_plan(manifest_path: Path, *, allow_test: bool, project_root: Path) -> 
     dataset_cache = {}
     first_dataset = None
     first_input_order = None
+    first_prompt = None
     reserved = 0
     for number, entry in enumerate(entries, 1):
         row = {"model_index": number, "credential_configured": False, "api_probe_status": "not_run"}
@@ -163,6 +169,13 @@ def _load_plan(manifest_path: Path, *, allow_test: bool, project_root: Path) -> 
             issues.append(_issue("invalid_config", "Configuration is invalid; check schema, request fields and that credentials are provided only through an environment variable.", number))
             continue
         backend = config["backend"]
+        prompt = engine.prompt_spec(config)
+        if first_prompt is None:
+            first_prompt = prompt
+            report["prompt_version"] = prompt["version"]
+            report["prompt_sha256"] = engine.digest(prompt)
+        elif prompt != first_prompt:
+            issues.append(_issue("prompt_mismatch", "All models in a batch must use the same prompt version.", number))
         model = backend["model"]
         row.update(model=model, parameter_mode=config.get("parameter_mode", "unspecified"), config_sha256=engine.digest(config), max_requests=config["max_requests"])
         if not isinstance(model, str) or not model.strip():
@@ -179,7 +192,7 @@ def _load_plan(manifest_path: Path, *, allow_test: bool, project_root: Path) -> 
             continue
         row["api_key_env"] = env_name
         row["credential_configured"] = bool(os.environ.get(env_name, "").strip())
-        if not row["credential_configured"]:
+        if not row["credential_configured"] and row["output_name"] not in stopped_names:
             issues.append(_issue("credential_missing", "Required API-key environment variable is empty.", number))
         if not _positive_int(config["max_requests"]):
             issues.append(_issue("model_budget_required", "Set an explicit positive max_requests for this model.", number))
@@ -198,22 +211,23 @@ def _load_plan(manifest_path: Path, *, allow_test: bool, project_root: Path) -> 
             if dataset_key not in dataset_cache:
                 dataset_cache[dataset_key] = engine.load_dataset(Path(config["data_root"]), config["split"])
             items, data_info = dataset_cache[dataset_key]
-            row["dataset"] = data_info
             if expected_manifest and data_info["manifest_sha256"] != expected_manifest.lower():
                 issues.append(_issue("dataset_manifest_mismatch", "Dataset manifest does not match the pinned SHA-256.", number))
             try:
-                ordered_items = engine.prioritize_items(items, config)
+                ordered_items, selected_info = engine.select_items(items, config, data_info)
+                row["dataset"] = selected_info
                 order_hash = engine.digest([item["id"] for item in ordered_items])
                 row["input_order_sha256"] = order_hash
                 if first_input_order is None:
                     first_input_order = order_hash
                 elif stage in ORDER_MATCH_STAGES and first_input_order != order_hash:
-                    issues.append(_issue("input_order_mismatch", "All six models must use the same complete input order, including priority IDs.", number))
+                    issues.append(_issue("input_order_mismatch", "All models must use the same selected input order, including priority IDs.", number))
                 budget_count = min(config["max_requests"], len(ordered_items)) if _positive_int(config["max_requests"]) else 0
                 row["first_budget_item_count"] = budget_count
                 row["first_budget_image_count"] = sum(bool(item.get("image_assets")) for item in ordered_items[:budget_count])
             except engine.EvaluationError:
-                issues.append(_issue("invalid_priority_ids", "Priority IDs must name existing input items; no model may run before every priority configuration validates.", number))
+                code = "invalid_selection" if "selection" in config else "invalid_priority_ids"
+                issues.append(_issue(code, "All selected and priority IDs must belong to the configured split.", number))
         except (engine.EvaluationError, OSError, ValueError, TypeError, KeyError):
             issues.append(_issue("invalid_inputs", "Input dataset or its declared SHA-256 failed validation.", number))
         plan.append({"entry": entry, "config": config, "report": row})
@@ -258,7 +272,7 @@ def _precheck_existing_runs(plan: list[dict], output: Path, *, resume: bool) -> 
         stored = _safe_read(run_path)
         data = row["dataset"]
         expected = {
-            "config_sha256": row["config_sha256"], "prompt_sha256": engine.digest({"version": engine.PROMPT_VERSION, "system_prompt": engine.SYSTEM_PROMPT}),
+            "config_sha256": row["config_sha256"], "prompt_sha256": engine.digest(engine.prompt_spec(selected["config"])),
             "input_sha256": data["input_sha256"], "manifest_sha256": data["manifest_sha256"], "split": data["split"],
         }
         if not isinstance(stored, dict) or stored.get("identity") != expected:
@@ -269,14 +283,22 @@ def _model_summary(row: dict, state: str) -> dict:
     return {"vendor": row["vendor"], "model": row["model"], "output_name": row["output_name"], "parameter_mode": row["parameter_mode"], "state": state, "api_availability_confirmed": False}
 
 
-def _evaluate_one(selected: dict, model_output: Path, *, resume: bool, allow_test: bool) -> dict:
+def _evaluate_one(selected: dict, model_output: Path, *, resume: bool, allow_test: bool, formal_release: bool = False) -> dict:
     """Workers own one output folder and return data; they never write batches."""
     current = _model_summary(selected["report"], "running")
     current["started_at"] = engine.utc_now()
     try:
+        stop = engine.user_stop_record(model_output)
+        if stop is not None:
+            if not resume or not formal_release:
+                raise engine.EvaluationError("A stopped worker can only be included as an archived formal result")
+            score = engine.score_run(model_output)
+            return {**current, "state": "user_stopped", "disposition": stop, "overall": score["overall"],
+                    "budget_usage": score["budget_usage"], "finished_at": engine.utc_now()}
         # A provider adapter cannot mutate another model's frozen settings.
         config = copy.deepcopy(selected["config"])
-        result = engine.execute_run(config, model_output, resume=resume and (model_output / "run.json").exists(), allow_test=allow_test)
+        release = {"formal_release": True} if formal_release else {}
+        result = engine.execute_run(config, model_output, resume=resume and (model_output / "run.json").exists(), allow_test=allow_test, **release)
         current.update(run_id=result["run_id"], synthetic=result["synthetic"], result_kind=result["result_kind"], status_counts=result["status_counts"], budget_usage=result["budget_usage"])
         score = engine.score_run(model_output)
         current["overall"] = score["overall"]
@@ -288,10 +310,14 @@ def _evaluate_one(selected: dict, model_output: Path, *, resume: bool, allow_tes
     return current
 
 
-def run_batch(manifest_path: Path, output: Path, *, resume: bool = False, allow_test: bool = False, project_root: Path = ROOT) -> dict:
+def run_batch(manifest_path: Path, output: Path, *, resume: bool = False, allow_test: bool = False, project_root: Path = ROOT, formal_release: bool = False) -> dict:
     """Gate the whole batch before any model call; pin identities for resume."""
     output = Path(output).resolve()
-    readiness, plan = _load_plan(Path(manifest_path), allow_test=allow_test, project_root=project_root)
+    stopped = [p.parent.name for p in output.glob("*/user_stop.json") if engine.user_stop_record(p.parent)] if formal_release and resume else []
+    readiness, plan = _load_plan(Path(manifest_path), allow_test=allow_test, project_root=project_root, stopped_names=stopped)
+    if readiness["stage"] in {"v04_test_main", "v04_test_on"} and not formal_release:
+        readiness["issues"].append(_issue("formal_release_required", "Use the v0.4 campaign controller after precheck and budget approval."))
+        readiness["ready_for_api"] = False
     engine.write_json(output / "readiness.json", readiness)
     if not readiness["ready_for_api"]:
         summary = {"schema_version": 1, "stage": readiness.get("stage"), "expected_model_count": readiness.get("expected_model_count"), "state": "blocked_local_prerequisites", "external_requests": 0, "api_availability_confirmed": False, "issues": readiness["issues"], "readiness": str(output / "readiness.json")}
@@ -323,7 +349,7 @@ def run_batch(manifest_path: Path, output: Path, *, resume: bool = False, allow_
                 summary["models"][index]["state"] = "running"
                 engine.write_json(summary_path, summary)
                 model_output = engine.contained_path(output, selected["report"]["output_name"])
-                summary["models"][index] = _evaluate_one(selected, model_output, resume=resume, allow_test=allow_test)
+                summary["models"][index] = _evaluate_one(selected, model_output, resume=resume, allow_test=allow_test, formal_release=formal_release)
                 engine.write_json(summary_path, summary)
         else:
             # Fixed per-model request allowances are validated before this
@@ -333,7 +359,7 @@ def run_batch(manifest_path: Path, output: Path, *, resume: bool = False, allow_
                 futures = {}
                 for index, selected in enumerate(plan):
                     model_output = engine.contained_path(output, selected["report"]["output_name"])
-                    futures[pool.submit(_evaluate_one, selected, model_output, resume=resume, allow_test=allow_test)] = index
+                    futures[pool.submit(_evaluate_one, selected, model_output, resume=resume, allow_test=allow_test, formal_release=formal_release)] = index
                     summary["models"][index]["state"] = "submitted"
                 engine.write_json(summary_path, summary)
                 # Only this controlling thread mutates/writes batch_summary.
@@ -371,7 +397,9 @@ def run_batch(manifest_path: Path, output: Path, *, resume: bool = False, allow_
                     accounting_complete = False
         summary["external_requests"] = request_count if accounting_complete else None
         summary["request_accounting_complete"] = accounting_complete
-        summary["api_availability_confirmed"] = len(summary["models"]) == len(plan) and all(row.get("status_counts", {}).get("ok", 0) > 0 for row in summary["models"])
+        active = [row for row in summary["models"] if row["state"] != "user_stopped"]
+        summary["api_availability_confirmed"] = len(summary["models"]) == len(plan) and bool(active) and all(
+            row.get("status_counts", {}).get("ok", 0) > 0 for row in active)
         engine.write_json(summary_path, summary)
         metadata = _safe_read(batch_path)
         metadata.update(state=summary["state"], finished_at=summary["finished_at"])
