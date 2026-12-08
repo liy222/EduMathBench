@@ -14,12 +14,24 @@
       "concurrency_t4": 8,
       "concurrency_a100": 32,
       "vllm_extra_args": ["--trust-remote-code"],
-      "non_thinking_request_extra": {"chat_template_kwargs": {"enable_thinking": false}}
+      "non_thinking_request_extra": {"chat_template_kwargs": {"enable_thinking": false}},
+      "gated": false,
+      "colab_queue_preset": "teammate_small",
+      "ollama_tag": "qwen3.5:0.8b",
+      "modelscope_gguf_hint": "在魔搭搜索 Qwen/Qwen3.5-0.8B 的 GGUF 转换，优先 Q8_0，显存不足用 Q4_K_M；视觉模型需同版本视觉投影文件或使用 Ollama 官方标签。",
+      "ollama_request_extra": {
+        "reasoning_effort": "none",
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "estimated_items_per_hour_l4": 1800,
+      "estimated_items_per_hour_a100": 4500
     },
     "qwen3.5-2b": {
       "hf_id": "Qwen/Qwen3.5-2B",
       "role": "scaling_ladder",
-      "params_b": 2.0,
+      "params_b": 2,
       "supports_images": true,
       "min_vram_gb": 6,
       "recommended_gpu": "8GB本地 / Colab T4",
@@ -28,12 +40,24 @@
       "concurrency_t4": 8,
       "concurrency_a100": 32,
       "vllm_extra_args": ["--trust-remote-code"],
-      "non_thinking_request_extra": {"chat_template_kwargs": {"enable_thinking": false}}
+      "non_thinking_request_extra": {"chat_template_kwargs": {"enable_thinking": false}},
+      "gated": false,
+      "colab_queue_preset": "teammate_small",
+      "ollama_tag": "qwen3.5:2b",
+      "modelscope_gguf_hint": "在魔搭搜索 Qwen/Qwen3.5-2B 的 GGUF 转换，优先 Q8_0，显存不足用 Q4_K_M；视觉模型需同版本视觉投影文件或使用 Ollama 官方标签。",
+      "ollama_request_extra": {
+        "reasoning_effort": "none",
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "estimated_items_per_hour_l4": 1400,
+      "estimated_items_per_hour_a100": 3600
     },
     "qwen3.5-4b": {
       "hf_id": "Qwen/Qwen3.5-4B",
       "role": "scaling_ladder",
-      "params_b": 4.0,
+      "params_b": 4,
       "supports_images": true,
       "min_vram_gb": 11,
       "recommended_gpu": "Colab T4 (15GB) / L4",
@@ -42,12 +66,24 @@
       "concurrency_t4": 6,
       "concurrency_a100": 32,
       "vllm_extra_args": ["--trust-remote-code"],
-      "non_thinking_request_extra": {"chat_template_kwargs": {"enable_thinking": false}}
+      "non_thinking_request_extra": {"chat_template_kwargs": {"enable_thinking": false}},
+      "gated": false,
+      "colab_queue_preset": "teammate_small",
+      "ollama_tag": "qwen3.5:4b",
+      "modelscope_gguf_hint": "在魔搭搜索 Qwen/Qwen3.5-4B 的 GGUF 转换，优先 Q8_0，显存不足用 Q4_K_M；视觉模型需同版本视觉投影文件或使用 Ollama 官方标签。",
+      "ollama_request_extra": {
+        "reasoning_effort": "none",
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "estimated_items_per_hour_l4": 1000,
+      "estimated_items_per_hour_a100": 2900
     },
     "qwen3.5-9b": {
       "hf_id": "Qwen/Qwen3.5-9B",
       "role": "base_eval_and_scaling",
-      "params_b": 9.0,
+      "params_b": 9,
       "supports_images": true,
       "min_vram_gb": 22,
       "recommended_gpu": "Colab A100 (40/80GB) bf16",
@@ -56,12 +92,24 @@
       "concurrency_t4": 4,
       "concurrency_a100": 24,
       "vllm_extra_args": ["--trust-remote-code"],
-      "non_thinking_request_extra": {"chat_template_kwargs": {"enable_thinking": false}}
+      "non_thinking_request_extra": {"chat_template_kwargs": {"enable_thinking": false}},
+      "gated": false,
+      "colab_queue_preset": "base_a100",
+      "ollama_tag": "qwen3.5:9b",
+      "modelscope_gguf_hint": "在魔搭搜索 Qwen/Qwen3.5-9B 的 GGUF 转换，优先 Q8_0，显存不足用 Q4_K_M；视觉模型需同版本视觉投影文件或使用 Ollama 官方标签。",
+      "ollama_request_extra": {
+        "reasoning_effort": "none",
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "estimated_items_per_hour_l4": 650,
+      "estimated_items_per_hour_a100": 2000
     },
     "qwen3.5-27b": {
       "hf_id": "Qwen/Qwen3.5-27B",
       "role": "scaling_ladder",
-      "params_b": 27.0,
+      "params_b": 27,
       "supports_images": true,
       "min_vram_gb": 68,
       "recommended_gpu": "Colab G4 (96GB) bf16 或 H100 (80GB)",
@@ -70,12 +118,24 @@
       "concurrency_t4": 4,
       "concurrency_a100": 16,
       "vllm_extra_args": ["--trust-remote-code"],
-      "non_thinking_request_extra": {"chat_template_kwargs": {"enable_thinking": false}}
+      "non_thinking_request_extra": {"chat_template_kwargs": {"enable_thinking": false}},
+      "gated": false,
+      "colab_queue_preset": "heavy_g4",
+      "ollama_tag": null,
+      "modelscope_gguf_hint": null,
+      "ollama_request_extra": {
+        "reasoning_effort": "none",
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "estimated_items_per_hour_l4": 0,
+      "estimated_items_per_hour_a100": 650
     },
     "qwen3.5-27b-fp8": {
       "hf_id": "Qwen/Qwen3.5-27B-FP8",
       "role": "scaling_ladder_fp8_fallback",
-      "params_b": 27.0,
+      "params_b": 27,
       "supports_images": true,
       "min_vram_gb": 36,
       "recommended_gpu": "Colab A100 (40/80GB) / H100",
@@ -84,7 +144,19 @@
       "concurrency_t4": 4,
       "concurrency_a100": 16,
       "vllm_extra_args": ["--trust-remote-code"],
-      "non_thinking_request_extra": {"chat_template_kwargs": {"enable_thinking": false}}
+      "non_thinking_request_extra": {"chat_template_kwargs": {"enable_thinking": false}},
+      "gated": false,
+      "colab_queue_preset": "heavy_g4",
+      "ollama_tag": null,
+      "modelscope_gguf_hint": null,
+      "ollama_request_extra": {
+        "reasoning_effort": "none",
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "estimated_items_per_hour_l4": 0,
+      "estimated_items_per_hour_a100": 1100
     },
     "qwen2.5-7b-instruct": {
       "hf_id": "Qwen/Qwen2.5-7B-Instruct",
@@ -98,7 +170,14 @@
       "concurrency_t4": 8,
       "concurrency_a100": 32,
       "vllm_extra_args": [],
-      "non_thinking_request_extra": {}
+      "non_thinking_request_extra": {},
+      "gated": false,
+      "colab_queue_preset": "base_a100",
+      "ollama_tag": "qwen2.5:7b",
+      "modelscope_gguf_hint": "在魔搭搜索 Qwen/Qwen2.5-7B-Instruct 的 GGUF 转换，优先 Q8_0，显存不足用 Q4_K_M；视觉模型需同版本视觉投影文件或使用 Ollama 官方标签。",
+      "ollama_request_extra": {},
+      "estimated_items_per_hour_l4": 1100,
+      "estimated_items_per_hour_a100": 2800
     },
     "qwen2.5-vl-7b": {
       "hf_id": "Qwen/Qwen2.5-VL-7B-Instruct",
@@ -112,12 +191,19 @@
       "concurrency_t4": 6,
       "concurrency_a100": 24,
       "vllm_extra_args": [],
-      "non_thinking_request_extra": {}
+      "non_thinking_request_extra": {},
+      "gated": false,
+      "colab_queue_preset": "self_a100_part1",
+      "ollama_tag": "qwen2.5vl:7b",
+      "modelscope_gguf_hint": "在魔搭搜索 Qwen/Qwen2.5-VL-7B-Instruct 的 GGUF 转换，优先 Q8_0，显存不足用 Q4_K_M；视觉模型需同版本视觉投影文件或使用 Ollama 官方标签。",
+      "ollama_request_extra": {},
+      "estimated_items_per_hour_l4": 600,
+      "estimated_items_per_hour_a100": 1800
     },
     "internvl3-8b": {
       "hf_id": "OpenGVLab/InternVL3-8B",
       "role": "self_selected_ge_7b",
-      "params_b": 8.0,
+      "params_b": 8,
       "supports_images": true,
       "min_vram_gb": 20,
       "recommended_gpu": "Colab L4 (22.5GB) / A100 bf16",
@@ -126,12 +212,19 @@
       "concurrency_t4": 6,
       "concurrency_a100": 24,
       "vllm_extra_args": ["--trust-remote-code"],
-      "non_thinking_request_extra": {}
+      "non_thinking_request_extra": {},
+      "gated": false,
+      "colab_queue_preset": "self_a100_part1",
+      "ollama_tag": null,
+      "modelscope_gguf_hint": null,
+      "ollama_request_extra": {},
+      "estimated_items_per_hour_l4": 550,
+      "estimated_items_per_hour_a100": 1650
     },
     "glm-4.1v-9b-thinking": {
       "hf_id": "zai-org/GLM-4.1V-9B-Thinking",
       "role": "self_selected_ge_7b",
-      "params_b": 9.0,
+      "params_b": 9,
       "supports_images": true,
       "min_vram_gb": 24,
       "recommended_gpu": "Colab A100 (40/80GB) bf16",
@@ -140,12 +233,19 @@
       "concurrency_t4": 4,
       "concurrency_a100": 16,
       "vllm_extra_args": ["--trust-remote-code"],
-      "non_thinking_request_extra": {}
+      "non_thinking_request_extra": {},
+      "gated": false,
+      "colab_queue_preset": "self_a100_part2",
+      "ollama_tag": null,
+      "modelscope_gguf_hint": null,
+      "ollama_request_extra": {},
+      "estimated_items_per_hour_l4": 0,
+      "estimated_items_per_hour_a100": 750
     },
     "gemma-3-12b-it": {
       "hf_id": "google/gemma-3-12b-it",
       "role": "self_selected_ge_7b",
-      "params_b": 12.0,
+      "params_b": 12,
       "supports_images": true,
       "min_vram_gb": 30,
       "recommended_gpu": "Colab A100 (40/80GB) bf16",
@@ -154,7 +254,14 @@
       "concurrency_t4": 4,
       "concurrency_a100": 20,
       "vllm_extra_args": [],
-      "non_thinking_request_extra": {}
+      "non_thinking_request_extra": {},
+      "gated": true,
+      "colab_queue_preset": "self_a100_part2",
+      "ollama_tag": "gemma3:12b",
+      "modelscope_gguf_hint": null,
+      "ollama_request_extra": {},
+      "estimated_items_per_hour_l4": 0,
+      "estimated_items_per_hour_a100": 1100
     },
     "deepseek-r1-distill-qwen-7b": {
       "hf_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
@@ -168,7 +275,40 @@
       "concurrency_t4": 6,
       "concurrency_a100": 24,
       "vllm_extra_args": [],
-      "non_thinking_request_extra": {}
+      "non_thinking_request_extra": {},
+      "gated": false,
+      "colab_queue_preset": "self_a100_part2",
+      "ollama_tag": "deepseek-r1:7b",
+      "modelscope_gguf_hint": "在魔搭搜索 deepseek-ai/DeepSeek-R1-Distill-Qwen-7B 的 GGUF 转换，优先 Q8_0，显存不足用 Q4_K_M；视觉模型需同版本视觉投影文件或使用 Ollama 官方标签。",
+      "ollama_request_extra": {},
+      "estimated_items_per_hour_l4": 450,
+      "estimated_items_per_hour_a100": 1150
     }
+  },
+  "queue_presets": {
+    "base_a100": [
+      "qwen3.5-9b",
+      "qwen2.5-7b-instruct"
+    ],
+    "self_a100_part1": [
+      "qwen2.5-vl-7b",
+      "internvl3-8b"
+    ],
+    "self_a100_part2": [
+      "glm-4.1v-9b-thinking",
+      "gemma-3-12b-it",
+      "deepseek-r1-distill-qwen-7b"
+    ],
+    "heavy_g4": [
+      "qwen3.5-27b"
+    ],
+    "heavy_a100_fp8": [
+      "qwen3.5-27b-fp8"
+    ],
+    "teammate_small": [
+      "qwen3.5-0.8b",
+      "qwen3.5-2b",
+      "qwen3.5-4b"
+    ]
   }
 }
