@@ -1,0 +1,46 @@
+name: Member analysis
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Enforce member PR scope
+        if: github.event_name == 'pull_request' && github.event.pull_request.user.login != 'liy222'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          BRANCH: ${{ github.head_ref }}
+          AUTHOR_ID: ${{ github.event.pull_request.user.id }}
+          SOURCE_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          MEMBER_IDS: ${{ vars.TEAM_MEMBER_IDS }}
+        run: |
+          python3 - <<'PY'
+          import os,re,subprocess
+          m=re.fullmatch('member(0[1-6])/analysis',os.environ['BRANCH'])
+          if not m: raise SystemExit("Expected memberNN/analysis")
+          owners=os.environ['MEMBER_IDS'].split(',')
+          if len(set(owners))!=6 or len(owners)!=6 or not all(uid.isdigit() for uid in owners):
+              raise SystemExit('Check repository variable TEAM_MEMBER_IDS')
+          if os.environ['SOURCE_REPO']!='liy222/EduMathBench' or os.environ['AUTHOR_ID']!=owners[int(m[1])-1]:
+              raise SystemExit('PR author or source repository does not match the assigned branch')
+          allowed={f"analysis/member{m[1]}/{n}" for n in ('analyze.py','test_analyze.py','example.csv','example_result.csv','check.json','report.md')}
+          files=set(subprocess.check_output(['git','diff','--no-renames','--name-only','-z',os.environ['BASE']+'...'+os.environ['HEAD']]).decode().strip('\0').split('\0'))
+          if not files<=allowed: raise SystemExit("Paths outside module: "+repr(files-allowed))
+          for f in allowed:
+              if not os.path.isfile(f) or os.path.islink(f): raise SystemExit(f"Missing or symlink: {f}")
+          PY
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests -p test_team_api.py
+      - run: python -m unittest discover -s tests -p test_course_round.py
+      - run: python run_analysis.py --available
