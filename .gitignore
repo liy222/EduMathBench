@@ -1,4 +1,13 @@
 # Credentials & local agent/browser state (never commit)
+/测试版/
+/class_private/
+/team/发给组员/
+/team/练习/
+/team/组员任务包/
+/analysis/member*/result.csv
+**/核对数据.csv
+**/Predictions_*.json
+**/class_blind_*.jsonl
 .env*
 !.env.example
 .codex/

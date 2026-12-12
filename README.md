@@ -10,6 +10,12 @@
 
 解压后，`questions.jsonl` 使用 UTF-8，每行一道题。`images/` 中有 365 张配图。将两者放在同一层即可按相对路径读取图片。
 
+## 全班文字评测与协作
+
+全班评测使用课程组另行发放的训练集、开发集和测试集。这里提供[推理笔记本](notebooks/course_text_eval.ipynb)、[评分程序](scripts/course_round.py)、[独立复算](scripts/course_verify.py)和[联合分析入口](run_analysis.py)。课程原始数据、盲测输入和逐题结果保留在本机。
+
+六位成员在指定分支提交分析模块，经过测试和交叉复核后，由组长使用 **Create a merge commit** 合并。详见[协作、复现和验收说明](docs/team_analysis.md)。
+
 ## 仓库内的评测资料
 
 - 最终公式图转文字题库位于 `data/benchmark_web_v0.4_text/`（1,800 题、365 张必要原图）；课程提交版位于 `data/collection_submission/`；早期历史版位于 `data/benchmark_web_v0.3/`。

@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>EduMathBench · 成员工作页</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f7;color:#18354b;font:16px/1.65 "Microsoft Yahei",sans-serif}main{max-width:1060px;margin:auto;padding:30px 16px}header,section{background:white;padding:24px;border-radius:14px;margin:16px 0;border:1px solid #d9e3ed}header{background:#103654;color:white}strong{color:#96ebd5}h1,h2,p{margin:6px 0 12px}h2{font-size:20px}button{font:inherit;background:#076e66;color:white;padding:8px 16px;border-radius:7px;border:none;cursor:pointer;margin:5px 6px 5px 0}button:hover{background:#144664}textarea{width:100%;padding:12px;border:1px solid #bbcfdc;border-radius:6px;line-height:1.6}.scroll{overflow:auto;max-height:330px}table{border-collapse:collapse;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #dde5ec;padding:6px 10px;text-align:left}th{position:sticky;top:0;background:#edf3f7}svg{min-width:700px;width:100%}small{color:#486475}#state{color:#86540c}summary{cursor:pointer}
+</style><main><header>EDUMATHBENCH　/　小组工作页<h1 id="name"></h1><strong id="label"></strong><div id="meta"></div></header>
+<section><h2>01　查看汇总，复算一行</h2><p id="check"></p><p id="audit"></p><div id="chart" class="scroll"></div><div class="scroll"><table id="data"></table></div>
+<button onclick="download('csv','\ufeff'+d.csv)">下载统计表</button><button onclick="download('svg',el('chart').innerHTML)">下载图表</button><small>仅保存到本机。练习数据不计入正式结果。</small></section>
+<section><h2>02　可选的 AI 辅助</h2><p>下方已包含任务和数字。确认汇总可外发后，复制到豆包或 DeepSeek 新对话。无需上传原题、答案或账号信息。</p>
+<textarea id="prompt" rows="6" readonly></textarea><button onclick="copyPrompt()">复制任务和数据</button><span id="state"></span></section>
+<section><h2>03　写下自己的核对结果</h2><p>请在下方编辑报告，下载后再关闭。页面不会自动保存或联网。</p><textarea id="report" rows="15"></textarea><button onclick="download('md',el('report').value)">保存报告</button><p id="send"></p>
+<details><summary>互审时应记录什么</summary>记录你检查的具体表格和行、计算式、结果是否一致、问题和处理结果。在对方 PR 的 Files changed 中提交审核意见。只有本人完成后才能填写已审核。</details></section></main>
+<script>
+const d=DATA_HERE;
+const el=id=>document.getElementById(id),set=(id,v)=>el(id).textContent=v;
+set('name',d.title);set('label',d.label);set('meta','汇总表指纹 '+d.version+'　·　'+d.rows.length+' 行');
+set('check',d.check);el('prompt').value=d.prompt;el('report').value=d.report;
+set('send','在自己的分支提交到 analysis/member0'+d.no+'/report.md，邀请组员 '+[6,3,2,5,4,1][d.no-1]+' 复查。练习报告只供自己核对。');
+for(const [j,row] of [d.fields,...d.rows].entries()){
+ const tr=el('data').insertRow();for(const v of row){let td=document.createElement(j?'td':'th');td.textContent=v;tr.append(td)}
+}
+function download(ext,text){const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([text],{type:ext==='svg'?'image/svg+xml':'text/plain;charset=utf-8'}));link.download=d.title+'_'+d.version+'.'+ext;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)}
+async function copyPrompt(){const x=el('prompt');x.select();try{await navigator.clipboard.writeText(x.value);set('state','已复制')}catch{set('state','已选中，请按 Ctrl+C 或 ⌘C')}}
+const bars=new Map(), add=(k,a,b)=>{let v=bars.get(k)||[0,0];bars.set(k,[v[0]+a,v[1]+b])};
+for(const r of d.rows){
+ let k=r[0]+' / '+r[1];
+ if(d.no===1)add(r[0]+' / '+r[2],r[4],1);
+ if(d.no===2)add(k+' / '+r[2],r[5],r[4]);
+ if(d.no===3||d.no===4)add(k,r[3],r[2]);
+ if(d.no===5)add(r[2]+'B / '+r[3],r[5],r[4]);
+ if(d.no===6)add(k,r[7],r[6]);
+}
+const sum=(row,start)=>row.slice(start).reduce((a,b)=>a+b,0);
+let checks=[],notes=[];
+if(d.no===1){
+ for(let split of new Set(d.rows.map(r=>r[0]))){
+ const a=d.rows.filter(r=>r[0]===split),total=a.reduce((v,r)=>v+r[4],0),single=a.filter(r=>r[3]==='single_choice').reduce((v,r)=>v+r[4],0);
+ notes.push(split+' 共 '+total+' 题，单选占 '+(100*single/total).toFixed(2)+'%');if(split!=='练习')checks.push(total===(split==='dev'?1000:10000))}
+}
+for(let r of d.rows){
+ if(d.no===2)checks.push(r[3]===r[4]+r[6]&&r[5]<=r[4]);
+ if(d.no===3)checks.push(r[2]-r[3]===r[4]+r[5]+r[6]);
+ if(d.no===4)notes.push(r[0]+' · 异常 '+sum(r,4)+'，有效答错 '+(r[2]-r[3]));
+ if(d.no===5)checks.push(d.rows.filter(x=>x[3]===r[3]).every(x=>x[4]===r[4]));
+ if(d.no===6)checks.push(r[2]===r[3]&&r[4]+r[5]+r[6]===0&&r[7]+r[9]===r[2]&&(r[7]?Math.abs(r[8]/r[7]-r[10])<0.00000051:r[10]==='null'));
+}
+if(d.no===5)for(let size of new Set(d.rows.map(r=>r[2]))){
+ const a=d.rows.filter(r=>r[2]===size);notes.push(size+'B 宏平均 '+(a.length===3&&a.every(r=>r[4])?(100*a.reduce((v,r)=>v+r[5]/r[4],0)/3).toFixed(2)+'%':'无法计算'))}
+if(checks.length)notes.unshift('表内核对 '+checks.filter(Boolean).length+'/'+checks.length+' 项一致');
+set('audit',notes.join('　｜　'));
+const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+svg.setAttribute('xmlns',ns);svg.setAttribute('viewBox','0 0 920 '+(80+bars.size*32));el('chart').append(svg);
+function draw(tag,attrs,v){let t=document.createElementNS(ns,tag);for(let k in attrs)t.setAttribute(k,attrs[k]);if(v!==undefined)t.textContent=v;svg.append(t)}
+draw('rect',{width:'100%',height:'100%',fill:'white'});
+draw('text',{x:8,y:23,fill:'#133959','font-size':15},d.title+'　'+(d.no===1?'各学科题量':'有效作答得分率')+'　'+d.label);
+const max=d.no===1?Math.max(...[...bars.values()].map(v=>v[0])):1;
+let y=56;for(let [key,[a,b]] of bars){
+ draw('text',{x:8,y,fill:'#163652','font-size':13},key.length>52?key.slice(0,24)+'…'+key.slice(-26):key);
+ draw('rect',{x:410,y:y-13,width:b?365*a/b/max:0,height:15,rx:4,fill:'#0b8179'});
+ draw('text',{x:790,y,fill:'#14344e','font-size':14},d.no===1?a:b?(100*a/b).toFixed(2)+'%':'无有效作答');y+=32}
+</script></html>
