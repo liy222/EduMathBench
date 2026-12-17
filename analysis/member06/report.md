@@ -67,8 +67,8 @@ python analysis/member06/analyze.py analysis/member06/example.csv analysis/membe
 
 本机 Agent 按任务包编写了 `analyze.py`、`test_analyze.py`、自编 `example.csv`，运行 11 项单元测试、`member_check.py`、仓库根的 `run_analysis.py --member 6`（输出"通过模块 [6]"）与上述两处 `Fraction` 复算，并整理本报告；除 PowerShell 配置脚本被系统策略拦截的无害提示外，运行结果均来自本机实际执行。
 
-GitHub 侧：本机安装 Git 2.56.1 与 GitHub CLI 2.108.0，克隆仓库并切到 `member06/analysis`，六个文件已放入 `analysis/member06/` 并通过仓库根检查。仓库权限核对为 WRITE，Issue 与方法说明已发布（#1）。任务包原指定账号为 lyb-web（367311539），经本人决定改用本人账号 **Zzt-create1**（203987239）执行，提交与 Issue 均属该账号，未冒充 lyb-web，此偏差一并说明。
+GitHub 侧：本机安装 Git 2.56.1 与 GitHub CLI 2.108.0，克隆仓库并切到 `member06/analysis`，六个文件已放入 `analysis/member06/` 并通过仓库根检查。仓库权限核对为 WRITE，Issue 与方法说明已发布（#1），提交 `fcbd6a5` 已推送到 `member06/analysis`，PR #2 已创建（base `main`，状态 `MERGEABLE`，六个文件），CI 检查 `verify` 已触发。按群通知本阶段暂不做搭档互审，因此未请求 reviewer、未合并；01 号当前没有待审 PR，已登记为待复核。
 
-推送 `member06/analysis` 时被仓库规则 **Team member06 - lyb-web** 拒绝（`Cannot update this protected ref`）：该分支只允许 lyb-web 更新，而 Zzt-create1 对应的是 member02 分支。本人选择继续使用 Zzt-create1，因此**没有 PR、没有 CI，也没有请求 qiaoweian 审核**；未强推、未绕过规则，也没有另建远端分支。01 号当前没有待审 PR，已登记为待复核，等对方交付后另行处理。
+任务包原指定账号为 lyb-web（367311539）。首次推送被仓库规则 `Team member06 - lyb-web` 拒绝；经本人申请、管理员开通 bypass 后重推成功，远端提示 `Bypassed rule violations for refs/heads/member06/analysis`。本次提交与 PR 均由 **Zzt-create1**（203987239）完成，未冒充 lyb-web，未强推，未另建远端分支。
 
-除 PowerShell 配置脚本被系统策略拦截的提示、以及 GitHub 访问短时中断后重试外，文中数字均来自本机实际执行；Issue 编号和推送结论均来自 GitHub 的实际返回。
+除 PowerShell 配置脚本被系统策略拦截的提示、以及 GitHub 访问短时中断后重试外，文中数字均来自本机实际执行；Issue 编号、提交 SHA 与 PR 状态均来自 GitHub 的实际返回。
