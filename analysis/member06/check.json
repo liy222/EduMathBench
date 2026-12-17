@@ -1,0 +1,10 @@
+{
+  "input": "b0ba553ca4cc",
+  "result_sha256": "0f680a3e6f7586beda86302d6a3e7649c4d7e5ee6651725367daafcd782f54ae",
+  "python": "3.11.9",
+  "files": {
+    "analyze.py": "00434b07d472c354a5b8f7193da556e2e40e105efb37c99a105593d903cfa7ca",
+    "test_analyze.py": "2e4765319d52c9b046d3d389e0afbccee78b619bf9385330a7988943430c2c76",
+    "example.csv": "7ed77bf00f44bca8a4178f3457e0b96da027be9d1cd7abab931fc9998d8e6f39"
+  }
+}

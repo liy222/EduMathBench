@@ -1,0 +1,7 @@
+模型,题型,应测,逐题正确,逐题答错,逐题异常,报告有效,报告题型率,报告总准确率,报告宏平均
+demo-alpha,single_choice,10,7,2,1,9,0.777778,0.666667,0.642593
+demo-alpha,multiple_choice,5,2,3,0,5,0.4,0.666667,0.642593
+demo-alpha,fill_blank,5,3,1,1,4,0.75,0.666667,0.642593
+demo-beta,single_choice,8,4,4,0,8,0.5,0.416667,null
+demo-beta,multiple_choice,4,1,3,0,4,0.25,0.416667,null
+demo-beta,fill_blank,3,0,0,3,0,null,0.416667,null
