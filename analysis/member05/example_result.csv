@@ -1,0 +1,3 @@
+small,large,net_macro,regressions,seconds_delta,transition_total,wrong_to_right,right_to_wrong,regression_rate,warning,precision
+S,M,0.0333333333,9,30,70,16,9,0.25,severe,bfloat16->bfloat16
+M,L,0.125,6,-40,70,13,6,0.1395348837,severe,bfloat16->bfloat16
