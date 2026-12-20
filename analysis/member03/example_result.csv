@@ -1,0 +1,5 @@
+model,exact,micro_f1,wrong_rate,miss_only_share,extra_only_share,mixed_share,miss_inclusive_share,extra_inclusive_share,miss_split_half,extra_split_half,miss_split_alt23,extra_split_alt23
+Demo-Alpha,0.400000,0.648649,0.600000,0.333333,0.166667,0.500000,0.833333,0.666667,0.583333,0.416667,0.666667,0.333333
+Demo-Beta,1.000000,1.000000,0.000000,null,null,null,null,null,null,null,null,null
+Demo-Gamma,0.333333,0.720000,0.666667,0.250000,0.500000,0.250000,0.500000,0.750000,0.375000,0.625000,0.416667,0.583333
+Demo-Delta,null,null,null,null,null,null,null,null,null,null,null,null
