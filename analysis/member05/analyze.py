@@ -5,6 +5,7 @@
 只依赖标准库，导入本模块不会执行主程序。
 """
 import csv
+import math
 import sys
 
 TYPES = ("single_choice", "multiple_choice", "fill_blank")
@@ -68,9 +69,14 @@ def _seconds(text, line_no, name):
     if text == "" or text.lower() == "null":
         return None
     try:
-        return float(text)
+        value = float(text)
     except ValueError as exc:
         raise InputError(f"第 {line_no} 行 {name} 不是数值：{text!r}") from exc
+    if not math.isfinite(value):
+        raise InputError(f"第 {line_no} 行 {name} 不是有限数：{text!r}")
+    if value < 0:
+        raise InputError(f"第 {line_no} 行 {name} 为负数：{text!r}")
+    return value
 
 
 def group_pairs(body):
@@ -81,11 +87,14 @@ def group_pairs(body):
         key = (row[0].strip(), row[1].strip())
         block = blocks.get(key)
         if block is None:
-            block = {"types": {}, "small_precision": "", "large_precision": "",
-                     "small_seconds": None, "large_seconds": None, "line": line_no}
+            block = {"types": {}, "small_precision": None, "large_precision": None,
+                     "small_seconds": None, "large_seconds": None,
+                     "seconds_set": False, "line": line_no}
             blocks[key] = block
             order.append(key)
         kind = row[2].strip()
+        if kind not in TYPES:
+            raise InputError(f"第 {line_no} 行题型不在约定内：{kind!r}")
         if kind in block["types"]:
             raise InputError(f"第 {line_no} 行：{key[0]}→{key[1]} 的 {kind} 重复出现")
         n = _count(row[3], line_no, "五档共同有效")
@@ -96,14 +105,20 @@ def group_pairs(body):
         if both + gained + lost + missed != n:
             raise InputError(f"第 {line_no} 行四格之和 {both + gained + lost + missed} 与分母 {n} 不符")
         block["types"][kind] = {"n": n, "both": both, "gained": gained, "lost": lost}
-        block["small_precision"] = row[8].strip()
-        block["large_precision"] = row[9].strip()
+        # 精度标签整组共用一份，出现分歧就报错，不再让后一行覆盖前一行。
+        small_p = row[8].strip()
+        large_p = row[9].strip()
+        if block["small_precision"] is None:
+            block["small_precision"], block["large_precision"] = small_p, large_p
+        elif (small_p, large_p) != (block["small_precision"], block["large_precision"]):
+            raise InputError(f"第 {line_no} 行：同一组合的模型精度标签不一致")
         # 时间在同一组合的各行重复，只记一次，并核对是否真的重复。
         small_s = _seconds(row[10], line_no, "小模型全轮秒数")
         large_s = _seconds(row[11], line_no, "大模型全轮秒数")
-        if block["small_seconds"] is None:
+        if not block["seconds_set"]:
             block["small_seconds"] = small_s
             block["large_seconds"] = large_s
+            block["seconds_set"] = True
         elif (small_s, large_s) != (block["small_seconds"], block["large_seconds"]):
             raise InputError(f"第 {line_no} 行：同一组合的全轮秒数不一致")
     return order, blocks

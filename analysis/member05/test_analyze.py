@@ -171,6 +171,60 @@ class AnalyzeTest(unittest.TestCase):
         self.assertEqual(done.returncode, 0, done.stderr)
         self.assertEqual(done.stdout.strip(), "ok")
 
+    def test_unknown_type_rejected(self):
+        # 题型写错不应被静默忽略，否则该行会从合计里凭空消失。
+        rows = [
+            ("S", "M", "single_choice", 10, 4, 2, 1, 3, "bf16", "bf16", 200, 260),
+            ("S", "M", "judgment", 10, 5, 1, 1, 3, "bf16", "bf16", 200, 260),
+        ]
+        source = self.tmp / "in.csv"
+        target = self.tmp / "out.csv"
+        write_case(source, rows)
+        done = run_cli(source, target)
+        self.assertNotEqual(done.returncode, 0)
+        self.assertIn("题型", done.stderr)
+        self.assertFalse(target.exists())
+
+    def test_non_finite_or_negative_seconds_rejected(self):
+        # inf、nan、负秒都不该混进秒差，114.5 反超出有限数，全按非法输入处理。
+        for bad in ("inf", "nan", "-5", "Infinity"):
+            rows = [
+                ("S", "M", "single_choice", 10, 4, 2, 1, 3, "bf16", "bf16", bad, 260),
+            ]
+            source = self.tmp / "in.csv"
+            target = self.tmp / "out.csv"
+            write_case(source, rows)
+            done = run_cli(source, target)
+            self.assertNotEqual(done.returncode, 0, f"{bad} 应被拒绝")
+            self.assertIn("秒数", done.stderr)
+
+    def test_precision_must_agree_within_pair(self):
+        # 同一 (小,大) 组合的精度标签必须一致，不能让后一行覆盖前一行。
+        rows = [
+            ("S", "M", "single_choice", 10, 4, 2, 1, 3, "fp16", "bf16", 200, 260),
+            ("S", "M", "multiple_choice", 10, 4, 2, 1, 3, "bf16", "bf16", 200, 260),
+        ]
+        source = self.tmp / "in.csv"
+        target = self.tmp / "out.csv"
+        write_case(source, rows)
+        done = run_cli(source, target)
+        self.assertNotEqual(done.returncode, 0)
+        self.assertIn("精度", done.stderr)
+
+    def test_missing_seconds_on_first_row_is_not_overwritten(self):
+        # 首行留空、后两行有值时，整组按缺测处理，而不是悄悄取后面的值。
+        rows = [
+            ("S", "M", "single_choice", 10, 4, 2, 1, 3, "bf16", "bf16", "", ""),
+            ("S", "M", "multiple_choice", 10, 4, 2, 1, 3, "bf16", "bf16", 200, 260),
+            ("S", "M", "fill_blank", 10, 4, 2, 1, 3, "bf16", "bf16", 200, 260),
+        ]
+        source = self.tmp / "in.csv"
+        target = self.tmp / "out.csv"
+        write_case(source, rows)
+        done = run_cli(source, target)
+        self.assertNotEqual(done.returncode, 0)
+        self.assertIn("全轮秒数不一致", done.stderr)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
