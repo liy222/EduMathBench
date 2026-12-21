@@ -8,8 +8,9 @@
 from __future__ import annotations
 
 import csv
-import math
 import sys
+from decimal import Decimal, localcontext
+from fractions import Fraction
 from pathlib import Path
 
 TYPES = ('single_choice', 'multiple_choice', 'fill_blank')
@@ -17,8 +18,8 @@ HEADER = ['模型', '题型', '应测', '逐题正确', '逐题答错', '逐题�
           '报告有效', '报告题型率', '报告总准确率', '报告宏平均']
 BASE_COLUMNS = ['model', 'macro', 'overall', 'passed']
 EXTRA_COLUMNS = ['max_type_gap', 'max_total_gap', 'count_ok', 'round_ok']
-TOL = 1e-6        # 接口容差：绝对差超过它即为评分差异
-ROUND_TOL = 1e-9  # 舍入核对容差，用来区分“六位小数舍入”和“真实偏差”
+TOL = Decimal('0.000001')        # 接口容差：十进制绝对差超过它即为评分差异
+ROUND_TOL = Decimal('0.000000001')  # 舍入核对容差，区分“六位小数舍入”和“真实偏差”
 
 
 class InputError(Exception):
@@ -36,15 +37,15 @@ def _as_int(text, where):
 
 
 def _as_value(text, where):
-    """报告列取值，允许小写 null。"""
+    """报告列取值，允许小写 null；按十进制精确解析，避免浮点表示影响容差判定。"""
     text = (text or '').strip()
     if text in ('', 'null'):
         return None
     try:
-        value = float(text)
-    except ValueError:
+        value = Decimal(text)
+    except ArithmeticError:
         raise InputError(f'{where} 不是数值: {text!r}')
-    if not math.isfinite(value):
+    if not value.is_finite():
         raise InputError(f'{where} 不是有限数值: {text!r}')
     return value
 
@@ -89,18 +90,29 @@ def load(path):
     return records
 
 
+def _decimal(value):
+    """把 Fraction/int 转成 Decimal（50 位精度足够区分 1e-6 边界）。"""
+    if isinstance(value, Decimal):
+        return value
+    if isinstance(value, int):
+        return Decimal(value)
+    with localcontext() as context:
+        context.prec = 50
+        return Decimal(value.numerator) / Decimal(value.denominator)
+
+
 def _gap(actual, reported):
-    """两个可能为 null 的比值之间的绝对差；存在性不一致时记 1。"""
+    """两个可能为 null 的比值之间的十进制绝对差；存在性不一致时记 1。"""
     if actual is None or reported is None:
-        return 0.0 if actual is reported else 1.0
-    return abs(actual - reported)
+        return Decimal(0) if actual is reported else Decimal(1)
+    return abs(_decimal(actual) - reported)
 
 
 def _fmt(value):
     """小数或小写 null，固定 LF 输出时不引入本地格式。"""
     if value is None:
         return 'null'
-    text = f'{value:.10f}'.rstrip('0').rstrip('.')
+    text = f'{_decimal(value):.10f}'.rstrip('0').rstrip('.')
     return text or '0'
 
 
@@ -132,7 +144,7 @@ def audit(records):
             valid_counts[kind] = valid
             if record['rep_valid'] != valid:
                 issues.append('valid')
-            rate = record['correct'] / valid if valid else None
+            rate = Fraction(record['correct'], valid) if valid else None
             rates[kind] = rate
             if _gap(rate, record['rep_rate']) > TOL:
                 issues.append('type_rate')
@@ -141,7 +153,7 @@ def audit(records):
 
         total_valid = sum(valid_counts.values())
         total_correct = sum(record['correct'] for record in group)
-        overall = total_correct / total_valid if total_valid else None
+        overall = Fraction(total_correct, total_valid) if total_valid else None
         if set(valid_counts) == set(TYPES) and all(valid_counts.values()):
             macro = sum(rates[kind] for kind in TYPES) / len(TYPES)
         else:
@@ -185,7 +197,10 @@ def _rounds(actual, reported):
     """报告值是否等于按六位小数舍入的结果（不要求一定保留六位）。"""
     if actual is None or reported is None:
         return actual is reported
-    return abs(round(actual, 6) - reported) <= ROUND_TOL
+    with localcontext() as context:
+        context.prec = 50
+        rounded = _decimal(actual).quantize(Decimal('0.000001'))
+    return abs(rounded - reported) <= ROUND_TOL
 
 
 def run(source, target):

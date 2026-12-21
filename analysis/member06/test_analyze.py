@@ -154,6 +154,23 @@ class FaultDetectionTest(unittest.TestCase):
                 # 未按六位小数报告的偏差仍要提示
                 self.assertEqual(body[0]['round_ok'], '0')
 
+    def test_exact_tolerance_boundary_is_stable(self):
+        # 十进制差恰为 1e-6：不算“超过”，不因浮点表示方向而改变判定
+        def table(single, fill):
+            return [
+                ['e', 'single_choice', 10, 2, 8, 0, 10, single, '0.533333', '0.533333'],
+                ['e', 'multiple_choice', 10, 5, 5, 0, 10, '0.5', '0.533333', '0.533333'],
+                ['e', 'fill_blank', 10, 9, 1, 0, 10, fill, '0.533333', '0.533333'],
+            ]
+        for single, fill in (('0.200001', '0.9'), ('0.2', '0.900001')):
+            with self.subTest(single=single, fill=fill), tempfile.TemporaryDirectory() as folder:
+                _, body = run_table(folder, table(single, fill))
+            self.assertEqual(body[0]['passed'], 'true')
+        with tempfile.TemporaryDirectory() as folder:
+            _, body = run_table(folder, table('0.200002', '0.9'))
+        self.assertEqual(body[0]['passed'], 'false')
+        self.assertIn('type_rate', body[0]['locate'])
+
 
 class InputBoundaryTest(unittest.TestCase):
     def test_illegal_inputs_exit_nonzero(self):

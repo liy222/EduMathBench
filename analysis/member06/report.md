@@ -14,7 +14,7 @@
 2. 题型率 = `逐题正确 ÷ 有效数`，零分母记 `null`。
 3. 每模型总体准确率 = `三题型正确数之和 ÷ 三题型有效数之和`。
 4. 宏平均 = 三个**未舍入**题型率的等权平均；任一题型零有效或缺题型时为 `null`。
-5. 再打开报告列，逐项比对：计数、有效数、题型率、总体准确率、宏平均。绝对差超过 `1e-6`、计数或有效数不一致即判 `passed=false`，并追加 `locate` 列指出问题位置（`count/valid/type_rate/overall/macro`）。
+5. 再打开报告列，逐项比对：计数、有效数、题型率、总体准确率、宏平均。报告值按**十进制字符串精确解析**（`Decimal`），实算值由 `Fraction` 转十进制后比较；绝对差超过 `0.000001`、计数或有效数不一致即判 `passed=false`，并追加 `locate` 列指出问题位置（`count/valid/type_rate/overall/macro`）。恰为 `1e-6` 的十进制差不判失败，且不受浮点表示方向影响。
 
 程序不导入主项目评分模块，`analyze.py` 只依赖标准库，导入时不执行主程序。
 
@@ -36,7 +36,7 @@ python -B member_check.py
 python analysis/member06/analyze.py analysis/member06/example.csv analysis/member06/example_result.csv
 ```
 
-测试共 11 项，全部通过（`Ran 11 tests ... OK`），覆盖正常重算、零有效、null 不落成 0、缺题型、计数不符、异常题误入分母、1e-6 容差边界、非法输入非零退出、LF 行尾与结果可重复。期望值均由 `fractions.Fraction` 手算，没有用实现本身当预期。`member_check.py` 本地运行通过，生成 `check.json`（`input=b0ba553ca4cc`，`result_sha256=0f680a3e6f7586...`）。
+测试共 12 项，全部通过（`Ran 12 tests ... OK`），覆盖正常重算、零有效、null 不落成 0、缺题型、计数不符、异常题误入分母、1e-6 容差边界（含十进制恰为 1e-6 的双向稳定判定）、非法输入非零退出、LF 行尾与结果可重复。期望值均由 `fractions.Fraction` 手算，没有用实现本身当预期。`member_check.py` 本地运行通过，生成 `check.json`（`input=b0ba553ca4cc`，`result_sha256=0f680a3e6f7586...`）。
 
 ## 两处独立复算
 
@@ -65,10 +65,12 @@ python analysis/member06/analyze.py analysis/member06/example.csv analysis/membe
 
 ## AI 参与情况
 
-本机 Agent 按任务包编写了 `analyze.py`、`test_analyze.py`、自编 `example.csv`，运行 11 项单元测试、`member_check.py`、仓库根的 `run_analysis.py --member 6`（输出"通过模块 [6]"）与上述两处 `Fraction` 复算，并整理本报告；除 PowerShell 配置脚本被系统策略拦截的无害提示外，运行结果均来自本机实际执行。
+本机 Agent 按任务包编写了 `analyze.py`、`test_analyze.py`、自编 `example.csv`，运行 12 项单元测试、`member_check.py`、仓库根的 `run_analysis.py --member 6`（输出"通过模块 [6]"）与上述两处 `Fraction` 复算，并整理本报告；除 PowerShell 配置脚本被系统策略拦截的无害提示外，运行结果均来自本机实际执行。
 
-GitHub 侧：本机安装 Git 2.56.1 与 GitHub CLI 2.108.0，克隆仓库并切到 `member06/analysis`，六个文件已放入 `analysis/member06/` 并通过仓库根检查。仓库权限核对为 WRITE，Issue 与方法说明已发布（#1），提交 `fcbd6a5` 已推送到 `member06/analysis`，PR #2 已创建（base `main`，状态 `MERGEABLE`，六个文件），CI 检查 `verify` 已触发。按群通知本阶段暂不做搭档互审，因此未请求 reviewer、未合并；01 号当前没有待审 PR，已登记为待复核。
+GitHub 侧：本机安装 Git 2.56.1 与 GitHub CLI 2.108.0，克隆仓库并切到 `member06/analysis`，六个文件已放入 `analysis/member06/` 并通过仓库根检查。仓库权限核对为 WRITE，Issue 与方法说明已发布（#1），提交 `fcbd6a5`、`1825307` 已推送到 `member06/analysis`，PR #2 已创建（base `main`，状态 `MERGEABLE`，六个文件），CI 检查 `verify` 通过。
 
-任务包原指定账号为 lyb-web（367311539）。首次推送被仓库规则 `Team member06 - lyb-web` 拒绝；经本人申请、管理员开通 bypass 后重推成功，远端提示 `Bypassed rule violations for refs/heads/member06/analysis`。本次提交与 PR 均由 **Zzt-create1**（203987239）完成，未冒充 lyb-web，未强推，未另建远端分支。
+交叉审核阶段：01 号 lyb-web 提交 PR #12 后，本机 Agent 在仓库外独立目录按 head `09871b4` 取回六个文件，通读源码与报告，复跑 34 项测试和公开示例（与 `example_result.csv` 逐行一致），核对 `check.json` 三个文件哈希，并另写 15 项边界用例，结果全部通过；审核意见以 `COMMENTED` 发表在 PR #12，未批准、未合并、未修改对方分支。01 号对我的 PR #2 提出三条建议，其中"容差判定受浮点方向影响"已修改：报告列改用 `Decimal` 精确解析，实算值由 `Fraction` 转十进制比较，恰为 `1e-6` 的差双向稳定判为通过，并新增 1 项边界测试（共 12 项）；重新生成 `check.json`（`result_sha256` 未变），`member_check.py` 与 `run_analysis.py --member 6` 重跑通过。另两条（`locate` 列仅失败时追加、报告有效列写 `null` 视为输入错误）属接口取舍，保留原设计并在报告说明。
+
+任务包原指定账号为 lyb-web（367311539）。首次推送被仓库规则 `Team member06 - lyb-web` 拒绝；经本人申请、管理员开通 bypass 后重推成功，远端提示 `Bypassed rule violations for refs/heads/member06/analysis`。本次提交、PR 与审核评论均由 **Zzt-create1**（203987239）完成，未冒充 lyb-web，未强推，未另建远端分支。
 
 除 PowerShell 配置脚本被系统策略拦截的提示、以及 GitHub 访问短时中断后重试外，文中数字均来自本机实际执行；Issue 编号、提交 SHA 与 PR 状态均来自 GitHub 的实际返回。
