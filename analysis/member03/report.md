@@ -1,7 +1,7 @@
 # 模块 03 · 多选诊断与 F1（接口 v2）公开样例报告
 
-- 负责人：msiltva979-byte（member03/analysis）
-- 互审搭档：Zzt-create1（member02/analysis）
+- 负责人：1328577814（member03/analysis，GitHub 账号；任务包文本原指定 msiltva979-byte，经本人确认以当前登录账号发布，账号差异见 PR #8 说明）
+- 互审搭档：msiltva979-byte（member02/analysis；按 `docs/team_analysis.md` 分工 member02 ↔ member03，任务包旧文本中的 Zzt-create1 对应线上 member06/analysis）
 - 仓库：liy222/EduMathBench，目录 `analysis/member03/`，PR 目标 `main`
 
 ## 0. 版本与样本范围声明
@@ -103,7 +103,7 @@ python -B member_check.py
 ## 6. AI 实际参与情况
 
 - 本机 Agent（DoubaoWork 办公模式）在任务包授权范围内实际完成：`analyze.py` 与 `test_analyze.py` 编写、自编 `example.csv` 与 `example_result.csv`、运行单元测试与 `member_check.py`、用独立 `fractions.Fraction` 算法复算两处核心指标、起草本报告与 GitHub Issue/PR 正文草稿。
-- 本人 msiltva979-byte 负责：GitHub 账号登录与身份核对、接受仓库协作者邀请、对最终发现与正式批准作出判断；搭档 Zzt-create1 的技术复核与组长的合并由相应人员完成。
+- 本人 1328577814 负责：GitHub 账号登录与身份核对、接受仓库协作者邀请、对最终发现与正式批准作出判断；搭档 member02（msiltva979-byte）已在 PR #8 提交 COMMENT 技术复核，正式批准与合并由本人/组长完成。
 - Agent 未代签审核、未批准或合并 PR、未强推、未修改 `main`、未上传私有材料（真实 CSV、逐题输出、ZIP、凭据、聊天记录）。所有测试、复算与检查结果均来自本机实际执行，未捏造运行、审阅或人工贡献。
 
 ## 7. 请搭档重点复查
