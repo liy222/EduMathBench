@@ -40,7 +40,7 @@ def _fmt(value: Fraction | None) -> str:
     if value is None:
         return 'null'
     if value < 0 or value > 1:
-        raise AssertionError(f'比率超出 [0, 1]：{value}')
+        raise InputError(f'比率超出 [0, 1]：{value}')
     dec = (Decimal(value.numerator) / Decimal(value.denominator)).quantize(
         _QUANT, rounding=ROUND_HALF_UP
     )

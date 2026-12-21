@@ -203,6 +203,13 @@ class ValidationAndIO(unittest.TestCase):
             self.assertNotEqual(missing.returncode, 0)
             self.assertIn('找不到输入文件', missing.stderr)
 
+    def test_out_of_range_ratio_raises_input_error(self):
+        # 比率越界时应抛 InputError（而非 AssertionError），便于统一按非法输入非零退出
+        with self.assertRaises(analyze.InputError):
+            analyze._fmt(Fraction(3, 2))
+        with self.assertRaises(analyze.InputError):
+            analyze._fmt(Fraction(-1, 2))
+
     def test_import_has_no_side_effects(self):
         with tempfile.TemporaryDirectory() as tmp:
             proc = subprocess.run(
