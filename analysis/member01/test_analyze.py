@@ -2,7 +2,8 @@
 """模块 01 独立单元测试。
 
 覆盖: 正常样例（手算预期）、零分母、非法输入、研究边界（精确 McNemar
-大样本不溢出、并列跳位）、扩展（可调权重）、CLI 与副作用。
+大样本不溢出、并列跳位）、扩展（可调权重）、CLI 与副作用、
+审核边界（写文件失败、模型名空白冲突、原始拼写保留）。
 所有预期值来自独立公式或手算，未复用 analyze 的实现。
 """
 import csv
@@ -171,6 +172,11 @@ class TestIllegalInput(unittest.TestCase):
     def test_empty_model_name(self):
         self._expect_error([HEADER, ['', 'single_choice', '10', '5', '1', '1']], '模型名')
 
+    def test_model_name_whitespace_conflict(self):
+        self._expect_error([HEADER,
+                            ['M1', 'single_choice', '10', '5', '1', '1'],
+                            [' M1', 'multiple_choice', '10', '5', '1', '1']], '空白')
+
     def test_inconsistent_denominator(self):
         self._expect_error([HEADER,
                             ['A', 'single_choice', '10', '5', '1', '1'],
@@ -302,6 +308,32 @@ class TestCli(unittest.TestCase):
             self.assertEqual(rows[1][0], '模型甲')
             self.assertEqual(rows[1][1], '0.600000')
             self.assertEqual(rows[1][6], 'null')  # 无参照模型
+
+    def test_cli_write_failure_friendly_error(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            src = write_csv(Path(tmp) / 'in.csv',
+                            [HEADER,
+                             ['M', 'single_choice', '10', '5', '1', '2'],
+                             ['M', 'multiple_choice', '10', '5', '1', '2'],
+                             ['M', 'fill_blank', '10', '5', '1', '2']])
+            out = Path(tmp) / '不存在' / 'out.csv'
+            proc = self._run_cli(str(src), str(out))
+            self.assertEqual(proc.returncode, 1)
+            self.assertIn('错误', proc.stderr)
+            self.assertIn('写入', proc.stderr)
+            self.assertFalse(out.exists())
+
+    def test_cli_preserves_model_name_original_spelling(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            src = write_csv(Path(tmp) / 'in.csv',
+                            [HEADER,
+                             [' M1', 'single_choice', '10', '8', '1', '0'],
+                             [' M1', 'multiple_choice', '10', '5', '1', '1'],
+                             [' M1', 'fill_blank', '10', '3', '0', '1']])
+            out = Path(tmp) / 'out.csv'
+            proc = self._run_cli(str(src), str(out))
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            self.assertEqual(read_csv(out)[1][0], ' M1')
 
     def test_import_does_not_run_main(self):
         with tempfile.TemporaryDirectory() as tmp:

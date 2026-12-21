@@ -19,6 +19,7 @@
 - macro 为三题型得分率等权平均，缺少一类为 null；
   overall 为总正确数÷总有效数；weighted 为单选/多选/填空 60/20/20 加权。
 - 同一题型各模型共同有效数必须一致（接口约定，禁止混用分母）。
+- 模型名按去除首尾空白后判重：仅空白差异的拼写视为同一模型并报错，输出保留原始拼写。
 - p_vs_9b: 合计三题型的"仅本模型正确"(b) 与"仅9B正确"(c)，n=b+c，
   对 Qwen3.5-9B 做双侧精确 McNemar：p = 2*P(X<=min(b,c)) 封顶 1；n=0 时 p=1。
   X~Bin(n,1/2) 用整数二项系数精确求和，避免大样本浮点溢出。
@@ -154,12 +155,20 @@ def _read_table(path):
     if len(rows) == 1:
         raise InputError('表头之后缺少数据行')
     records = {}
+    stripped_map = {}
     for line_no, row in enumerate(rows[1:], start=2):
         if len(row) != len(HEADER):
             raise InputError(f'第 {line_no} 行列数不符: 期望 {len(HEADER)} 列，实际 {len(row)} 列')
         model = row[0]
         if not model.strip():
             raise InputError(f'第 {line_no} 行模型名为空')
+        stripped = model.strip()
+        prev = stripped_map.get(stripped)
+        if prev is not None and prev != model:
+            raise InputError(f'第 {line_no} 行模型名 {model!r} 去除首尾空白后与已有模型名 '
+                             f'{prev!r} 重复，请统一拼写')
+        if prev is None:
+            stripped_map[stripped] = model
         qtype = row[1].strip()
         if qtype not in TYPES:
             raise InputError(f'第 {line_no} 行题型 {row[1]!r} 不在支持范围: ' + '/'.join(TYPES))
@@ -207,8 +216,10 @@ def _fmt_p(p):
     f = float(p)
     if f >= 1e-6:
         return f'{f:.6f}'
+    # 防御性分支（经本程序内部调用不可达）：mcnemar_p 返回 Fraction(1) 或
+    # Fraction(整数, 2**n)，约分后分母恒为 2 的幂；仅外部直接传入其他分母时才会进入。
     if p.denominator & (p.denominator - 1):
-        return f'{f:.6e}'  # 非 2 的幂分母（本程序不会出现），退回浮点
+        return f'{f:.6e}'
     m = p.denominator.bit_length() - 1
     digits = str(p.numerator * 5 ** m).zfill(m + 1)
     i = next(idx for idx, ch in enumerate(digits) if ch != '0')
@@ -217,10 +228,13 @@ def _fmt_p(p):
 
 
 def _write_csv(path, header, rows):
-    with open(path, 'w', encoding='utf-8', newline='') as f:
-        writer = csv.writer(f, lineterminator='\n')
-        writer.writerow(header)
-        writer.writerows(rows)
+    try:
+        with open(path, 'w', encoding='utf-8', newline='') as f:
+            writer = csv.writer(f, lineterminator='\n')
+            writer.writerow(header)
+            writer.writerows(rows)
+    except OSError as exc:
+        raise InputError(f'无法写入输出文件 {path}: {exc}') from exc
 
 
 def analyze(source, target, weights_main=WEIGHTS_MAIN, weights_alt=WEIGHTS_ALT):
