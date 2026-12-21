@@ -8,9 +8,7 @@ the 9B-minus-7B accuracy delta.  Python 3.10+, standard library only.
 from __future__ import annotations
 
 import csv
-import json
 import sys
-from fractions import Fraction
 from pathlib import Path
 
 HEADER = [
@@ -18,9 +16,6 @@ HEADER = [
     "共同答对", "仅9B正确", "仅7B正确", "共同答错",
 ]
 OUTPUT_HEADER = ["subject", "stage", "n", "delta"]
-STAGE_LOW = "初中"
-STAGE_HIGH = "高中"
-STAGE_ORDER = (STAGE_LOW, STAGE_HIGH)
 
 
 class InputError(ValueError):
@@ -120,146 +115,16 @@ def analyze(input_path: str | Path, output_path: str | Path) -> list[tuple[str, 
     return result
 
 
-def _number(value: Fraction | None) -> float | None:
-    if value is None:
-        return None
-    result = round(float(value), 10)
-    return 0.0 if result == 0 else result
-
-
-def _summary_core(items: list[tuple[str, str, int, Fraction | None]]) -> dict:
-    """Compute stage summaries, same-subject contrasts and missing combinations."""
-    stages_present = sorted({stage for _, stage, _, _ in items})
-    stage_weighted: dict[str, dict] = {}
-    weighted_num: dict[str, Fraction] = {}
-    weighted_den: dict[str, int] = {}
-    for stage in stages_present:
-        stage_items = [item for item in items if item[1] == stage]
-        total_n = sum(n for _, _, n, _ in stage_items)
-        num = Fraction(0)
-        denom_n = 0
-        for _, _, n, delta in stage_items:
-            if delta is not None and n > 0:
-                num += n * delta
-                denom_n += n
-        stage_weighted[stage] = {
-            "n": total_n,
-            "delta": _number(num / denom_n if denom_n else None),
-        }
-        weighted_num[stage] = num
-        weighted_den[stage] = denom_n
-
-    def weighted_delta(stage: str) -> Fraction | None:
-        if weighted_den.get(stage, 0) == 0:
-            return None
-        return weighted_num[stage] / weighted_den[stage]
-
-    low_delta = weighted_delta(STAGE_LOW)
-    high_delta = weighted_delta(STAGE_HIGH)
-    weighted_diff = (
-        high_delta - low_delta
-        if low_delta is not None and high_delta is not None
-        else None
-    )
-
-    pivot: dict[str, dict[str, tuple[int, Fraction | None]]] = {}
-    for subject, stage, n, delta in items:
-        pivot.setdefault(subject, {})[stage] = (n, delta)
-
-    common: list[tuple[str, int, int, Fraction, Fraction]] = []
-    for subject in sorted(pivot):
-        low = pivot[subject].get(STAGE_LOW)
-        high = pivot[subject].get(STAGE_HIGH)
-        if (
-            low is not None
-            and high is not None
-            and low[1] is not None
-            and high[1] is not None
-            and low[0] > 0
-            and high[0] > 0
-        ):
-            common.append((subject, low[0], high[0], low[1], high[1]))
-
-    equal_diff = None
-    weighted_same_diff = None
-    if common:
-        equal_diff = sum((high - low for _, _, _, low, high in common), Fraction(0)) / len(common)
-        low_num = sum((n * low for _, n, _, low, _ in common), Fraction(0))
-        high_num = sum((n * high for _, _, n, _, high in common), Fraction(0))
-        low_n = sum(n for _, n, _, _, _ in common)
-        high_n = sum(n for _, _, n, _, _ in common)
-        weighted_same_diff = high_num / high_n - low_num / low_n
-
-    opposite = [
-        subject
-        for subject, _, _, low, high in common
-        if high < low
-    ]
-    max_change = None
-    if not opposite and common:
-        subject, _, _, low, high = max(common, key=lambda row: abs(row[4] - row[3]))
-        max_change = {"subject": subject, "change": _number(high - low)}
-
-    all_subjects = sorted(pivot)
-    missing = [
-        [subject, stage]
-        for subject in all_subjects
-        for stage in STAGE_ORDER
-        if stage not in pivot[subject]
-    ]
-
-    return {
-        "stage_weighted": stage_weighted,
-        "weighted_stage_diff": _number(weighted_diff),
-        "equal_weight_same_subject_diff": _number(equal_diff),
-        "weighted_same_subject_diff": _number(weighted_same_diff),
-        "opposite_direction_subjects": opposite,
-        "max_change_subject": max_change,
-        "missing_stage_combinations": missing,
-    }
-
-
-def summarize(
-    rows: list[tuple[str, str, int, str]],
-    threshold: int = 300,
-) -> dict:
-    """Extension summaries over analyze() output rows.
-
-    The output CSV stays one row per subject x stage. This function reports
-    weighted and equal-weight stage contrasts, direction checks, missing
-    combinations and a minimum-sample sensitivity summary (default n >= 300).
-    """
-    items: list[tuple[str, str, int, Fraction | None]] = []
-    for subject, stage, n, delta_text in rows:
-        delta = None if delta_text == "null" else Fraction(delta_text)
-        items.append((subject, stage, int(n), delta))
-    result = _summary_core(items)
-    kept = [item for item in items if item[2] >= threshold]
-    result["threshold"] = threshold
-    result["threshold_kept_rows"] = len(kept)
-    result["thresholded"] = _summary_core(kept)
-    return result
-
-
 def main(argv: list[str] | None = None) -> int:
-    args = list(sys.argv[1:] if argv is None else argv)
-    show_summary = False
-    if "--summary" in args:
-        if args[-1] != "--summary" or args.count("--summary") != 1:
-            print("用法: python analyze.py 输入.csv 输出.csv [--summary]", file=sys.stderr)
-            return 2
-        show_summary = True
-        args = args[:-1]
+    args = sys.argv[1:] if argv is None else argv
     if len(args) != 2:
-        print("用法: python analyze.py 输入.csv 输出.csv [--summary]", file=sys.stderr)
+        print("用法: python analyze.py 输入.csv 输出.csv", file=sys.stderr)
         return 2
     try:
-        rows = analyze(args[0], args[1])
+        analyze(args[0], args[1])
     except InputError as exc:
         print(f"输入错误: {exc}", file=sys.stderr)
         return 1
-    if show_summary:
-        print(json.dumps(summarize(rows), ensure_ascii=False, indent=2, sort_keys=True))
     return 0
 
 
