@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Independent unit tests for the module 02 analysis script."""
 import csv
+import json
 import subprocess
 import sys
 import tempfile
@@ -140,6 +141,49 @@ class AnalyzeTests(unittest.TestCase):
         with self.assertRaises(analyze.InputError):
             analyze.analyze(self.src, self.src)
         self.assertEqual(self.src.read_bytes(), original)
+
+    def test_extension_stage_summaries_and_direction(self):
+        # Hand-computed deltas: 甲 0.1/0.2, 乙 -0.2/0, 丁 0.2/0, 丙 null.
+        self.write(HEADER
+                   + "9B vs 7B,甲,初中,10,4,2,1,3\n"
+                   + "9B vs 7B,甲,高中,20,8,6,2,4\n"
+                   + "9B vs 7B,乙,初中,5,2,0,1,2\n"
+                   + "9B vs 7B,乙,高中,5,2,1,1,1\n"
+                   + "9B vs 7B,丁,初中,5,2,2,1,0\n"
+                   + "9B vs 7B,丁,高中,5,2,1,1,1\n"
+                   + "9B vs 7B,丙,初中,0,0,0,0,0\n")
+        rows = analyze.analyze(self.src, self.dst)
+        info = analyze.summarize(rows, threshold=10)
+        # 初中 weighted delta = (1-1+1)/(10+5+5) = 0.05; 高中 = 4/30.
+        # Stage difference = 4/30 - 1/20 = 1/12.
+        self.assertEqual(info["stage_weighted"]["初中"], {"n": 20, "delta": 0.05})
+        self.assertAlmostEqual(info["stage_weighted"]["高中"]["delta"], 4 / 30, places=9)
+        self.assertAlmostEqual(info["weighted_stage_diff"], 1 / 12, places=9)
+        # Common subjects 甲/乙/丁: mean(0.1, 0.2, -0.2) = 0.1/3.
+        self.assertAlmostEqual(info["equal_weight_same_subject_diff"], 0.1 / 3, places=9)
+        self.assertAlmostEqual(info["weighted_same_subject_diff"], 1 / 12, places=9)
+        self.assertEqual(info["opposite_direction_subjects"], ["丁"])
+        self.assertIsNone(info["max_change_subject"])
+        self.assertEqual(info["missing_stage_combinations"], [["丙", "高中"]])
+        # Threshold 10 keeps only 甲 (n=10 and n=20).
+        self.assertEqual(info["threshold"], 10)
+        self.assertEqual(info["threshold_kept_rows"], 2)
+        self.assertEqual(info["thresholded"]["stage_weighted"]["初中"], {"n": 10, "delta": 0.1})
+        self.assertAlmostEqual(info["thresholded"]["stage_weighted"]["高中"]["delta"], 0.2, places=9)
+        self.assertAlmostEqual(info["thresholded"]["weighted_stage_diff"], 0.1, places=9)
+        self.assertAlmostEqual(info["thresholded"]["equal_weight_same_subject_diff"], 0.1, places=9)
+        self.assertEqual(info["thresholded"]["opposite_direction_subjects"], [])
+        self.assertEqual(info["thresholded"]["max_change_subject"], {"subject": "甲", "change": 0.1})
+
+    def test_cli_summary_keeps_csv_output(self):
+        self.write(HEADER + "9B vs 7B,数学,初中,10,4,2,1,3\n")
+        proc = self.run_cli(str(self.src), str(self.dst), "--summary")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        info = json.loads(proc.stdout)
+        self.assertEqual(info["threshold"], 300)
+        self.assertEqual(info["threshold_kept_rows"], 0)
+        self.assertEqual(self.read_rows()[0], ["subject", "stage", "n", "delta"])
+        self.assertEqual(self.read_rows()[1], ["数学", "初中", "10", "0.1"])
 
 
 if __name__ == "__main__":
