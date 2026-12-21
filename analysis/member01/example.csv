@@ -1,0 +1,12 @@
+模型,题型,共同有效数,共同正确数,仅本模型正确,仅9B正确
+Alpha,single_choice,100,80,8,4
+Alpha,multiple_choice,50,30,5,3
+Alpha,fill_blank,20,10,2,1
+Beta,single_choice,100,70,10,15
+Beta,multiple_choice,50,35,5,5
+Beta,fill_blank,20,12,4,2
+Gamma,single_choice,100,85,3,5
+Gamma,multiple_choice,50,40,6,2
+Qwen3.5-9B,single_choice,100,80,0,0
+Qwen3.5-9B,multiple_choice,50,30,0,0
+Qwen3.5-9B,fill_blank,20,12,0,0
