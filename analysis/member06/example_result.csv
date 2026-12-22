@@ -1,0 +1,3 @@
+model,macro,overall,passed,max_type_gap,max_total_gap,count_ok,round_ok
+demo-alpha,0.6425925926,0.6666666667,true,0.0000002222,0.0000004074,1,1
+demo-beta,null,0.4166666667,true,0,0.0000003333,1,1
