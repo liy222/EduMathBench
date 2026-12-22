@@ -1,0 +1,5 @@
+model,macro,overall,rank_macro,rank_overall,weighted,p_vs_9b,alt_weighted,alt_rank
+Alpha,0.633333,0.705882,3,3,0.700000,0.210040,0.650000,3
+Beta,0.666667,0.688235,1,4,0.680000,0.755229,0.670000,2
+Gamma,null,0.833333,null,1,null,0.803619,null,null
+Qwen3.5-9B,0.666667,0.717647,1,2,0.720000,1.000000,0.680000,1
